@@ -51,7 +51,8 @@ def tup(v):
 
 
 def isla_mas_nueva(fri):
-    """FRIDAY-Isla-<versión>.exe (la isla de arriba de la pantalla): la más nueva que haya en la carpeta."""
+    """FRIDAY-Isla-<versión>.exe (la isla de arriba de la pantalla): la más nueva que haya en la carpeta.
+    Forma vieja, de cuando cada isla tenía su propio nombre. Hoy se llama siempre igual."""
     mejor = None
     for n in os.listdir(fri):
         m = re.fullmatch(r'FRIDAY-Isla-([\d.]+)\.exe', n)
@@ -60,11 +61,56 @@ def isla_mas_nueva(fri):
     return mejor and mejor[0]
 
 
+def isla_al_dia(fri, sitio):
+    """La isla se llama siempre FRIDAY-Isla.exe (así se reemplaza a sí misma sin dejar tres abiertas).
+
+    Eso dejaba tres pasos a mano en cada versión —copiarla a descargas/, cambiarle la huella al
+    instalador y rehacer isla.json— y los tres fallan calladitos: si te olvidás de isla.json la
+    barra nunca se entera de que hay una nueva, y si te olvidás de la huella el instalador se
+    niega a instalarla. Ahora los hace el publicador, y la versión sale de lo que la página pide
+    (ISLA_QUIERO), así no pueden quedar en desacuerdo.
+    """
+    exe = os.path.join(fri, 'FRIDAY-Isla.exe')
+    if not os.path.exists(exe):
+        return None
+    html = open(os.path.join(fri, 'friday.html'), encoding='utf-8').read()
+    m = re.search(r"const ISLA_QUIERO='([\d.]+)'", html)
+    if not m:
+        sys.exit('friday.html no dice qué isla quiere (ISLA_QUIERO)')
+    ver, h = m.group(1), huella(exe)
+
+    # la huella en el instalador (va en mayúsculas, que es como la escribe PowerShell)
+    rbat = os.path.join(fri, 'INSTALAR-FRIDAY.bat')
+    bat = open(rbat, encoding='latin-1').read()
+    cuantas = len(re.findall(r"\$h='[0-9A-Fa-f]{64}'", bat))
+    if not cuantas:
+        sys.exit('INSTALAR-FRIDAY.bat no tiene ninguna huella de la isla')
+    nuevo = re.sub(r"(\$h=')[0-9A-Fa-f]{64}(')", lambda g: g.group(1) + h.upper() + g.group(2), bat)
+    if nuevo != bat:
+        open(rbat, 'w', encoding='latin-1').write(nuevo)
+        print(f'  INSTALAR-FRIDAY.bat: huella de la isla al día (en {cuantas} lugares)')
+    assert h.upper() in open(rbat, encoding='latin-1').read(), 'no quedó la huella en el instalador'
+
+    shutil.copy2(exe, os.path.join(sitio, 'descargas', 'FRIDAY-Isla.exe'))
+    ri = os.path.join(sitio, 'actualizaciones', 'isla.json')
+    antes = json.load(open(ri)) if os.path.exists(ri) else {}
+    if antes.get('version') and tup(antes['version']) > tup(ver):
+        sys.exit(f"isla: la publicada ({antes['version']}) es más nueva que esta ({ver})")
+    if antes.get('version') == ver and antes.get('sha256') != h:
+        sys.exit(f'isla: cambió el programa pero sigue diciendo {ver}: subí la versión')
+    json.dump({'version': ver, 'url': 'https://bufalabs-arg.github.io/descargas/FRIDAY-Isla.exe', 'sha256': h},
+              open(ri, 'w'), indent=1)
+    print(f'  isla {ver} ({h[:12]}…) → descargas/ y actualizaciones/isla.json')
+    return 'FRIDAY-Isla.exe'
+
+
 def publicar(sis, fri, sitio, firmar, ver, grande, exe, nov, ya):
     cfg = SISTEMAS[sis]
-    if sis == 'windows' and isla_mas_nueva(fri):
+    if sis == 'windows' and isla_al_dia(fri, sitio):
         # La isla NO va en el manifiesto: FRIDAY.exe 3.20 rechaza las actualizaciones con archivos que no conoce.
         # Va en FRIDAY.zip y suelta en descargas/; la instala INSTALAR-FRIDAY.bat (que sí se actualiza y tiene su huella).
+        cfg = dict(cfg, descarga=cfg['descarga'] + ['FRIDAY-Isla.exe'])
+    elif sis == 'windows' and isla_mas_nueva(fri):
         n = isla_mas_nueva(fri)
         cfg = dict(cfg, descarga=cfg['descarga'] + [n])
         shutil.copy2(os.path.join(fri, n), os.path.join(sitio, 'descargas', n))
