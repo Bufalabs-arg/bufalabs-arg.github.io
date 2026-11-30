@@ -40,5 +40,15 @@ jobs:
             echo 'El espejo ya estaba al día.'
           else
             git commit -m 'Espejo de FRIDAY Móvil en /app/ (para la app de Android)'
-            git push
+            # Si alguien subió algo mientras tanto, el push rebota y el espejo se pierde: lo
+            # tira a la basura y lo vuelve a intentar recién en seis horas. Pasó el 30 de
+            # noviembre de 2026 justo con la vuelta de Casa 8.0. Reintenta encima de lo nuevo.
+            for i in 1 2 3; do
+              git push && exit 0
+              echo "rebotó (intento $i): me pongo encima de lo que haya y vuelvo a probar"
+              git pull --rebase origin main
+              sleep 5
+            done
+            echo 'No pude guardar el espejo después de tres intentos.'
+            exit 1
           fi
