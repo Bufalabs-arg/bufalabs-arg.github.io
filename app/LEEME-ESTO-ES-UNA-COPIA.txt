@@ -1,0 +1,9 @@
+Todo lo que hay en esta carpeta es una COPIA de FRIDAY Móvil (Pedropiratita134/FRIDAY).
+
+Se rehace sola cada seis horas con el espejo (.github/workflows/espejo-movil.yml). Si cambiás
+algo acá, desaparece solo y sin avisar en la próxima pasada.
+
+Acá adentro está panel.html, que es FRIDAY Casa, la pantalla de la tablet. También es una copia.
+
+Lo que haya que cambiar se cambia en https://github.com/Pedropiratita134/FRIDAY y después se
+corre el espejo (Actions → «Espejo de FRIDAY Móvil» → Run workflow).

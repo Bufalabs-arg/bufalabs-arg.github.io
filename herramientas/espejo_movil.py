@@ -5,6 +5,11 @@ La app de Android (el APK) es una ventana de Chrome sin barra de dirección, y p
 Android le pide al dominio que diga que esa app es suya (/.well-known/assetlinks.json). Ese
 permiso solo vale para el dominio entero, así que la página del celu tiene que vivir también acá.
 
+OJO: /app/ es una COPIA. Todo lo que hay ahí se pisa cada seis horas con lo que diga
+Pedropiratita134/FRIDAY, incluido panel.html, que es FRIDAY Casa (la tablet). Si tocás algo en
+/app/ desaparece solo y sin avisar: el 27 de noviembre de 2026 se perdió Casa 8.0 así, y nadie
+se enteró hasta tres días después. Lo que hay que cambiar se cambia en el otro repositorio.
+
   python3 herramientas/espejo_movil.py <carpeta de FRIDAY Móvil> [destino]
 """
 import filecmp, os, shutil, sys
