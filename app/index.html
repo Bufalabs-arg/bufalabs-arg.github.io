@@ -2690,9 +2690,9 @@ const SIESTA = (() => {
 
 <script>
 'use strict';
-const VERSION='6.8';
+const VERSION='6.9';
 // Lo nuevo de esta versión: lo muestra la mini presentación y, publicado en version.json, el aviso de actualización
-const NOVEDADES_M={"version": "6.8", "titulo": "Que se escuche", "items": [{"icono": "🔊", "titulo": "La voz volvió en la app de Android", "texto": "La app de Android no trae la voz del sistema: FRIDAY le pedía hablar y no pasaba nada, sin ningún error. Ahora se da cuenta sola y usa su propia voz, que sí suena. Si ninguna de las dos puede, te lo dice en vez de quedarse callada."}]};
+const NOVEDADES_M={"version": "6.9", "titulo": "Que se escuche", "items": [{"icono": "🔊", "titulo": "La voz volvió en la app de Android", "texto": "La app de Android no trae la voz del sistema: FRIDAY le pedía hablar y no pasaba nada, sin ningún error. Ahora se da cuenta sola y usa su propia voz, que sí suena, y repite esa misma respuesta en vez de perderla. Si ninguna de las dos puede, te lo dice en vez de quedarse callada."}]};
 const PANEL=!!window.__PANEL;   // panel.html: la tablet de la casa (todo por voz)
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fm.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
@@ -2792,7 +2792,11 @@ function avisarSinVoz(){
   if(avisarSinVoz.ya) return; avisarSinVoz.ya=1;
   toast('No pude hablar: este aparato no trae voz propia y la voz de FRIDAY no contestó. Te lo dejo escrito.', 6000);
 }
-const usaElena=()=> (S.voice==='__elena' || sinVozPropia) && navigator.onLine!==false && elena.falla<3;
+// Después de tres fallas seguidas se dejaba de intentar con Elena y se pasaba a la voz del
+// aparato. Eso estaba bien cuando el aparato SIEMPRE tenía una voz. Si no tiene (la app de
+// Android), darse por vencida es quedarse muda para el resto de la sesión, sin manera de
+// volver: ahí Elena es lo único que hay y se sigue intentando.
+const usaElena=()=> (S.voice==='__elena' || sinVozPropia) && navigator.onLine!==false && (sinVozPropia || elena.falla<3);
 function elenaEl(){ if(!elena.el){ elena.el=new Audio(); elena.el.preload='auto'; } return elena.el; }
 function elenaPedir(t){ return BUFIA.servidor('/voz',{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({texto:t, voz:'elena'})}).then(r=>r.ok?r.blob():Promise.reject(new Error('voz '+r.status))); }
 // las respuestas largas, en pedazos (la primera frase suena enseguida mientras se piden las otras)
@@ -2811,7 +2815,14 @@ function sayNativo(t, g){ return new Promise(res=>{
   if(g!==sayGen) return fin();
   speechSynthesis.speak(u);
   // si no arrancó, este aparato no tiene voz: no lo esperamos para siempre
-  setTimeout(()=>{ if(!arranco && !listo){ marcarSinVozPropia(); fin(); } }, 2500);
+  let esperas=0;
+  const revisar=()=>{
+    if(arranco || listo) return;
+    let sonando=false; try{ sonando=speechSynthesis.speaking; }catch(e){}
+    if(sonando && ++esperas<4){ setTimeout(revisar, 2500); return; }
+    marcarSinVozPropia(); fin();
+  };
+  setTimeout(revisar, 2500);
 }); }
 async function elenaSigue(){
   const it=elena.q.shift();
@@ -2844,11 +2855,24 @@ function say(text){
   u.onend=u.onerror=()=>{ if(g!==sayGen) return; if(!speechSynthesis.pending && !speechSynthesis.speaking){ speakingNow=false; if(orbState==='talk') orbState='idle'; afterSpeech(); } };
   speechSynthesis.speak(u);
   // No arrancó: este aparato no tiene voz propia. Que se escuche ESTA respuesta, no la próxima.
-  setTimeout(()=>{
+  //
+  // Ojo con cómo se mira si arrancó. Al principio miraba `pending`, y eso lo rompía: en un
+  // aparato sin voces, `pending` se queda en true para siempre (la cola nunca avanza), así que
+  // justo en el caso que queremos detectar parecía que estaba por hablar. Lo que sirve es
+  // `speaking`: eso es que ESTÁ sonando algo, o sea que falta nuestro turno y hay que esperarlo.
+  let esperas=0;
+  const revisar=()=>{
     if(arranco || g!==sayGen || !S.voz) return;
-    try{ if(speechSynthesis.speaking || speechSynthesis.pending) return; }catch(e){}
-    if(marcarSinVozPropia()) decirConElena(t0);
-  }, 2500);
+    let sonando=false; try{ sonando=speechSynthesis.speaking; }catch(e){}
+    if(sonando && ++esperas<4){ setTimeout(revisar, 2500); return; }   // está diciendo otra cosa
+    // Ojo: no depender de ser la primera en darse cuenta. Antes era
+    // `if(marcarSinVozPropia()) decirConElena(...)`, y si otra respuesta lo había marcado un
+    // segundo antes, ESTA se perdía igual: lo que importa no es quién avisó, sino que lo que
+    // yo tenía para decir no se escuchó.
+    marcarSinVozPropia();
+    decirConElena(t0);
+  };
+  setTimeout(revisar, 2500);
 }
 function stopVoice(){ sayGen++; try{ speechSynthesis.cancel(); }catch(e){} elena.q=[]; try{ if(elena.el){ elena.el.pause(); } }catch(e){} clearInterval(elena.tick); elena.playing=false; speakingNow=false; if(orbState==='talk') orbState='idle'; }
 const isSpeaking=()=>speakingNow || elena.playing || ('speechSynthesis' in window && (speechSynthesis.speaking||speechSynthesis.pending));

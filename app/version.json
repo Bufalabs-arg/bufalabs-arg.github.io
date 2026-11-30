@@ -1,11 +1,11 @@
 {
- "version": "6.8",
+ "version": "6.9",
  "titulo": "Que se escuche",
  "items": [
   {
    "icono": "🔊",
    "titulo": "La voz volvió en la app de Android",
-   "texto": "La app de Android no trae la voz del sistema: FRIDAY le pedía hablar y no pasaba nada, sin ningún error. Ahora se da cuenta sola y usa su propia voz, que sí suena. Si ninguna de las dos puede, te lo dice en vez de quedarse callada."
+   "texto": "La app de Android no trae la voz del sistema: FRIDAY le pedía hablar y no pasaba nada, sin ningún error. Ahora se da cuenta sola y usa su propia voz, que sí suena, y repite esa misma respuesta en vez de perderla. Si ninguna de las dos puede, te lo dice en vez de quedarse callada."
   }
  ]
 }
