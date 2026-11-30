@@ -2690,9 +2690,9 @@ const SIESTA = (() => {
 
 <script>
 'use strict';
-const VERSION='6.7';
+const VERSION='6.8';
 // Lo nuevo de esta versión: lo muestra la mini presentación y, publicado en version.json, el aviso de actualización
-const NOVEDADES_M={"version": "6.7", "titulo": "«¿Cómo venimos?»", "items": [{"icono": "🌅", "titulo": "El día entero, en una pregunta", "texto": "Decile «¿cómo venimos?» y te cuenta el día: el clima, lo que tenés hoy, cómo viene la plata del mes, qué pagos se vienen y qué falta del changuito. Es la misma pregunta que en la compu."}, {"icono": "💰", "titulo": "El buen día ahora sabe de plata", "texto": "El saludo de la mañana también te dice cómo venís con la plata y qué te falta comprar. Si tenés el candado puesto, no dice ningún número."}]};
+const NOVEDADES_M={"version": "6.8", "titulo": "Que se escuche", "items": [{"icono": "🔊", "titulo": "La voz volvió en la app de Android", "texto": "La app de Android no trae la voz del sistema: FRIDAY le pedía hablar y no pasaba nada, sin ningún error. Ahora se da cuenta sola y usa su propia voz, que sí suena. Si ninguna de las dos puede, te lo dice en vez de quedarse callada."}]};
 const PANEL=!!window.__PANEL;   // panel.html: la tablet de la casa (todo por voz)
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fm.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
@@ -2742,12 +2742,15 @@ function typingEl(que){ const el=bubble('fr'); PENSAR.burbuja(el, que); return e
 
 // ================================================================ voz de FRIDAY (la del celu)
 let voices=[], voiceObj=null, sayQ=[], sayGen=0, speakingNow=false;
+// true cuando este aparato no tiene voz del sistema (la app de Android, por ejemplo).
+// Se declara acá arriba porque pickVoice() ya la mira, y pickVoice corre al abrir.
+let sinVozPropia = LS.get('sinVozPropia', false);
 function pickVoice(){
   voices=('speechSynthesis' in window ? speechSynthesis.getVoices() : []).filter(v=>/^es/i.test(v.lang));
   const rank=v=>(/es[-_](AR|US|419|MX|CO|CL|UY)/i.test(v.lang)?0:/es[-_]ES/i.test(v.lang)?2:1) - (/google|paulina|sabina|elena|helena|monica|mónica|female|mujer/i.test(v.name)?0.5:0);
   voices.sort((a,b)=>rank(a)-rank(b));
   voiceObj = voices.find(v=>v.name===S.voice) || voices[0] || null;
-  const sel=$('cfVoice'); if(sel){ sel.innerHTML='<option value="__elena">Elena, la voz de FRIDAY (por internet)</option>'+(voices.length?'':'<option value="">La del celu</option>'); voices.forEach(v=>{ const o=document.createElement('option'); o.value=v.name; o.textContent=v.name.replace(/Microsoft |Google /,'')+' ('+v.lang+')'; sel.appendChild(o); }); sel.value = S.voice==='__elena' ? '__elena' : (voiceObj ? voiceObj.name : ''); }
+  const sel=$('cfVoice'); if(sel){ sel.innerHTML='<option value="__elena">Elena, la voz de FRIDAY (por internet)</option>'+(voices.length?'':`<option value="">${sinVozPropia?'Este aparato no trae voz propia':'La del celu'}</option>`); voices.forEach(v=>{ const o=document.createElement('option'); o.value=v.name; o.textContent=v.name.replace(/Microsoft |Google /,'')+' ('+v.lang+')'; sel.appendChild(o); }); sel.value = S.voice==='__elena' ? '__elena' : (voiceObj ? voiceObj.name : ''); }
 }
 if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; setTimeout(pickVoice,1200); }
 function unlockAudio(){
@@ -2761,13 +2764,55 @@ function speechText(t){
     .replace(/(\d)\s?%/g,'$1 por ciento').replace(/°C?/g,' grados').replace(/\bkm\/h\b/g,'kilómetros por hora').trim();
 }
 const elena={ q:[], playing:false, el:null, falla:0, tick:null };
-const usaElena=()=> S.voice==='__elena' && navigator.onLine!==false && elena.falla<3;
+
+// CUANDO EL APARATO NO TIENE VOZ PROPIA
+//
+// La app de Android es un WebView, y el WebView de Android NO trae el sintetizador del
+// sistema: speechSynthesis existe, getVoices() devuelve una lista vacía y speak() no hace
+// nada — ni habla, ni avisa que no habló. O sea: silencio, sin un solo error en la consola.
+// En el navegador la voz del celu andaba, así que al pasar a la app se perdió sin que se
+// pudiera ver por qué. (Lo mismo pasa en una compu sin voces instaladas.)
+//
+// Se da cuenta sola de dos maneras: si a los cuatro segundos de abrir no hay ni una voz, o si
+// le pide hablar y no arranca en dos segundos y medio. Desde ahí usa a Elena, que es un audio
+// y sí suena, y repite ESTA respuesta, no la próxima.
+function marcarSinVozPropia(){
+  if(sinVozPropia) return false;
+  sinVozPropia = true; LS.set('sinVozPropia', true);
+  try{ pickVoice(); }catch(e){}
+  return true;
+}
+function mirarSiHayVoz(){
+  let n=0; try{ n=(speechSynthesis.getVoices()||[]).length; }catch(e){}
+  if(n>0){ if(sinVozPropia){ sinVozPropia=false; LS.set('sinVozPropia', false); try{ pickVoice(); }catch(e){} } return; }
+  marcarSinVozPropia();
+}
+if('speechSynthesis' in window) setTimeout(mirarSiHayVoz, 4000);
+function avisarSinVoz(){
+  if(avisarSinVoz.ya) return; avisarSinVoz.ya=1;
+  toast('No pude hablar: este aparato no trae voz propia y la voz de FRIDAY no contestó. Te lo dejo escrito.', 6000);
+}
+const usaElena=()=> (S.voice==='__elena' || sinVozPropia) && navigator.onLine!==false && elena.falla<3;
 function elenaEl(){ if(!elena.el){ elena.el=new Audio(); elena.el.preload='auto'; } return elena.el; }
 function elenaPedir(t){ return BUFIA.servidor('/voz',{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({texto:t, voz:'elena'})}).then(r=>r.ok?r.blob():Promise.reject(new Error('voz '+r.status))); }
 // las respuestas largas, en pedazos (la primera frase suena enseguida mientras se piden las otras)
 function elenaPartes(t){ const out=[]; let cur=''; for(const f of t.match(/[^.!?¡¿…]+[.!?…]*\s*/g)||[t]){ if((cur+f).length>260 && cur){ out.push(cur.trim()); cur=''; } cur+=f; } if(cur.trim()) out.push(cur.trim()); return out; }
 function elenaFin(){ elena.playing=false; clearInterval(elena.tick); orbLevel=0; if(!(('speechSynthesis' in window) && speechSynthesis.speaking)){ speakingNow=false; if(orbState==='talk') orbState='idle'; afterSpeech(); } }
-function sayNativo(t, g){ return new Promise(res=>{ if(!('speechSynthesis' in window)) return res(); const u=new SpeechSynthesisUtterance(t); if(voiceObj){ u.voice=voiceObj; u.lang=voiceObj.lang; } else u.lang='es-AR'; u.rate=1.05; u.onboundary=()=>{ orbLevel=1; }; u.onend=u.onerror=()=>res(); if(g===sayGen) speechSynthesis.speak(u); else res(); }); }
+function sayNativo(t, g){ return new Promise(res=>{
+  if(!('speechSynthesis' in window) || sinVozPropia) return res();
+  let listo=false, arranco=false;
+  const fin=()=>{ if(listo) return; listo=true; res(); };
+  const u=new SpeechSynthesisUtterance(t);
+  if(voiceObj){ u.voice=voiceObj; u.lang=voiceObj.lang; } else u.lang='es-AR';
+  u.rate=1.05;
+  u.onstart=()=>{ arranco=true; };
+  u.onboundary=()=>{ arranco=true; orbLevel=1; };
+  u.onend=u.onerror=fin;
+  if(g!==sayGen) return fin();
+  speechSynthesis.speak(u);
+  // si no arrancó, este aparato no tiene voz: no lo esperamos para siempre
+  setTimeout(()=>{ if(!arranco && !listo){ marcarSinVozPropia(); fin(); } }, 2500);
+}); }
 async function elenaSigue(){
   const it=elena.q.shift();
   if(!it){ elenaFin(); return; }
@@ -2775,28 +2820,35 @@ async function elenaSigue(){
   elena.playing=true; speakingNow=true; orbState='talk';
   let blob=null; try{ blob=await it.p; }catch(e){ elena.falla++; }
   if(it.g!==sayGen) return elenaSigue();
-  if(!blob){ await sayNativo(it.t, it.g); return elenaSigue(); }
+  if(!blob){ if(sinVozPropia) avisarSinVoz(); await sayNativo(it.t, it.g); return elenaSigue(); }
   const a=elenaEl(); const url=URL.createObjectURL(blob); a.src=url;
   clearInterval(elena.tick); elena.tick=setInterval(()=>{ orbLevel = a.paused ? 0 : 0.35+Math.random()*0.65; }, 110);
   a.onended=a.onerror=()=>{ URL.revokeObjectURL(url); elenaSigue(); };
   try{ await a.play(); elena.falla=0; }catch(e){ URL.revokeObjectURL(url); elena.falla++; await sayNativo(it.t, it.g); elenaSigue(); }
 }
+function decirConElena(t0){
+  const g=sayGen; for(const t of elenaPartes(t0)) elena.q.push({t, g, p:elenaPedir(t)});
+  if(!elena.playing){ elena.playing=true; speakingNow=true; orbState='talk'; elenaSigue(); }
+}
 function say(text){
   if(!S.voz) return;
   const t0=speechText(text); if(!t0) return;
-  if(usaElena()){
-    const g=sayGen; for(const t of elenaPartes(t0)) elena.q.push({t, g, p:elenaPedir(t)});
-    if(!elena.playing){ elena.playing=true; speakingNow=true; orbState='talk'; elenaSigue(); }
-    return;
-  }
+  if(usaElena()){ decirConElena(t0); return; }
   if(!('speechSynthesis' in window)) return;
   const t=t0;
   const g=sayGen;
+  let arranco=false;
   const u=new SpeechSynthesisUtterance(t); if(voiceObj){ u.voice=voiceObj; u.lang=voiceObj.lang; } else u.lang='es-AR'; u.rate=1.05;
-  u.onstart=()=>{ if(g!==sayGen) return; speakingNow=true; orbState='talk'; };
-  u.onboundary=()=>{ orbLevel=1; };
+  u.onstart=()=>{ arranco=true; if(g!==sayGen) return; speakingNow=true; orbState='talk'; };
+  u.onboundary=()=>{ arranco=true; orbLevel=1; };
   u.onend=u.onerror=()=>{ if(g!==sayGen) return; if(!speechSynthesis.pending && !speechSynthesis.speaking){ speakingNow=false; if(orbState==='talk') orbState='idle'; afterSpeech(); } };
   speechSynthesis.speak(u);
+  // No arrancó: este aparato no tiene voz propia. Que se escuche ESTA respuesta, no la próxima.
+  setTimeout(()=>{
+    if(arranco || g!==sayGen || !S.voz) return;
+    try{ if(speechSynthesis.speaking || speechSynthesis.pending) return; }catch(e){}
+    if(marcarSinVozPropia()) decirConElena(t0);
+  }, 2500);
 }
 function stopVoice(){ sayGen++; try{ speechSynthesis.cancel(); }catch(e){} elena.q=[]; try{ if(elena.el){ elena.el.pause(); } }catch(e){} clearInterval(elena.tick); elena.playing=false; speakingNow=false; if(orbState==='talk') orbState='idle'; }
 const isSpeaking=()=>speakingNow || elena.playing || ('speechSynthesis' in window && (speechSynthesis.speaking||speechSynthesis.pending));

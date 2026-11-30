@@ -1,16 +1,11 @@
 {
- "version": "6.7",
- "titulo": "«¿Cómo venimos?»",
+ "version": "6.8",
+ "titulo": "Que se escuche",
  "items": [
   {
-   "icono": "🌅",
-   "titulo": "El día entero, en una pregunta",
-   "texto": "Decile «¿cómo venimos?» y te cuenta el día: el clima, lo que tenés hoy, cómo viene la plata del mes, qué pagos se vienen y qué falta del changuito. Es la misma pregunta que en la compu."
-  },
-  {
-   "icono": "💰",
-   "titulo": "El buen día ahora sabe de plata",
-   "texto": "El saludo de la mañana también te dice cómo venís con la plata y qué te falta comprar. Si tenés el candado puesto, no dice ningún número."
+   "icono": "🔊",
+   "titulo": "La voz volvió en la app de Android",
+   "texto": "La app de Android no trae la voz del sistema: FRIDAY le pedía hablar y no pasaba nada, sin ningún error. Ahora se da cuenta sola y usa su propia voz, que sí suena. Si ninguna de las dos puede, te lo dice en vez de quedarse callada."
   }
  ]
 }
