@@ -207,6 +207,58 @@ def publicar(sis, fri, sitio, firmar, ver, grande, exe, nov, ya):
     print(f'{sis}: publicada la {ver} ({cfg["exe"]} {exe}): {len(archivos)} archivos, {nuevos} nuevos.')
 
 
+def nueva_al_dia(sitio, firmar, ver_pagina, nov, codigo=None):
+    """El aviso de actualización de la FRIDAY nueva (la de un solo archivo).
+
+    La nueva es otro producto que la vieja de Windows: un solo .exe con la página adentro, sin
+    friday.html al costado ni .bat. Por eso tiene su propio aviso y su propio nombre de sistema,
+    «windows-nueva», y no «windows». Eso último es un cinturón de seguridad, no un detalle: el
+    aviso de la vieja lista el FRIDAY.exe 3.20 —cuyo código se perdió— y si la nueva lo aceptara
+    se instalaría la vieja encima de sí misma.
+
+    Lleva los dos archivos, y ahí está lo bueno: la página pesa 1,5 MB y el programa 10, así que
+    los arreglos de la página (que son casi todos) llegan solos sin bajar el programa de nuevo.
+    """
+    codigo = codigo or os.path.join(os.path.dirname(__file__), '..', '..', 'work', 'pcnueva')
+    exe = os.path.join(sitio, 'descargas', 'FRIDAY-nueva.exe')
+    main_go = os.path.join(codigo, 'main.go')
+    if not (os.path.exists(exe) and os.path.exists(main_go)):
+        return None
+    vexe = re.search(r'appVersion\s*=\s*"([\d.]+)"', open(main_go, encoding='utf-8').read()).group(1)
+    act = os.path.join(sitio, 'actualizaciones')
+    ri = os.path.join(act, 'friday-nueva.json')
+    if os.path.exists(ri):
+        viejo = json.loads(base64.b64decode(json.load(open(ri))['datos']))
+        if tup(viejo['exe']) > tup(vexe):
+            sys.exit(f"nueva: la publicada ({viejo['exe']}) es más nueva que esta ({vexe})")
+        hv = {a['nombre']: a['sha256'] for a in viejo['archivos']}
+        if viejo['exe'] == vexe and hv.get('FRIDAY-nueva.exe') != huella(exe):
+            sys.exit(f'nueva: cambió el programa pero sigue diciendo {vexe}: subí appVersion')
+
+    archivos = []
+    for nombre, origen, carpeta in (('FRIDAY-nueva.exe', exe, f'nueva{vexe}'),
+                                   ('friday.html', os.path.join(sitio, '..', 'work', 'pc105', 'FRIDAY', 'friday.html'), f'v{ver_pagina}')):
+        if not os.path.exists(origen):
+            sys.exit('nueva: no encuentro ' + origen)
+        h = huella(origen)
+        rel = f'{carpeta}/{nombre}'
+        destino = os.path.join(act, rel)
+        if not os.path.exists(destino) or huella(destino) != h:
+            os.makedirs(os.path.dirname(destino), exist_ok=True)
+            shutil.copy2(origen, destino)
+        archivos.append({'nombre': nombre, 'url': rel, 'sha256': h, 'bytes': os.path.getsize(origen)})
+
+    datos = {'producto': 'FRIDAY (un solo archivo)', 'sistema': 'windows-nueva',
+             'version': ver_pagina.split('.')[0], 'completa': ver_pagina, 'exe': vexe,
+             'fecha': datetime.date.today().isoformat(), 'titulo': nov.get('titulo', ''),
+             'novedades': nov.get('items', []), 'archivos': archivos}
+    b = json.dumps(datos, ensure_ascii=False).encode()
+    with open(ri, 'w') as f:
+        json.dump({'datos': base64.b64encode(b).decode(), 'firma': base64.b64encode(firmar(b)).decode()}, f, indent=1)
+    print(f'  nueva {vexe} + página {ver_pagina} → actualizaciones/friday-nueva.json')
+    return 'friday-nueva.json'
+
+
 def main(fri, sitio, clave, sistemas='windows,linux'):
     html = open(os.path.join(fri, 'friday.html'), encoding='utf-8').read()
     ver = re.search(r"const FRIDAY_VER\s*=\s*'(\d+(?:\.\d+)?)'", html).group(1)   # "101.02"
@@ -226,6 +278,8 @@ def main(fri, sitio, clave, sistemas='windows,linux'):
                 ya.setdefault((n, huella(os.path.join(act, d, n))), f'{d}/{n}')
     for sis in sistemas.split(','):
         publicar(sis.strip(), fri, sitio, k.sign, ver, grande, exe_de(sis.strip()), nov, ya)
+    if 'windows' in sistemas:
+        nueva_al_dia(sitio, k.sign, ver, nov)
 
 
 if __name__ == '__main__':
