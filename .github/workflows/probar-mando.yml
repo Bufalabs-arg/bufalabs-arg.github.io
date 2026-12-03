@@ -1,0 +1,31 @@
+# Abrir el mando en un navegador de verdad y revisar que cada clave vea solo lo suyo.
+#
+# El mando tiene botones que apagan la inteligencia de TODAS las FRIDAY y que les mandan un
+# mensaje a todas. Desde el servidor 3.8 hay una clave por persona, y la de quien trabaja con
+# nosotros no abre esas cosas. Esta corrida mira que el botón directamente no esté, porque
+# mostrar uno que va a fallar es mentirle al que lo aprieta.
+
+name: Probar el mando
+
+on:
+  push:
+    paths: ['mando/index.html', 'herramientas/probar_mando.py', '.github/workflows/probar-mando.yml']
+  pull_request:
+    paths: ['mando/index.html', 'herramientas/probar_mando.py', '.github/workflows/probar-mando.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mando:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python herramientas/probar_mando.py

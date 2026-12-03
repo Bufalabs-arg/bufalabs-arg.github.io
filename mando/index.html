@@ -272,7 +272,7 @@ body.tiembla .wrap{animation:tiembla .12s infinite}@keyframes tiembla{0%{transfo
     <!-- ================================================================ CONTROL -->
     <section class="panel" id="p-control" role="tabpanel" aria-label="Control">
       <div class="grid">
-        <section class="card s4" aria-label="Apagar toda la IA">
+        <section class="card s4" aria-label="Apagar toda la IA" data-poder="siesta">
           <h2 id="swTit">Apagar toda la IA</h2>
           <div class="sw">
             <div class="base">
@@ -288,7 +288,7 @@ body.tiembla .wrap{animation:tiembla .12s infinite}@keyframes tiembla{0%{transfo
           <div id="progBox"></div>
         </section>
 
-        <section class="card s8"><h2>Mensaje a las FRIDAY</h2>
+        <section class="card s8" data-poder="mensaje"><h2>Mensaje a las FRIDAY</h2>
           <p class="nota">Le aparece una sola vez a cada uno, mientras dure.</p>
           <textarea id="msj" maxlength="200" placeholder="¡Salió la 104! Decile «buscá actualizaciones»."></textarea>
           <div class="campo"><span class="lab">A quién</span><div class="sel3" id="msjA" role="group" aria-label="A quién"><button type="button" data-a="todas" class="on">Todas</button><button type="button" data-a="pc">Compu</button><button type="button" data-a="celu">Celu</button><button type="button" data-a="casa">Tablet</button></div></div>
@@ -298,7 +298,7 @@ body.tiembla .wrap{animation:tiembla .12s infinite}@keyframes tiembla{0%{transfo
           <div class="ondas" id="ondas"><i></i><i></i><i></i></div>
         </section>
 
-        <section class="card s6"><h2>El cerebro del servidor</h2>
+        <section class="card s6" data-poder="config"><h2>El cerebro del servidor</h2>
           <div id="cfgFalta"></div>
           <div class="campo" style="margin-top:0"><label for="cfModelo">Con qué piensa</label><select class="txt" id="cfModelo"></select></div>
           <label class="tg"><div><b>Usarlo siempre</b><small>Si está apagado, cada FRIDAY elige; este va cuando pide uno que no existe.</small></div><input type="checkbox" id="cfForzar"></label>
@@ -307,7 +307,7 @@ body.tiembla .wrap{animation:tiembla .12s infinite}@keyframes tiembla{0%{transfo
           <label class="tg"><div><b>Búsquedas de YouTube</b><small>El respaldo para poner música.</small></div><input type="checkbox" id="cfYt"></label>
           <label class="tg"><div><b>Recibir informes de errores</b><small>Los que la gente acepta mandar.</small></div><input type="checkbox" id="cfInf"></label>
         </section>
-        <section class="card s6"><h2>Cuánto puede usar cada persona por día</h2>
+        <section class="card s6" data-poder="config"><h2>Cuánto puede usar cada persona por día</h2>
           <p class="nota">Con el servidor de BufaLabs (los que tienen su llave no gastan de acá).</p>
           <div class="cupos">
             <label><span>Charlas</span><input id="cuChat" type="number" inputmode="numeric" min="10" max="5000"></label>
@@ -315,7 +315,7 @@ body.tiembla .wrap{animation:tiembla .12s infinite}@keyframes tiembla{0%{transfo
             <label><span>Respuestas con voz</span><input id="cuVoz" type="number" inputmode="numeric" min="10" max="5000"></label>
             <label><span>Búsquedas de YouTube</span><input id="cuYt" type="number" inputmode="numeric" min="5" max="2000"></label>
           </div>
-          <div class="guardar"><button class="btn pri" id="cfGuardar" type="button" disabled>Guardar los cambios</button><small id="cfNota">Sin cambios.</small></div>
+          <div class="guardar" data-poder="config"><button class="btn pri" id="cfGuardar" type="button" disabled>Guardar los cambios</button><small id="cfNota">Sin cambios.</small></div>
         </section>
       </div>
     </section>
@@ -324,8 +324,8 @@ body.tiembla .wrap{animation:tiembla .12s infinite}@keyframes tiembla{0%{transfo
     <section class="panel" id="p-problemas" role="tabpanel" aria-label="Problemas">
       <div class="grid">
         <section class="card s12"><h2>Cómo está todo</h2><div id="salud"></div></section>
-        <section class="card s6"><h2>Problemas de la semana <button class="mas" id="errLimpia" type="button">Ya lo arreglé</button></h2><div id="errs"></div></section>
-        <section class="card s6"><h2>Informes de errores <span id="infN" style="color:var(--text)"></span><button class="mas" id="infTodos" type="button">Borrar todos</button></h2><div id="infs"></div></section>
+        <section class="card s6"><h2>Problemas de la semana <button class="mas" id="errLimpia" type="button" data-poder="errores/borrar">Ya lo arreglé</button></h2><div id="errs"></div></section>
+        <section class="card s6"><h2>Informes de errores <span id="infN" style="color:var(--text)"></span><button class="mas" id="infTodos" type="button" data-poder="informes/borrar">Borrar todos</button></h2><div id="infs"></div></section>
       </div>
     </section>
 
@@ -368,7 +368,7 @@ body.tiembla .wrap{animation:tiembla .12s infinite}@keyframes tiembla{0%{transfo
         <section class="card s6"><h2>Probar el cerebro</h2>
           <div class="prueba"><div class="pulso" id="pulso"><b id="pulsoN">—</b></div><div class="res" id="pruebaRes">Le hago una pregunta de verdad al servidor y te digo quién contestó y cuánto tardó.</div><button class="btn" id="probar" type="button">Probar</button></div>
         </section>
-        <section class="card s6"><h2>Probar las llaves <button class="mas" id="llProbar" type="button">Probar</button></h2><div id="llaves"><p class="vacio">Se fija una por una si las llaves de Groq y Gemini andan (no gasta cupo).</p></div></section>
+        <section class="card s6"><h2>Probar las llaves <button class="mas" id="llProbar" type="button" data-poder="llaves">Probar</button></h2><div id="llaves"><p class="vacio">Se fija una por una si las llaves de Groq y Gemini andan (no gasta cupo).</p></div></section>
         <section class="card s6"><h2>El servidor</h2><div id="srv"></div></section>
         <section class="card s6"><h2>Lo que se hizo desde el mando</h2><ul class="bita" id="bita"></ul></section>
         <section class="card s12"><h2>Logros secretos <span id="logrosN" style="color:var(--accent)"></span></h2><div class="logros" id="logros"></div></section>
@@ -478,23 +478,36 @@ const haceTxt=iso=>{ const s=(Date.now()-Date.parse(iso))/1000; if(!(s>=0)) retu
 function tost(t, ms){ const e=$('tost'); e.textContent=t; e.classList.add('on'); clearTimeout(tost.t); tost.t=setTimeout(()=>e.classList.remove('on'), ms||2600); }
 let clave=LS.get('clave',''), datos=null, ping=null, issues=null, novs=null, siestaHasta=0;
 const v34=()=>!!(datos && datos.config);
+// Qué abre la clave con la que entraste. El servidor lo dice en «puede»; si es un servidor viejo
+// que no lo dice, damos todo por abierto y las cosas fallan al apretarlas, como antes.
+const poder=q=>!(datos && datos.puede) || datos.puede[q]!==false;
 
 async function api(ruta, cuerpo){
   const o={ headers:{'X-Clave':clave}, cache:'no-store' };
   if(cuerpo!==undefined){ o.method='POST'; o.headers['Content-Type']='application/json'; o.body=JSON.stringify(cuerpo); }
   const r=await fetch(SRV+ruta, o); let j=null; try{ j=await r.json(); }catch(e){}
-  if(!r.ok){ const e=new Error(r.status===401?'La clave no es esa.':r.status===404||r.status===405?'Para esto hace falta pegar el servidor 3.4 en Cloudflare.':(j&&j.error&&j.error.message)||('El servidor respondió '+r.status)); e.status=r.status; throw e; }
+  if(!r.ok){ const e=new Error(r.status===401?'La clave no es esa.':r.status===403?((j&&j.error&&j.error.message)||'Tu clave no abre esto.'):r.status===404||r.status===405?'Para esto hace falta pegar el servidor 3.4 en Cloudflare.':(j&&j.error&&j.error.message)||('El servidor respondió '+r.status)); e.status=r.status; throw e; }
   return j;
 }
 // ---------------------------------------------------------------- entrar
 $('fEntrar').addEventListener('submit', async e=>{ e.preventDefault(); clave=$('clave').value.trim(); if(!clave) return;
   $('errEntrar').textContent='';
-  try{ await api('/admin/estado'); LS.set('clave', clave); mostrar(); }catch(x){ $('errEntrar').textContent=x.message; if(x.status!==401 && x.status!==undefined){ LS.set('clave', clave); mostrar(); } } });
+  try{ await api('/admin/estado'); LS.set('clave', clave); mostrar(); }catch(x){ $('errEntrar').textContent=x.message; if(x.status!==401 && x.status!==403 && x.status!==undefined){ LS.set('clave', clave); mostrar(); } } });
 $('salir').onclick=()=>{ LS.del('clave'); clave=''; location.reload(); };
 function mostrar(){ $('entrar').classList.add('oculto'); $('app').classList.remove('oculto'); $('lTab').href=SRV+'/tablero?clave='+encodeURIComponent(clave); ir(LS.get('tab','inicio'), true); cargar(); }
 
 // ---------------------------------------------------------------- pestañas
-const TABS=['inicio','control','problemas','tareas','crecer','sistema'];
+const TODAS_LAS_TABS=['inicio','control','problemas','tareas','crecer','sistema'];
+let TABS=TODAS_LAS_TABS.slice();
+// Qué poder hace falta para que una pestaña tenga algo adentro. «Inicio», «Problemas» y «Crecer»
+// son de mirar, así que las ve cualquiera que pueda ver.
+const PODER_TAB={ control:['siesta','mensaje','config'], tareas:['tareas'] };
+function acomodarPorLosPoderes(){
+  document.querySelectorAll('[data-poder]').forEach(e=>e.classList.toggle('oculto', !poder(e.dataset.poder)));
+  TABS=TODAS_LAS_TABS.filter(t=>!PODER_TAB[t] || PODER_TAB[t].some(poder));
+  document.querySelectorAll('.tabs button[data-t]').forEach(b=>b.classList.toggle('oculto', !TABS.includes(b.dataset.t)));
+  if(!TABS.includes(LS.get('tab','inicio'))) ir(TABS[0], true);
+}
 function ir(t, sinFoco){ if(!TABS.includes(t)) t='inicio'; LS.set('tab', t);
   document.querySelectorAll('.tabs button').forEach(b=>{ const on=b.dataset.t===t; b.setAttribute('aria-selected', on); b.tabIndex=on?0:-1; if(on && !sinFoco) b.focus({preventScroll:true}); });
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on', p.id==='p-'+t));
@@ -520,6 +533,7 @@ async function cargar(){
   datos=est && !est.error ? est : null; ping=pg; issues=iss; novs=nov;
   pintarEstado();
   if(datos) pintarDatos(); else ['apps','cupo','links','infs','errs'].forEach(id=>$(id).innerHTML=`<p class="vacio">${esc(est&&est.error?est.error.message:'Sin datos.')}</p>`);
+  acomodarPorLosPoderes();
   pintarSalud(); pintarNov(); pintarConfig(); tareasDelServidor(); pintarSistema(); pintarAlertas();
 }
 function pintarEstado(){
@@ -550,7 +564,7 @@ function pintarDatos(){
   const errs=(d.errores||[]);
   $('errs').innerHTML=errs.length?`<table class="t"><tr><th>Qué</th><th>Con</th><th class="n">Veces</th></tr>${errs.map(e=>`<tr><td>${esc(e.ruta)}${e.msg?`<br><small style="color:var(--muted)">${esc(e.msg)}</small>`:''}</td><td>${esc(e.cerebro)} ${e.status?'· '+esc(e.status):''}</td><td class="n">${esc(e.n)}</td></tr>`).join('')}</table>`:'<p class="vacio">Ninguno esta semana. 🎉</p>';
   const inf=(d.informes||[]); $('infN').textContent=inf.length?'· '+inf.length:'';
-  $('infs').innerHTML=inf.length?inf.map((x,i)=>`<details class="inf"><summary><b>${esc(x.app)} ${esc(x.version)}</b><small>${esc(haceTxt(x.at))}</small></summary><pre>${esc(x.texto)}</pre><div class="links"><button class="btn chico" type="button" data-copia="${i}">Copiar</button>${v34()?`<button class="btn chico" type="button" data-res="${esc(x.at)}">Ya lo arreglé</button>`:''}</div></details>`).join(''):'<p class="vacio">Ninguno. 🎉</p>';
+  $('infs').innerHTML=inf.length?inf.map((x,i)=>`<details class="inf"><summary><b>${esc(x.app)} ${esc(x.version)}</b><small>${esc(haceTxt(x.at))}</small></summary><pre>${esc(x.texto)}</pre><div class="links"><button class="btn chico" type="button" data-copia="${i}">Copiar</button>${v34()&&poder('informes/borrar')?`<button class="btn chico" type="button" data-res="${esc(x.at)}">Ya lo arreglé</button>`:''}</div></details>`).join(''):'<p class="vacio">Ninguno. 🎉</p>';
   $('ptoProb').textContent=(inf.length+(errs.filter(e=>e.cerebro!=='d1').length?1:0))||'';
   $('resumen30').innerHTML=resumen30();
   requestAnimationFrame(()=>document.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=Math.max(2,+b.dataset.w)+'%'));
@@ -687,10 +701,11 @@ function pintarSistema(){
   if(d && d.desde) f.push(['Anda sin cortes desde', new Date(d.desde).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false})]);
   if(d && d.enlaces) f.push(['Base de datos', d.enlaces.db?'conectada':'falta'],['Workers AI', d.enlaces.ai?'conectado':'falta'],['Llaves de Groq', String(d.enlaces.llaves)],['Gemini', d.enlaces.gemini?'sí':'no']);
   if(d && d.config) f.push(['Piensa con', MODN[d.config.modelo]||d.config.modelo]);
+  if(d && d.quien) f.push(['Entraste como', d.quien]);
   $('srv').innerHTML=f.length?f.map(([k,v])=>`<div class="fila"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join(''):'<p class="vacio">Sin datos.</p>';
   const Q={'siesta':'🌙 Siesta','siesta programada':'⏰ Siesta programada','despertar':'☀️ La despertaste','mensaje':'📡 Mensaje','mensaje borrado':'🧽 Mensaje borrado','ajustes':'⚙️ Ajustes','informe resuelto':'✅ Informe resuelto','informes borrados':'🗑️ Informes borrados','problemas limpiados':'🧹 Problemas limpiados'};
   const b=(d&&d.bitacora)||[];
-  $('bita').innerHTML=b.length?b.map(x=>`<li><time>${esc(new Date(x.at).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}))}</time><div>${esc(Q[x.que]||x.que)}${x.det?`<small>${esc(x.det)}</small>`:''}</div></li>`).join(''):`<li><p class="vacio">${d&&d.config?'Todavía nada. Acá queda lo que hagas desde el mando.':'Aparece con el servidor 3.4.'}</p></li>`;
+  $('bita').innerHTML=b.length?b.map(x=>`<li><time>${esc(new Date(x.at).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}))}</time><div>${esc(Q[x.que]||x.que)}${x.quien?` · ${esc(x.quien)}`:''}${x.det?`<small>${esc(x.det)}</small>`:''}</div></li>`).join(''):`<li><p class="vacio">${d&&d.config?'Todavía nada. Acá queda lo que hagas desde el mando.':'Aparece con el servidor 3.4.'}</p></li>`;
 }
 $('llProbar').onclick=async()=>{ const b=$('llProbar'); b.disabled=true; $('llaves').innerHTML='<p class="vacio">Probando…</p>';
   try{ const r=await api('/admin/llaves',{}); $('llaves').innerHTML=r.llaves.map(x=>`<div class="fila"><span>${esc(x.que)}</span><span class="chip ${x.ok?'ok':'mal'}">${x.ok?'anda'+(x.ms?' · '+x.ms+' ms':''):x.status===401?'llave inválida':x.status===429?'sin cupo':x.status?'error '+x.status:'falta'}</span></div>`).join(''); if(r.llaves.every(x=>x.ok)) logro('llaves'); }
