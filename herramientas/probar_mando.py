@@ -37,7 +37,7 @@ BASE = {
     'config': {'modelo': 'llama-3.3-70b-versatile', 'forzar': False, 'respaldo': True, 'voz': True, 'yt': True,
                'informes': True, 'cupo': {'chat': 100, 'oido': 50, 'voz': 50, 'yt': 20}, 'cupos': {}},
     'modelos': [{'id': 'llama-3.3-70b-versatile', 'nombre': 'Llama 3.3'}], 'tareas': [],
-    'bitacora': [{'at': '2026-12-03T10:00:00Z', 'quien': 'jota', 'que': 'problemas limpiados', 'det': ''}],
+    'bitacora': [{'at': '2026-12-03T10:00:00Z', 'quien': 'hizgofv', 'que': 'problemas limpiados', 'det': ''}],
     'enlaces': {'db': True, 'ai': True, 'llaves': 1, 'gemini': True}, 'fallas': [],
 }
 
@@ -103,10 +103,10 @@ async def main():
         ok(t == ['inicio', 'control', 'problemas', 'tareas', 'crecer', 'sistema'], f've las seis pestañas ({t})')
         ok(all(v > 0 for v in c.values()), f'y todo lo que toca el servidor ({c})')
         ok('Entraste como' in srv and 'dueño' in srv, 'la página dice con qué clave entró')
-        ok('jota' in bita, 'y la bitácora dice quién hizo cada cosa')
+        ok('hizgofv' in bita, 'y la bitácora dice quién hizo cada cosa')
 
-        print('\n— la clave del que trabaja con nosotros: mira, anota tareas y limpia')
-        t, c, srv, _ = await entrar(pw, conPoderes(['estado', 'tareas', 'informes/borrar', 'errores/borrar'], 'jota'))
+        print('\n— la clave de hizgoFv: mira, anota tareas y limpia')
+        t, c, srv, _ = await entrar(pw, conPoderes(['estado', 'tareas', 'informes/borrar', 'errores/borrar'], 'hizgofv'))
         ok('control' not in t, f'no ve Control, que es donde se apaga todo ({t})')
         ok({'inicio', 'problemas', 'tareas'} <= set(t), 'sí ve Inicio, Problemas y Tareas')
         ok(c['siesta'] == 0, 'no puede apagar la inteligencia de todas las FRIDAY')
@@ -114,7 +114,7 @@ async def main():
         ok(c['config'] == 0, 'no puede cambiar los ajustes del servidor')
         ok(c['llaves'] == 0, 'no puede probar las llaves de los proveedores')
         ok(c['errores/borrar'] > 0 and c['informes/borrar'] > 0, 'sí puede marcar como arreglado lo que arregló')
-        ok('jota' in srv, 'y la página dice que entró como jota')
+        ok('hizgofv' in srv, 'y la página dice que entró como hizgofv')
 
         print('\n— una clave de solo mirar')
         t, c, _, _ = await entrar(pw, conPoderes(['estado'], 'ana'))
