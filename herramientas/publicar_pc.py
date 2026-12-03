@@ -235,9 +235,17 @@ def nueva_al_dia(sitio, firmar, ver_pagina, nov, codigo=None):
         if viejo['exe'] == vexe and hv.get('FRIDAY-nueva.exe') != huella(exe):
             sys.exit(f'nueva: cambió el programa pero sigue diciendo {vexe}: subí appVersion')
 
+    # La ventana propia: la compila la maquina de Windows del repo privado y queda ahi. Si esta,
+    # viaja con la actualizacion y se instala al lado del programa; si no esta, no pasa nada, porque
+    # FRIDAY sigue abriendose en el navegador como siempre.
+    vent = os.path.join(sitio, 'descargas', 'friday-ventana.exe')
+    partes = [('FRIDAY-nueva.exe', exe, f'nueva{vexe}'),
+              ('friday.html', os.path.join(sitio, '..', 'work', 'pc105', 'FRIDAY', 'friday.html'), f'v{ver_pagina}')]
+    if os.path.exists(vent):
+        partes.append(('friday-ventana.exe', vent, 'ventana-' + huella(vent)[:8]))
+
     archivos = []
-    for nombre, origen, carpeta in (('FRIDAY-nueva.exe', exe, f'nueva{vexe}'),
-                                   ('friday.html', os.path.join(sitio, '..', 'work', 'pc105', 'FRIDAY', 'friday.html'), f'v{ver_pagina}')):
+    for nombre, origen, carpeta in partes:
         if not os.path.exists(origen):
             sys.exit('nueva: no encuentro ' + origen)
         h = huella(origen)
