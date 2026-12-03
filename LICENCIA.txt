@@ -1,0 +1,12 @@
+FRIDAY — BufaLabs
+Copyright © 2026 BufaLabs. Todos los derechos reservados.
+
+Este programa y su código se publican únicamente para que las personas los usen tal como se
+distribuyen. No se autoriza copiarlos, modificarlos, redistribuirlos, publicarlos ni usarlos
+como base de otro producto, ni total ni parcialmente, sin permiso escrito de BufaLabs.
+
+Que el código sea legible no implica permiso de uso.
+
+No hace falta registrar nada para que esto valga: el derecho de autor es automático desde que la
+obra existe. Este archivo no crea el derecho, lo deja escrito, que es lo que evita que alguien
+suponga de buena fe que era libre.

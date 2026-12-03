@@ -1,0 +1,90 @@
+# Abrir FRIDAY en un Windows de verdad, antes de que la abra Pedro.
+#
+# Por qué existe: FRIDAY se compila para Windows desde una máquina Linux, y hasta ahora nadie la
+# abría en Windows hasta que la abría él. En una sola semana eso dejó pasar cinco cosas rotas: la
+# barra de arriba que no salía, el segundo plano que la dejaba invisible, las ventanas negras de
+# PowerShell, una tormenta que abría una ventana cada 25 segundos, y el arranque automático que
+# decía que sí y no arrancaba. Las cinco se agarran abriéndola una vez.
+#
+# Esto no prueba la parte visual —el runner no tiene a nadie mirando la pantalla— pero prueba lo
+# que más duele: que arranque, que no se caiga, que sirva la página y que se cierre bien. Y deja
+# el registro completo en la salida, que es donde se ve todo lo demás.
+
+name: Probar FRIDAY en Windows
+
+on:
+  push:
+    paths:
+      - 'descargas/FRIDAY-nueva.exe'
+      - '.github/workflows/probar-windows.yml'
+  workflow_dispatch:
+
+jobs:
+  abrirla:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Bajar solo el programa
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: descargas/FRIDAY-nueva.exe
+          sparse-checkout-cone-mode: false
+
+      - name: Mirar el programa por dentro
+        shell: pwsh
+        run: |
+          $f = Get-Item descargas\FRIDAY-nueva.exe
+          "tamaño: $([math]::Round($f.Length/1MB,1)) MB"
+          # el subsistema tiene que ser 2 (gráfico): con 3 abre una ventana negra de consola
+          $b = [IO.File]::ReadAllBytes($f.FullName)
+          $pe = [BitConverter]::ToInt32($b, 0x3C)
+          $sub = [BitConverter]::ToUInt16($b, $pe + 24 + 68)
+          "subsistema: $sub"
+          if ($sub -ne 2) { throw "MAL: subsistema $sub. Con 3 le abre una ventana negra al usuario." }
+
+      - name: Abrirla y ver si contesta
+        shell: pwsh
+        run: |
+          $env:FRIDAY_SIN_VENTANA = '1'   # no hay navegador que abrir acá
+          $env:FRIDAY_SIN_ISLA    = '1'   # ni escritorio donde poner la barra
+          $env:FRIDAY_DATOS       = "$env:RUNNER_TEMP\datos-friday"
+          $p = Start-Process -FilePath (Resolve-Path descargas\FRIDAY-nueva.exe) -PassThru
+          "arrancó con el número de proceso $($p.Id)"
+
+          $ok = $false
+          foreach ($i in 1..40) {
+            Start-Sleep -Milliseconds 500
+            if ($p.HasExited) { throw "MAL: se murió sola a los $($i*0.5) segundos (código $($p.ExitCode))." }
+            try {
+              $r = Invoke-WebRequest -Uri http://127.0.0.1:8765/ -UseBasicParsing -TimeoutSec 3
+              if ($r.StatusCode -eq 200) { $ok = $true; break }
+            } catch { }
+          }
+          if (-not $ok) { throw "MAL: arrancó pero no contestó en 20 segundos." }
+          "contesta en el puerto 8765"
+
+          # lo que sirve tiene que ser FRIDAY, no una página de error
+          $html = (Invoke-WebRequest -Uri http://127.0.0.1:8765/ -UseBasicParsing).Content
+          if ($html -notmatch "const FRIDAY_VER='([0-9.]+)'") { throw "MAL: lo que sirve no parece FRIDAY." }
+          "sirve la página FRIDAY $($Matches[1])"
+
+          # y que se cierre cuando se lo piden, sin tener que matarla
+          try { Invoke-WebRequest -Uri 'http://127.0.0.1:8765/__ctl?op=apagar' -UseBasicParsing -TimeoutSec 5 | Out-Null } catch { }
+          if (-not $p.WaitForExit(8000)) {
+            $p.Kill()
+            throw "MAL: no se cerró cuando se lo pedí; la tuve que matar."
+          }
+          "se cerró sola cuando se lo pedí"
+
+      - name: Lo que anotó mientras tanto
+        if: always()
+        shell: pwsh
+        run: |
+          $log = "$env:RUNNER_TEMP\datos-friday\friday-log.txt"
+          if (-not (Test-Path $log)) { "no dejó registro"; exit 0 }
+          Get-Content $log
+          $t = Get-Content $log -Raw
+          # un pánico es el programa rompiéndose: eso no se negocia
+          if ($t -match 'panic:') { throw "MAL: se rompió. Buscá «panic:» más arriba." }
+          # y si una mano contesta que no puede, quiero enterarme acá y no por Pedro
+          if ($t -match 'todav[íi]a no puedo') { "OJO: alguna mano contestó «todavía no puedo»." }
