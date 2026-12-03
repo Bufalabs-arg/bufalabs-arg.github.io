@@ -16,3 +16,7 @@ jobs:
           python-version: '3.12'
       - run: pip install cryptography
       - run: python herramientas/revisar.py
+      - name: El corte del micrófono de la página publicada
+        # Que el corte pueda volver a subir. Sin esto quedaba bajo para siempre y FRIDAY le
+        # mandaba a Whisper cada tecla y el ventilador.
+        run: node herramientas/probar_corte_microfono.mjs
