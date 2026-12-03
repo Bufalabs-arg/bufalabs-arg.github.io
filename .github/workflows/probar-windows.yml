@@ -48,7 +48,11 @@ jobs:
           $env:FRIDAY_SIN_VENTANA = '1'   # no hay navegador que abrir acá
           $env:FRIDAY_SIN_ISLA    = '1'   # ni escritorio donde poner la barra
           $env:FRIDAY_DATOS       = "$env:RUNNER_TEMP\datos-friday"
-          $p = Start-Process -FilePath (Resolve-Path descargas\FRIDAY-nueva.exe) -PassThru
+          # Con «--servidor» arranca y se queda. Sin eso, FRIDAY se relanza a sí misma en segundo
+          # plano y el proceso que uno arrancó sale enseguida con código 0: la primera versión de
+          # esta prueba miraba ese proceso y cantaba «se murió sola a los 0.5 segundos». El
+          # programa estaba bien; la prueba estaba mal.
+          $p = Start-Process -FilePath (Resolve-Path descargas\FRIDAY-nueva.exe) -ArgumentList '--servidor' -PassThru
           "arrancó con el número de proceso $($p.Id)"
 
           $ok = $false
