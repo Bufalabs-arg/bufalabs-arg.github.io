@@ -509,7 +509,7 @@ body.guardia .gpill{display:inline-flex;animation:gblink 2s ease-in-out infinite
 .status{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font:600 18px var(--text);white-space:nowrap}
 .status i{width:10px;height:10px;border-radius:50%;background:var(--leaf);flex:0 0 10px;box-shadow:0 0 10px var(--leaf)}
 .status.listen{color:var(--friday)}.status.listen i{background:var(--friday);box-shadow:0 0 12px var(--friday);animation:pulse 1s ease-in-out infinite}
-.status.think{color:var(--lamp)}.status.think i{background:var(--lamp);box-shadow:0 0 12px var(--lamp);animation:pulse .7s ease-in-out infinite}
+.status.think i{background:var(--lamp);box-shadow:0 0 12px var(--lamp);animation:pulse .7s ease-in-out infinite}
 .status.warn{color:var(--alert)}.status.warn i{background:var(--alert);box-shadow:0 0 10px var(--alert)}
 .status.off i{background:var(--ink-3);box-shadow:none}
 @keyframes pulse{50%{transform:scale(.55);opacity:.55}}
@@ -539,15 +539,6 @@ body.talking .dock{opacity:0;pointer-events:none}
 body.speaking .talk .fwrap::before{animation-duration:1.1s}
 @keyframes halo{50%{transform:scale(1.12);opacity:.7}}
 #face{width:100%;height:100%;position:relative;cursor:pointer}
-/* El color de lo que está haciendo, también en la cara.
-   Antes el estado se veía en un puntito de 8 píxeles abajo a la derecha, y nada más: desde el
-   sillón, pensando y «algo se rompió» se veían igual. Son los mismos colores que la barra de
-   arriba en la compu y que el orbe del celu. */
-.fface{transition:filter .45s ease}
-[data-modo="thinking"] .fface{filter:drop-shadow(0 0 22px color-mix(in srgb,var(--lamp) 70%,transparent))}
-[data-modo="listening"] .fface{filter:drop-shadow(0 0 20px color-mix(in srgb,var(--friday) 65%,transparent))}
-[data-modo="error"] .fface{filter:drop-shadow(0 0 24px color-mix(in srgb,var(--alert) 75%,transparent))}
-@media (prefers-reduced-motion:reduce){ .fface{transition:none} }
 #face svg,.fface svg{width:100%;height:100%;overflow:visible;display:block}
 .tx{min-width:0;max-width:980px;display:flex;flex-direction:column}
 .her{--fs:50px;--capY:0px;margin:0;font:600 var(--fs)/1.16 var(--disp);font-variation-settings:"opsz" 60;letter-spacing:-.012em;max-height:calc(var(--fs)*1.16*3 + 6px);overflow:hidden;transition:opacity 1.2s}
@@ -3554,9 +3545,6 @@ function say(text, emo){
   if(Turno.callado()) return;   // lo está contestando la compu
   stopTalk(); capReset(); tts.shown=spokenForm(text); capText(tts.shown);
   try{ mostrarDijo(text); }catch(e){}
-  // «worried» es como FRIDAY ya marcaba, en toda la tablet, que algo no salió: contar eso una sola
-  // vez acá alcanza para que el color lo muestre en todos los casos, sin tocar veinte lugares.
-  if(emo==='worried') try{ marcarError(); }catch(e){}
   if(emo) faceSet(emo, 2600);
   const parts=tts.shown.match(/[^.!?¡¿]+[.!?]*\s*|.+$/g)||[tts.shown];
   for(const p of parts) speakChunk(p);
@@ -3619,19 +3607,8 @@ function mostrarDijo(txt){
 function capDone(){ capSay(cap.words.length); $('her').classList.add('done'); clearTimeout(cap.fadeT); cap.fadeT=setTimeout(()=>{ if(!speakingNow()) $('her').classList.add('fade'); }, 20000); }
 
 // ---------------------------------------------------------------- estado en pantalla
-// El modo queda escrito en el body para que el color de la cara lo siga desde el CSS. «error» no
-// es un modo de verdad —no cambia lo que FRIDAY hace—: es para que se VEA que algo salió mal, así
-// que vuelve solo a los seis segundos.
-let errorHasta=0;
-function marcarError(){
-  errorHasta=Date.now()+6000;
-  document.body.dataset.modo='error';
-  setTimeout(()=>{ if(Date.now()>=errorHasta) document.body.dataset.modo=state.mode; }, 6100);
-  renderStatus();
-}
 function setMode(m){
   const was=state.mode; state.mode=m; renderStatus();
-  if(Date.now()>=errorHasta) document.body.dataset.modo=m;
   try{ PENSAR.halo($('face'), m==='thinking'); PENSAR.halo($('dFace'), m==='thinking'); }catch(e){}
   if(m==='listening' || m==='thinking'){ FACE.cur=m; FACE.until=Date.now()+60000; faceApply(); }
   else if(['listening','thinking'].includes(FACE.cur)){ FACE.until=0; faceApply(); }
@@ -3640,8 +3617,7 @@ function setMode(m){
 function renderStatus(){
   const el=$('status'); if(!el) return; const now=Date.now(), cool=Math.max(stt.coolUntil||0, stt.coolPeek||0);
   let cls='', txt='Lista';
-  if(Date.now()<errorHasta){ cls='warn'; txt='Algo salió mal'; }
-  else if(!navigator.onLine){ cls='warn'; txt='Sin internet'; }
+  if(!navigator.onLine){ cls='warn'; txt='Sin internet'; }
   
   else if(state.mode==='listening'){ cls='listen'; txt='Te escucho…'; }
   else if(state.mode==='thinking'){ cls='think'; txt='Pensando…'; }

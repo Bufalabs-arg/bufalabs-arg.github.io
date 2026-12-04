@@ -28,17 +28,13 @@
 <style>
 :root{
   --ink:#030a14; --accent:#4cc9ff; --accent-rgb:76,201,255; --accent2:#ff9a3c;
-  /* los colores de cuando piensa y de cuando algo salió mal: los mismos que la barra de
-     arriba en la compu, para que FRIDAY se vea igual en los tres lados */
-  --pensar-rgb:176,128,255; --error-rgb:255,70,70;
   --text:#e6f6ff; --muted:#7f9db4; --card:rgba(255,255,255,.04); --card2:rgba(10,32,54,.92);
   --line:rgba(var(--accent-rgb),.2); --line2:rgba(var(--accent-rgb),.42);
   --ok:#3dffa8; --warn:#ffc04d; --bad:#ff5c6c;
   --font:"Rajdhani","Segoe UI",system-ui,-apple-system,sans-serif; --display:"Orbitron","Rajdhani","Segoe UI",sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
 }
-html[data-theme="friday"]{ --ink:#07101c; --accent:#ffb547; --accent-rgb:255,181,71; --accent2:#9ed8ff; --muted:#8f93a3; --card2:rgba(22,28,42,.94);
-  --pensar-rgb:205,120,255; --error-rgb:255,70,70; }
+html[data-theme="friday"]{ --ink:#07101c; --accent:#ffb547; --accent-rgb:255,181,71; --accent2:#9ed8ff; --muted:#8f93a3; --card2:rgba(22,28,42,.94); }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--ink);color:var(--text);font:500 16px/1.4 var(--font);overscroll-behavior:none}
 /* que se sienta app: nada de seleccionar al tocar, ni el menú de mantener apretado, ni zoom con doble toque */
@@ -4044,7 +4040,7 @@ async function mirarArchivo(dataUrl, pdf, nombre, pedido){
       if(!r.ok) continue; const d=await r.json(); t=(d.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim(); if(t) break; }catch(e){}
   }
   busy=false; orbState='idle';
-  if(!t){ el.textContent='No pude mirarlo ahora. Probá de nuevo en un ratito.'; marcarError(); setStatus('warn','Con problemas'); return; }
+  if(!t){ el.textContent='No pude mirarlo ahora. Probá de nuevo en un ratito.'; setStatus('warn','Con problemas'); return; }
   el.textContent=t; scrollDown(); say(t); pushHistory({role:'assistant', content:t}); setStatus('ok','Lista'); convoArm=true;
 }
 async function recibirArchivo(f){
@@ -4088,7 +4084,7 @@ async function mirarFotos(fotos, preg){
   const el=typingEl(fotos[0].tipo==='video'?'Mirando el video':fotos.length>1?'Mirando las fotos':fotos[0].tipo==='gif'?'Mirando el GIF':'Mirando la foto');
   let r={texto:''}; try{ r=await FOTOS.mirar({fotos, pregunta:preg, alBuscar:q=>PENSAR.que(q)}); }catch(e){}
   busy=false; orbState='idle';
-  if(!r.texto){ el.textContent=r.error==='sin_llave'?'Para mirar fotos necesito la llave de Gemini o de Groq (Más → Cerebro).':'No pude mirarla ahora. Probá de nuevo en un ratito.'; marcarError(); setStatus('warn','Con problemas'); return; }
+  if(!r.texto){ el.textContent=r.error==='sin_llave'?'Para mirar fotos necesito la llave de Gemini o de Groq (Más → Cerebro).':'No pude mirarla ahora. Probá de nuevo en un ratito.'; setStatus('warn','Con problemas'); return; }
   el.textContent=r.texto; const x=FOTOS.extras(r); if(x) el.appendChild(x);
   scrollDown(); say(r.texto); pushHistory({role:'assistant', content:r.texto+(r.sitio?' (El lugar: '+r.sitio+')':'')}); setStatus('ok','Lista'); convoArm=true;
   try{ PER.anotar('📸 '+r.texto.slice(0,80)); }catch(e){}
@@ -5028,7 +5024,7 @@ async function turn(extra, depth=0){
   if(fallo && fallo.message!=='llave' && ultimaQ){ PER.guardar(ultimaQ, fallo.message); el.textContent = fallo.message==='sin_internet' ? 'Estoy sin internet: me lo anoto y lo hago apenas vuelva.' : PER.fraseCaida(); say(el.textContent); busy=false; orbState='idle'; setStatus('warn','Lo anoté para cuando vuelva'); return; }
   if(fallo){ const e=fallo;
     el.textContent = e.message==='llave' ? 'Tu llave de Groq no funciona. Revisala en Más → Cerebro.' : e.message==='sin_internet' ? 'No tengo internet ahora. Probá en un ratito.' : e.message==='tarda' ? 'Mi cerebro está tardando demasiado. Probá de nuevo en un ratito.' : e.message==='vacia' ? 'No me salió la respuesta. ¿Me lo repetís?' : 'Se me trabó algo ('+e.message+'). Probá de nuevo.';
-    say(el.textContent); busy=false; orbState='idle'; marcarError(); setStatus('warn','Con problemas'); return;
+    say(el.textContent); busy=false; orbState='idle'; setStatus('warn','Con problemas'); return;
   }
   const v=visible(full); const rest=v.slice(spoken).trim(); if(rest) say(rest);
   if(!v) el.remove(); else el.textContent=v;
@@ -7429,30 +7425,8 @@ function demoTick(first){
 if(PANEL){ getNews().catch(()=>{}); }
 
 // ================================================================ la cara de FRIDAY (igual que en la compu)
-function colorCSS(nombre, porOmision){ const v=getComputedStyle(document.documentElement).getPropertyValue(nombre).split(',').map(x=>+x); return v.length===3&&!v.some(isNaN)?v:porOmision; }
-function accentRGB(){ return colorCSS('--accent-rgb', [76,201,255]); }
+function accentRGB(){ const v=getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').split(',').map(x=>+x); return v.length===3&&!v.some(isNaN)?v:[76,201,255]; }
 let ACC=accentRGB();
-
-// El color del orbe según lo que esté haciendo: violeta mientras piensa, rojo si algo salió mal.
-//
-// Antes el orbe cambiaba de forma y de velocidad pero no de color, así que «pensando» y «algo se
-// rompió» se veían igual de lejos. En la compu la barra de arriba sí cambia de color, y Pedro
-// quiere eso mismo acá y en la tablet. Son los mismos tres colores.
-let errorHasta=0;
-function marcarError(){ errorHasta=Date.now()+6000; }
-function colorDelEstado(){
-  if(Date.now()<errorHasta) return colorCSS('--error-rgb', [255,70,70]);
-  if(orbState==='think')    return colorCSS('--pensar-rgb', [176,128,255]);
-  return ACC;
-}
-// Que el color llegue de a poco y no de un salto: un cambio brusco en la pantalla molesta, y
-// además el estado va y viene rápido.
-let colAhora=accentRGB();
-function colorSuave(dt){
-  const t=colorDelEstado(), k=Math.min(1, dt*6);
-  for(let i=0;i<3;i++) colAhora[i]+=(t[i]-colAhora[i])*k;
-  return [colAhora[0]|0, colAhora[1]|0, colAhora[2]|0];
-}
 // fondo de hexágonos
 function drawBg(){
   const c=$('bgfx'), d=Math.min(2, devicePixelRatio||1), W=innerWidth, H=innerHeight;
@@ -7483,7 +7457,7 @@ function drawAvatarFace(c,R,t,now,dt){
   f.eo+=(T.eo-f.eo)*k; f.bl+=(T.bl-f.bl)*k; f.by+=(T.by-f.by)*k; f.mc+=(T.mc-f.mc)*k; f.mo+=(T.mo-f.mo)*km; f.lx+=(T.lx-f.lx)*k*.8; f.ly+=(T.ly-f.ly)*k*.8;
   if(now>f.nextBlink){ f.blinkAt=now; f.nextBlink=now+2200+Math.random()*4200; }
   const bp=(now-f.blinkAt)/150, open=1-((bp>=0&&bp<1)?Math.sin(bp*Math.PI):0)*0.95;
-  const [r,g,b]=colorSuave(1/60), rgb=`${r},${g},${b}`, dk=`${(r*.7)|0},${(g*.72)|0},${(b*.8)|0}`;
+  const [r,g,b]=ACC, rgb=`${r},${g},${b}`, dk=`${(r*.7)|0},${(g*.72)|0},${(b*.8)|0}`;
   const W=R*2.5, H=R*2.2, rad=R*0.82, bob=Math.sin(t*1.3)*R*0.03;
   c.save(); c.translate(0,bob);
   const hg=c.createRadialGradient(0,0,R*.6,0,0,R*2.1); hg.addColorStop(0,`rgba(${rgb},${.2+f.energy*.25})`); hg.addColorStop(1,`rgba(${rgb},0)`);
@@ -7511,8 +7485,7 @@ function drawAvatarFace(c,R,t,now,dt){
   c.restore();
 }
 function drawCoreFace(c,R,t,dt){
-  // El color sale del estado, no del tema fijo: violeta mientras piensa, rojo si algo salió mal.
-  const f=face, TAU=Math.PI*2, [r,g,b]=colorSuave(dt), C=a=>`rgba(${r},${g},${b},${a})`;
+  const f=face, TAU=Math.PI*2, [r,g,b]=ACC, C=a=>`rgba(${r},${g},${b},${a})`;
   const spd=orbState==='think'?3.2:orbState==='talk'?1.3:0.6;
   f.rot+=dt*0.35*spd; f.sweep+=dt*(orbState==='think'?4.5:0.9);
   const e=f.energy;
@@ -7547,7 +7520,7 @@ function faceLoop(cv, scale){
     c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,w,h);
     const R=Math.min(w/(face.kind==='avatar'?3.3:3.5), h/(face.kind==='avatar'?3.0:3.5))*scale;
     c.save(); c.translate(w/2,h/2);
-    try{ PENSAR.capa(c, R, t, orbState==='think', [r,g,b]); }catch(e){}
+    try{ PENSAR.capa(c, R, t, orbState==='think', ACC); }catch(e){}
     if(face.kind==='avatar') drawAvatarFace(c,R,t,now,dt); else drawCoreFace(c,R,t,dt);
     c.restore();
   })();
