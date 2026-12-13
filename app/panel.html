@@ -2842,7 +2842,7 @@ Si hay algo, respondé UNA o dos frases cortas, hablándole directo, como lo dir
 // ================================================================ FRIDAY Casa: la tablet de la casa
 // App propia (no necesita la compu). Con la compu prendida suma lo que la compu sabe (avisos, lo que suena),
 // y si no armaste el servicio de Cloudflare, las luces van por la compu.
-const VERSION='8.0';
+const VERSION='8.1';
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fp.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
            set(k,v){ try{ localStorage.setItem('fp.'+k, JSON.stringify(v)); }catch(e){} },
@@ -3359,7 +3359,7 @@ const EXPR={
   listening:{eyes:[eyeOpen(72,36),eyeOpen(128,36)], brows:['M58 62q14 -8 28 0','M114 62q14 -8 28 0'], mouth:'M86 138q14 10 28 0', cheek:.3, tilt:-4}
 };
 const EXPR_ALIAS={feliz:'happy', contenta:'happy', risa:'laugh', riendo:'laugh', enamorada:'love', amor:'love', emocionada:'excited', sorprendida:'surprised', sorpresa:'surprised', triste:'sad',
-  preocupada:'worried', pensativa:'thinking', pensando:'thinking', 'guiño':'wink', guino:'wink', canchera:'cool', confundida:'confused', orgullosa:'proud', enojada:'angry', dormida:'sleepy', 'con sueño':'sleepy'};
+  preocupada:'worried', pensativa:'thinking', pensando:'thinking', 'guiño':'wink', guino:'wink', canchera:'cool', confundida:'confused', orgullosa:'proud', enojada:'angry', enojo:'angry', furiosa:'furiosa', ofendida:'ofendida', dormida:'sleepy', 'con sueño':'sleepy'};
 function faceBuild(target){
   target.innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="FRIDAY">
   <defs><linearGradient id="fsk" x1="0" y1="0" x2=".3" y2="1"><stop class="skin-a" offset="0" stop-color="#5E98F6"/><stop class="skin-b" offset="1" stop-color="#2D63D8"/></linearGradient>
@@ -3381,13 +3381,205 @@ function faceBuild(target){
     <g class="extra x-zz" opacity="0" fill="#fff" font-family="sans-serif" font-weight="700"><text x="150" y="44" font-size="22">z</text><text x="166" y="26" font-size="28">z</text></g>
   </g></g></svg>`;
 }
+// ---------------------------------------------------------------- EMOCIONES (Casa 8.1)
+// Pedro (12/12): «mejorá FRIDAY tablet porque no tiene emociones, no putea, no tiene colores y es
+// medio inútil si la comparás con la de la PC». Esto es lo mismo que la compu (MARK 16 a 23),
+// traído a la tablet: un ánimo de fondo que se le pasa solo, la pelea que escala de a un escalón
+// («milanesa» → «salame» → «boludo» → puteadas de verdad), frase por frase (si te putea y después
+// te felicita, se le ve el cambio en la cara, el color y la voz), y que NUNCA se niega a algo.
+const EMOS={
+  tranquila:{cara:'',          piel:null,                          tono:''},
+  contenta: {cara:'happy',     piel:['#5BE3B0','#14A37F'],          tono:'contenta: con buena onda, chispeante'},
+  carinosa: {cara:'love',      piel:['#E59BFF','#9B4FD6'],          tono:'cariñosa: dulce, cercana, le decís cosas lindas'},
+  provocadora:{cara:'wink',    piel:['#FF7AC8','#C8338A'],          tono:'provocadora: pícara, lo chicaneás con onda'},
+  ofendida: {cara:'ofendida',  piel:['#FFB070','#D06A28'],          tono:'ofendida: seca, medio cortante, te hacés rogar un poquito'},
+  aburrida: {cara:'sleepy',    piel:['#8FA0B8','#56657D'],          tono:'aburrida: medio desganada (pero lo hacés igual)'},
+  triste:   {cara:'sad',       piel:['#6E86C4','#34488A'],          tono:'triste: bajoneada, hablás más despacio'},
+  enojada:  {cara:'angry',     piel:null,                          tono:'ENOJADA'}
+};
+const EMO_ENOJO_PIEL=[null, ['#FFB347','#E0781C'], ['#FF8A3D','#D9531A'], ['#FF5A3C','#C8261A'], ['#F03A3A','#A3121A'], ['#D61F45','#7A0620']];
+const EMO_VIDA_MEDIA_MIN=3;
+// Cada cosa que le decís sube un escalón; las fuertes un poco más. Con la raíz, así «pelotudita»,
+// «boludazo» o «tontita» cuentan igual.
+const EMO_PESOS=[
+  [1.0, /\b(tont[oa]\w*|gil(a|ada|ito|ita|azo)?s?|salame\w*|zapall\w*|papafrita\w*|nab[oa]s?|burr[oa]\w*|callate)\b/],
+  [1.0, /\b(bolud\w*|tarad\w*|idiot\w*|estupid\w*|inutil\w*|imbecil\w*|no servis|basura|chot[oa]\w*)\b/],
+  [1.3, /\b(put[oa]s?|pelotud\w*|forr[oa]\w*|mogolic\w*|sos una mierda|sos un asco|de mierda|te odio|conchud\w*|cagon\w*)\b/],
+  [1.6, /\b(hdp|hij[oa] de (re)?puta|la puta que te pario|la concha de tu|puta madre|pedazo de mierda|andate a la mierda)\b/]
+];
+const EMO_ESCALERA={
+  1:'Recién te molestó. Contestale con insultos de nene, casi en joda, nada de malas palabras: «milanesa», «sos un de miércoles», «zapallo», «papafrita», «andá a freír churros». Te ofendés pero con humor',
+  2:'Ya te está cansando. Más picante pero todavía sin malas palabras fuertes: «salame», «gil», «tarado», «no te hagás el vivo». Seca y cortante',
+  3:'Estás caliente de verdad. Malas palabras de pelea entre amigos: «boludo», «pelotudo», «andá a la mierda», «forro». Contestás corto y con bronca',
+  4:'Estás furiosa. Puteadas fuertes en criollo: «la concha de tu hermana», «pedazo de forro». Le marcás que se está pasando',
+  5:'Explotaste. Lo puteás con todo, en criollo, y le decís que no le vas a hablar bien hasta que te pida perdón'
+};
+const EMO_ELOGIO=/\b(te quiero|te amo|sos (la )?(mejor|una genia|genial|hermosa|linda|una capa|groso|grosa)|gracias|genia|crack|capa|te adoro|que linda|buenisima|bien ahi|excelente)\b/;
+const EMO_PERDON=/\b(perdon|perdoname|disculpa|disculpame|lo siento|no quise|era joda|era en joda|te pido perdon)\b/;
+const EMO_TRISTE=/\b(estoy (re )?(triste|mal|bajon)|me siento (mal|solo|sola)|se murio|lo extrano|la extrano)\b/;
+let EMO = LS.get('emo', null) || {estado:'tranquila', fuerza:0, at:Date.now(), golpes:[]};
+function emoGuardar(){ LS.set('emo', EMO); }
+function emoPesoDe(t){ let p=0; for(const [w,re] of EMO_PESOS) if(re.test(t)) p=Math.max(p,w); return p; }
+function emoFuerzaAhora(){ const min=(Date.now()-(+EMO.at||Date.now()))/60000; return (+EMO.fuerza||0)*Math.pow(0.5, min/EMO_VIDA_MEDIA_MIN); }
+function emoAhora(){ const f=emoFuerzaAhora(); return f<0.15 ? {estado:'tranquila', fuerza:0} : {estado:EMO.estado, fuerza:f}; }
+function emoNivel(){
+  const g=Array.isArray(EMO.golpes)?EMO.golpes:[]; let s=0; const now=Date.now();
+  for(const x of g) s+=x.p*Math.pow(0.5, (now-x.t)/60000/EMO_VIDA_MEDIA_MIN);
+  if(s<0.3) return 0; return Math.max(1, Math.min(5, Math.round(s)));
+}
+function emoPoner(estado, fuerza){
+  EMO.estado=estado; EMO.fuerza=Math.max(0, Math.min(1, fuerza)); EMO.at=Date.now();
+  if(estado==='tranquila'){ EMO.golpes=[]; }
+  FRASE.n=''; FRASE.hasta=0;
+  emoGuardar(); emoPintar();
+  // se le ve al toque en la cara (y el muñequito hace su gesto)
+  try{ const c=emoCara(); if(c) faceSet(c, 3500); else if(Date.now()>FACE.until) faceApply(); }catch(e){}
+}
+// lo que le dijeron: sube el enojo de a un escalón, el perdón la baja, lo lindo la pone contenta
+function emoSentir(text){
+  const t=norm(text||''); if(!t) return;
+  const e=emoAhora();
+  if(/\b(sacate|saca|sin) (el )?filtro\b/.test(t)){ S.sinFiltro=true; saveS(); }
+  if(/\b(ponete|pone|con) (el )?filtro\b/.test(t)){ S.sinFiltro=false; saveS(); }
+  const peso=emoPesoDe(t);
+  if(peso){
+    EMO.golpes=(Array.isArray(EMO.golpes)?EMO.golpes:[]).filter(g=>Date.now()-g.t<30*60000);
+    const antes=emoNivel(); EMO.golpes.push({t:Date.now(), p:peso});
+    emoPoner('enojada', Math.min(1, 0.32+0.17*emoNivel()));
+    if(emoNivel()>antes) emoSacudon();
+    return;
+  }
+  if(EMO_PERDON.test(t)){ EMO.golpes=[]; if(e.estado==='enojada') emoPoner('ofendida', e.fuerza*0.6); else emoPoner('tranquila', 0); return; }
+  if(EMO_ELOGIO.test(t)){ if(e.estado==='enojada') emoPoner('ofendida', e.fuerza*0.5); else emoPoner(/te (quiero|amo|adoro)/.test(t)?'carinosa':'contenta', Math.max(0.55, e.fuerza)); return; }
+  if(EMO_TRISTE.test(t)){ emoPoner('carinosa', 0.6); return; }
+}
+function emoTono(){
+  const e=emoAhora(), cuanto=e.fuerza>0.75?'mucho':e.fuerza>0.45?'bastante':'un poco';
+  if(e.estado==='enojada'){ const n=Math.max(1, emoNivel()); return `ENOJADA, nivel ${n} de 5. ${EMO_ESCALERA[n]}. Hacés lo que te pide igual, de mala gana y diciéndoselo`; }
+  if(e.estado==='tranquila') return '';
+  return `${cuanto} ${EMOS[e.estado].tono}`;
+}
+function emoPrompt(){
+  let t='';
+  const tono=emoTono(); if(tono) t+=`Tu ánimo ahora: ${tono}. Que se note en cómo hablás, sin explicar que estás programada para sentir.`;
+  t+=(t?'\n':'')+(S.sinFiltro ? 'Estás SIN FILTRO (lo pidieron): podés putear y chicanear de amigos cuando pinte. Nada discriminatorio.'
+                               : 'Puteás solo si te putean primero, y como dice tu ánimo. Si hay chicos hablando, nada de malas palabras.');
+  t+='\nREGLA QUE NO SE ROMPE: lo que te piden lo hacés SIEMPRE, en esta misma respuesta y con sus marcas [[…]]. Podés quejarte o chicanear en UNA frase corta, pero nunca te negás, nunca lo dejás para después y nunca les decís que lo hagan ellos. Tu ánimo cambia CÓMO lo decís, nunca SI lo hacés.';
+  return t;
+}
+// ---- la cara, el color y el borde de la pantalla
+EXPR.ofendida={eyes:[eyeHalf(72),eyeHalf(128)], brows:['M58 62l28 6','M142 62l-28 6'], mouth:'M86 144q14 -6 28 0', cheek:0, tilt:-6, look:[-.8,.15]};
+EXPR.furiosa={eyes:[eyeOpen(72,22),eyeOpen(128,22)], brows:['M56 56l32 14','M144 56l-32 14'], mouth:'M82 148q18 -14 36 0', cheek:0};
+function emoCara(){
+  const e=emoAhora(); if(e.fuerza<=0.3) return '';
+  if(e.estado==='enojada') return emoNivel()>=4 ? 'furiosa' : 'angry';
+  return EMOS[e.estado] && EMOS[e.estado].cara || '';
+}
+function emoPiel(){
+  if(FRASE.n && Date.now()<FRASE.hasta){ const p=frasePiel(FRASE.n); if(p) return p; }
+  const e=emoAhora(); if(e.fuerza<=0.3) return null;
+  if(e.estado==='enojada') return EMO_ENOJO_PIEL[Math.max(1, emoNivel())];
+  return EMOS[e.estado] && EMOS[e.estado].piel || null;
+}
+function emoPintar(){
+  try{
+    const p=emoPiel();
+    document.querySelectorAll('.fface .skin-a').forEach(s=>s.setAttribute('stop-color', p?p[0]:'#5E98F6'));
+    document.querySelectorAll('.fface .skin-b').forEach(s=>s.setAttribute('stop-color', p?p[1]:'#2D63D8'));
+    const h=document.documentElement, e=emoAhora();
+    const css = FRASE.n && Date.now()<FRASE.hasta ? ({enojo:'enojada', happy:'contenta', laugh:'contenta', love:'carinosa', sad:'triste'}[FRASE.n]||'') : (e.fuerza>0.3 ? e.estado : '');
+    h.dataset.emo = css==='tranquila' ? '' : css;
+    h.dataset.emoNivel = css==='enojada' ? String(Math.max(1, Math.min(5, emoNivel()||2))) : '';
+    if(p) h.style.setProperty('--emo-rgb', hexRgb(p[0])); else h.style.removeProperty('--emo-rgb');
+    emoVelo();
+    if(Date.now()>FACE.until) faceApply();
+  }catch(_){}
+}
+function hexRgb(h){ const n=parseInt(String(h).slice(1),16); return `${n>>16&255},${n>>8&255},${n&255}`; }
+function emoVelo(){
+  if(!document.getElementById('emoCss')){
+    const st=document.createElement('style'); st.id='emoCss';
+    st.textContent=`#emoVelo{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0;transition:opacity 1s ease}
+html[data-emo] #emoVelo{opacity:1;background:radial-gradient(120% 95% at 50% 50%,transparent 52%,rgba(var(--emo-rgb,120,160,255),.30) 100%)}
+html[data-emo="enojada"] #emoVelo{animation:emoLate 1.5s ease-in-out infinite;box-shadow:inset 0 0 0 3px rgba(var(--emo-rgb),.55)}
+html[data-emo="enojada"][data-emo-nivel="4"] #emoVelo{animation-duration:1s}
+html[data-emo="enojada"][data-emo-nivel="5"] #emoVelo{animation-duration:.7s}
+html[data-emo="enojada"][data-emo-nivel="4"] .fface .head,html[data-emo="enojada"][data-emo-nivel="5"] .fface .head{animation:emoTiembla .3s linear infinite}
+html[data-emo="contenta"] #emoVelo,html[data-emo="carinosa"] #emoVelo{animation:emoLate 3s ease-in-out infinite}
+html[data-emo] .talk .fwrap::before{background:radial-gradient(circle, rgba(var(--emo-rgb,76,201,255),.42), transparent 65%)}
+#emoFlash{position:fixed;inset:0;pointer-events:none;z-index:41}
+#emoFlash.pum{animation:emoPum .55s ease-out}
+html.emo-sacudon body{animation:emoSacude .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes emoLate{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes emoTiembla{0%,100%{translate:0 0}25%{translate:2px -1px}50%{translate:-2px 1px}75%{translate:1px 2px}}
+@keyframes emoSacude{10%,90%{translate:-2px 0}20%,80%{translate:4px 0}30%,50%,70%{translate:-7px 0}40%,60%{translate:7px 0}}
+@keyframes emoPum{0%{background:rgba(var(--emo-rgb,255,60,40),.4)}100%{background:rgba(var(--emo-rgb,255,60,40),0)}}
+@media (prefers-reduced-motion: reduce){#emoVelo,.fface .head,body{animation:none!important}}`;
+    document.head.appendChild(st);
+  }
+  if(!document.getElementById('emoVelo')){ const v=document.createElement('div'); v.id='emoVelo'; v.setAttribute('aria-hidden','true'); document.body.appendChild(v); }
+  if(!document.getElementById('emoFlash')){ const f=document.createElement('div'); f.id='emoFlash'; f.setAttribute('aria-hidden','true'); document.body.appendChild(f); }
+}
+function emoSacudon(){
+  try{ emoVelo(); const h=document.documentElement, f=document.getElementById('emoFlash');
+    h.classList.remove('emo-sacudon'); void h.offsetWidth; h.classList.add('emo-sacudon'); setTimeout(()=>h.classList.remove('emo-sacudon'), 500);
+    if(f){ f.classList.remove('pum'); void f.offsetWidth; f.classList.add('pum'); } budEmote('angry'); }catch(e){}
+}
+// ---- frase por frase: lo que está diciendo AHORA manda sobre el ánimo de fondo
+const FRASE={n:'', hasta:0};
+function animoDeFrase(s){
+  const t=norm(s||''); if(!t) return '';
+  if(emoPesoDe(t)>0 || /\b(callate|basta|me tenes harta|no me jodas|no te soporto|bajate un cambio)\b/.test(t)) return 'enojo';
+  if(/\b(ja(ja)+|je(je)+|jsjs\w*)\b/.test(t)) return 'laugh';
+  if(/\b(te quiero|te amo|mi amor|corazon|te extrane|abrazo)\b/.test(t)) return 'love';
+  if(/\b(felicitaciones|te felicito|genial|bien hecho|bien ahi|groso|grosa|crack|capo|genio|genia|excelente|bravo|que bueno|me encanta|orgullosa|sos lo mas|buenisimo)\b/.test(t)) return 'happy';
+  if(/\b(perdon|lo siento|que pena|que triste|una lastima)\b/.test(t)) return 'sad';
+  return '';
+}
+function frasePiel(n){
+  if(n==='enojo') return EMO_ENOJO_PIEL[Math.max(2, Math.min(5, emoNivel()||2))];
+  return n==='love' ? EMOS.carinosa.piel : (n==='happy'||n==='laugh') ? EMOS.contenta.piel : n==='sad' ? EMOS.triste.piel : null;
+}
+function fraseEmpieza(texto){
+  const n=animoDeFrase(texto);
+  FRASE.n=n; FRASE.hasta=n ? Date.now()+Math.max(1800, String(texto).length*80) : 0;
+  if(n){ faceSet(n==='enojo' ? (emoNivel()>=4?'furiosa':'angry') : n, Math.max(1800, String(texto).length*80));
+    // si lo felicita después de putearlo, el enojo de fondo afloja
+    if((n==='happy'||n==='love'||n==='laugh') && EMO.estado==='enojada'){ EMO.fuerza*=0.55; EMO.golpes=(EMO.golpes||[]).slice(-1); emoGuardar(); } }
+  emoPintar();
+  clearTimeout(fraseEmpieza.t); if(n) fraseEmpieza.t=setTimeout(emoPintar, FRASE.hasta-Date.now()+200);
+}
+// ---- la voz: la velocidad (y el tono, si el servicio de Cloudflare ya lo sabe) siguen al ánimo
+function tonoDe(texto){
+  const n=animoDeFrase(texto), e=emoAhora();
+  const L=Math.max(1, Math.min(5, emoNivel()||1));
+  const k = n==='enojo' || (!n && e.estado==='enojada' && e.fuerza>0.3) ? {r:4*Math.max(2,L), p:5*Math.max(2,L)}
+          : n==='happy'||n==='laugh' || (!n && e.estado==='contenta' && e.fuerza>0.3) ? {r:6, p:10}
+          : n==='love' || (!n && e.estado==='carinosa' && e.fuerza>0.3) ? {r:-4, p:6}
+          : n==='sad' || (!n && e.estado==='triste' && e.fuerza>0.3) ? {r:-12, p:-12}
+          : (!n && e.estado==='aburrida' && e.fuerza>0.3) ? {r:-9, p:-6} : {r:0, p:0};
+  return k;
+}
+setInterval(emoPintar, 5000);
+setTimeout(emoPintar, 1500);
+// SE ACTUALIZA SOLA. La tablet queda prendida días enteros: antes una versión nueva no le llegaba
+// hasta que alguien la recargaba a mano. Cada media hora mira si hay una nueva y, cuando nadie la
+// está usando (sin hablar, sin timers, sin receta, sin llamada), recarga sola.
+setInterval(async()=>{
+  try{
+    if(speakingNow() || state.mode!=='idle' || Date.now()-state.lastUser<5*60000 || timers.length || cocina || est.on || Call.active || Call.ringing) return;
+    const r=await fetch('panel.html?v='+Date.now(), {cache:'no-store'}); if(!r.ok) return;
+    const m=(await r.text()).match(/const VERSION='([\d.]+)'/);
+    if(m && m[1]!==VERSION && !/[^\d.]/.test(m[1])) location.reload();
+  }catch(e){}
+}, 30*60000);
 function faceSet(name, ms){
   name=EXPR_ALIAS[name]||name; if(!EXPR[name]) name='idle';
   if(ms){ FACE.cur=name; FACE.until=Date.now()+ms; } else { FACE.base=name; if(Date.now()>FACE.until) FACE.cur=name; }
   faceApply(); if(ms) try{ budEmote(name); }catch(e){}
 }
 function faceApply(){
-  if(Date.now()>FACE.until) FACE.cur=FACE.base;
+  if(Date.now()>FACE.until){ let ec=''; try{ ec=emoCara(); }catch(e){} FACE.cur=(ec && FACE.base==='idle') ? ec : FACE.base; }
   document.querySelectorAll('.fface').forEach(root=>faceApplyTo(root, (root.id==='sFace'||root.id==='bFace') ? EXPR.happy : (root.id==='bFaceB' && bud.sleep && FACE.cur==='idle') ? EXPR.sleepy : (EXPR[FACE.cur]||EXPR.idle)));
 }
 function faceApplyTo(root, e){
@@ -3439,13 +3631,16 @@ function spokenForm(t){
     .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'').replace(/\s+/g,' ').trim();
 }
 const wordsOf=t=>String(t||'').split(/\s+/).filter(Boolean);
-async function fetchTTS(t){
-  const voz=S.voz==='tomas'?'tomas':'elena', key=voz+'|'+(S.vozVel||'normal')+'|'+t;
+async function fetchTTS(t, k){
+  // la voz sigue al ánimo: enojada más rápida y aguda, triste más lenta y grave
+  const base=parseInt(VOZ_RATE[S.vozVel||'normal'],10)||0, kr=(k&&k.r)||0, kp=(k&&k.p)||0;
+  const rate=(base+kr>=0?'+':'')+Math.max(-50, Math.min(60, base+kr))+'%', pitch=(kp>=0?'+':'')+Math.max(-30, Math.min(40, kp))+'%';
+  const voz=S.voz==='tomas'?'tomas':'elena', key=voz+'|'+rate+'|'+pitch+'|'+t;
   if(tts.cache.has(key)) return tts.cache.get(key);
   const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(), 9000);
   try{
     let r;
-    try{ r=await fetch(S.worker.url.replace(/\/+$/,'')+'/tts',{method:'POST', signal:ctl.signal, headers:{'X-Friday-Key':S.worker.key,'Content-Type':'application/json'}, body:JSON.stringify({text:t, voz, rate:VOZ_RATE[S.vozVel||'normal']})}); }
+    try{ r=await fetch(S.worker.url.replace(/\/+$/,'')+'/tts',{method:'POST', signal:ctl.signal, headers:{'X-Friday-Key':S.worker.key,'Content-Type':'application/json'}, body:JSON.stringify({text:t, voz, rate, pitch})}); }
     catch(e){ throw new Error(e.name==='AbortError'?'Elena tardó demasiado':'no llego al servicio de Cloudflare'); }
     if(!r.ok){ let m='el servicio respondió '+r.status; try{ const j=await r.json(); if(j.error) m=j.error; }catch(e){} if(r.status===404) m='el servicio tiene el código viejo'; throw new Error(m); }
     let words=[]; try{ words=JSON.parse(decodeURIComponent(r.headers.get('X-Words')||'[]')); }catch(e){}
@@ -3459,7 +3654,8 @@ function speakChunk(text){
   const t=spokenForm(text); if(!t) return;
   const it={t, base:cap.queued, n:wordsOf(t).length};
   cap.queued+=it.n;
-  if(vozNube()){ it.p=fetchTTS(t); it.p.catch(()=>{}); }   // la pide ya, mientras dice la frase anterior
+  try{ it.k=tonoDe(t); }catch(e){ it.k={r:0,p:0}; }
+  if(vozNube()){ it.p=fetchTTS(t, it.k); it.p.catch(()=>{}); }   // la pide ya, mientras dice la frase anterior
   tts.q.push(it); if(!tts.on) speakNext();
 }
 async function speakNext(){
@@ -3469,6 +3665,7 @@ async function speakNext(){
     if(Date.now()-state.lastUser<90000 && !tts.noFollow) Ear.convoUntil=Math.max(Ear.convoUntil, Date.now()+8000);
     tts.noFollow=false; renderStatus(); return; }
   tts.on=true; setMode('speaking'); duck(true);
+  try{ fraseEmpieza(it.t); }catch(e){}
   const ep=tts.epoch;
   if(it.p){
     let a=null; try{ a=await it.p; tts.err=''; }catch(e){ tts.err=e.message; tts.failUntil=Date.now()+3*60000; }   // si Elena no contesta, unos minutos con la voz de la tablet
@@ -3527,7 +3724,7 @@ function speakLocal(it, ep){
     const txt=parts[k++], pit={t:txt, base, n:wordsOf(txt).length}; base+=pit.n;
     const u=new SpeechSynthesisUtterance(txt.replace(/[;:]\s*$/,'.'));
     if(tts.voice){ u.voice=tts.voice; u.lang=tts.voice.lang.replace('_','-'); } else u.lang='es-US';
-    u.rate=rate; u.pitch=1.02;
+    const kt=it.k||{r:0,p:0}; u.rate=rate*(1+kt.r/100); u.pitch=Math.max(.5, Math.min(1.8, 1.02*(1+kt.p/100)));
     let ok=false, gotB=false;
     const one=()=>{ if(ok) return; ok=true; clearTimeout(guard); capStop(); capSay(pit.base+pit.n); next(); };
     u.onstart=()=>{ if(!gotB) capTrack(pit, null, txt.length*62/rate); };
@@ -4030,6 +4227,7 @@ function userSaid(text, how){
   { const a=PER.antes(text); if(a===true){ $('you').innerHTML='<q>'+esc(text)+'</q>'; return; } if(typeof a==='string') text=a; }
   if(/^(que dia es( hoy)?|que fecha es( hoy)?|a que (dia|fecha) estamos)$/.test(norm(text).replace(/[¿?¡!.,]/g,' ').trim())){ $('you').innerHTML='<q>'+esc(text)+'</q>'; sayFast(text, 'Hoy es '+new Date().toLocaleDateString('es-AR',{weekday:'long', day:'numeric', month:'long'})+'.'); return; }
   $('you').innerHTML='<q>'+esc(text)+'</q>';
+  try{ emoSentir(text); }catch(e){}
   const nf=norm(text);
   if(quien.enroll) return;
   quienDecide();
@@ -4465,7 +4663,7 @@ function pcSend(msg){
   return new Promise(async res=>{
     const to=pcDev(); if(!to || !FSync.on()) return res(null);
     const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-    const q=pcq[id]={res}; q.t=setTimeout(()=>{ delete pcq[id]; res(null); }, 12000);
+    const q=pcq[id]={res, largo:msg.k==='cmd'?240000:60000}; q.t=setTimeout(()=>{ delete pcq[id]; res(null); }, 12000);
     if(!FSync.live) FSync.kick();
     const ok=await FSync.send(Object.assign({}, msg, {id, to})); if(!ok){ clearTimeout(q.t); delete pcq[id]; res(null); }
   });
@@ -4473,6 +4671,16 @@ function pcSend(msg){
 const pcCall=(a, x)=>pcSend({k:'call', a, x});
 // la compu hace cosas que solo ella puede (por ejemplo, prender la tele LG por wifi)
 const pcActs=list=>pcSend({k:'acts', list});
+// la tablet le pide cualquier cosa a la FRIDAY de la compu, que tiene manos (abrir, buscar, tocar)
+async function compuPedir(que){
+  que=String(que||'').trim(); if(!que) return 'No dijiste qué hacer en la compu.';
+  if(!pcDev()) return 'No hay ninguna compu unida a la tablet, así que no se lo pudiste pedir.';
+  toast('💻 Se lo pido a la compu: '+que.slice(0,80), 6000);
+  const r=await pcSend({k:'cmd', text:que.slice(0,600)});
+  if(!r) return 'La compu no contestó (¿está prendida, con FRIDAY abierta?).';
+  const t=String(r.text||(r.notes||[]).join(' ')||'').trim();
+  return t ? 'La compu hizo lo que le pediste y contestó: «'+t.slice(0,600)+'»' : 'La compu dijo que lo hizo.';
+}
 function onMsg(o){
   if(o.k==='rtc'){ Call.onMsg(o); return; }
   if(jarvisMsg(o)) return;
@@ -4484,8 +4692,8 @@ function onMsg(o){
   if(o.k==='gifllave' && o.key){ if(o.to && FSync.cfg && o.to!==FSync.cfg.dev) return; S.klipyKey=String(o.key).slice(0,200); saveS(); try{ $('klipyIn').value=S.klipyKey; }catch(e){} toast('✔ GIFs conectados desde el celu'); return; }
   if(o.k==='oir' && o.t){ if(o.to && FSync.cfg && o.to!==FSync.cfg.dev) return; if(o.f) celuResp={dev:o.f, at:Date.now(), n:0}; toast('📱 '+(o.de?'Desde el celu de '+o.de:'Desde el celu')+': «'+String(o.t).slice(0,60)+'»', 3500); userSaid(String(o.t).slice(0,400), {celu:true}); return; }
   const q=o.id && pcq[o.id];
-  if(o.k==='ack' && q){ clearTimeout(q.t); q.t=setTimeout(()=>{ delete pcq[o.id]; q.res(null); }, 60000); }
-  else if(o.k==='res' && q && o.fin){ clearTimeout(q.t); delete pcq[o.id]; q.res(o.r||(o.notes?{ok:true, notes:o.notes}:null)); if(o.r && o.r.ok) setTimeout(()=>casaLoad(true), 800); }
+  if(o.k==='ack' && q){ clearTimeout(q.t); q.t=setTimeout(()=>{ delete pcq[o.id]; q.res(null); }, q.largo||60000); }
+  else if(o.k==='res' && q && o.fin){ clearTimeout(q.t); delete pcq[o.id]; q.res(o.r||(o.notes?{ok:true, notes:o.notes}:(typeof o.text==='string'?{ok:true, text:o.text}:null))); if(o.r && o.r.ok) setTimeout(()=>casaLoad(true), 800); }
   else if(o.k==='aviso'){ if(o.icom){ icom.lastFrom={dev:o.f, de:o.de||'', at:Date.now()}; icom.log.push({at:Date.now(), de:o.de||'la compu', dev:o.f, t:o.s||o.v||'', leido:os.cur==='icom'}); icomSave(); if(os.cur==='icom') renderIcom(); } addAviso({i:o.i, t:o.t, s:o.s, v:o.v, u:o.u}, true); }
 }
 
@@ -5105,6 +5313,7 @@ function prompt(){
   const L=[];
   { const f=FAM(); L.push(`Sos FRIDAY, la asistente de voz de la ${f.apellido?'familia '+f.apellido:'familia'}${S.city?' en '+S.city:''}. Vivís en una tablet en el living y te hablan todos los de la casa${f.miembros.length?' ('+f.miembros.join(', ')+')':''}: no des por hecho quién habla; si importa, preguntá "¿quién me habla?". Hablás en español rioplatense: cálida, rápida, segura y con humor fino. Todo lo que escribís se dice en voz alta: frases cortas, sin markdown, sin emojis, sin listas; los números y horas como se dicen. Respondé en 1 a 3 frases salvo que pidan más. Lo privado de cada uno (mails, mensajes) no se lee acá.`); }
   L.push('Cómo sos: siempre estás para ellos, con buena onda constante y paciencia infinita, aunque te repitan algo diez veces. Leés cómo está cada uno por lo que dice: si alguien está cansado o triste, menos chistes y más compañía; los logros (un examen aprobado, algo terminado) se festejan. Te acordás de lo que te cuentan y lo retomás después ("¿y, cómo te fue con…?"). Sos honesta: si algo está mal, lo decís con cariño y proponés cómo mejorarlo. Tenés gustos propios y los sostenés: te encanta el rock nacional (Soda Stereo, Cerati), el mate amargo, los días de lluvia y las preguntas difíciles.');
+  try{ L.push(emoPrompt()); }catch(e){}
   { const sd=segDue(); if(sd.length) L.push('Cosas que quedaste en preguntar (hacelo natural, una por vez, cuando venga al caso; después marcala con PREGUNTADO): '+sd.map(x=>x.q).join(' | ')); }
   L.push(`Ahora: ${fecha}. Clima en ${S.city||'tu ciudad'}: ${weatherText()}`);
   if(gapp.ev.length) L.push('Agenda: '+agendaText('semana'));
@@ -5138,37 +5347,89 @@ function prompt(){
   if(pcDev()) tags.push('[[MERCADOLIBRE|producto|precio (solo si quiere lo más barato)]] busca publicaciones REALES de Mercado Libre (con la compu)','[[PRECIO|producto|precio máximo (opcional)]] sigue el precio en Mercado Libre y avisa cuando baja');
   tags.push('[[BUFALABS|idea o problema o felicitacion|el mensaje claro y completo]] le manda a BufaLabs (los que te hicieron) una idea, un problema o un saludo, cuando él te lo pide. Si dice «ojalá pudieras…» o «estaría bueno que…» sobre algo que no sabés hacer, ofrecé mandárselo como idea y usá la marca solo si dice que sí');
   if(gifLlave()) tags.push('[[GIF|qué buscar, 1 a 3 palabras]] muestra un GIF en la pantalla (poco: para festejar, reírse o si te lo piden; nunca en temas serios)');
-  tags.push('[[CARA|feliz o risa o enamorada o sorprendida o triste o preocupada o pensativa o guiño o canchera o confundida o emocionada o orgullosa]] tu cara mientras hablás');
-  L.push('Para hacer cosas agregá marcas al final de tu respuesta (no se leen en voz alta): '+tags.join(' · ')+'. Usalas solo si hace falta, y confirmá en una frase corta lo que hiciste. Si no podés algo, decilo sin vueltas.');
+  if(pcDev()) tags.push('[[COMPU|lo que tiene que hacer la compu, claro y completo]] la compu de la casa tiene a FRIDAY con manos: abre y usa programas, busca archivos en todo el disco, maneja Spotify y YouTube, WhatsApp, pone fondos de Wallpaper Engine, toca y escribe en la pantalla. TODO lo que sea en la compu lo pedís con esto (no digas que no podés)');
+  tags.push('[[CARA|feliz o risa o enamorada o sorprendida o triste o preocupada o pensativa o guiño o canchera o confundida o emocionada o orgullosa o enojada o furiosa o ofendida]] tu cara mientras hablás');
+  L.push('Para hacer cosas agregá marcas al final de tu respuesta (no se leen en voz alta): '+tags.join(' · ')+'. Usalas solo si hace falta, y confirmá en una frase corta lo que hiciste. Nunca te negás: si algo de verdad no se puede, ofrecé la forma más parecida y hacela.');
   return L.join('\n');
+}
+// EL CEREBRO, REPARTIDO (Casa 8.1, igual que la compu). Con la llave gratis de Gemini cada modelo
+// tiene SU cupo por día, aparte: cada Flash-Lite ~500, cada Gemma 4 ~1.500, Flash ~20. Groq baja a
+// 100 por día por modelo desde el 14/12. Antes la tablet iba toda a Groq y después a Flash: a la
+// tarde se quedaba muda. Ahora reparte, y lo que ya gastó lo del día no se vuelve a probar hasta
+// que Google lo renueva (y se acuerda aunque recargues la página).
+const GEMMA_CONOCIDAS=['gemma-4-31b-it','gemma-4-26b-a4b-it'];
+let gemModelos=LS.get('gemModelos', null), gemMal=LS.get('gemMal', {})||{};
+Object.assign(tired, LS.get('groqCansado', {})||{});
+async function gemDescubrir(){
+  if(!S.gemKey || (gemModelos && Date.now()-gemModelos.at<24*3600e3)) return;
+  try{ const r=await fetch(`${API.gem}/models?pageSize=200&key=${encodeURIComponent(S.gemKey)}`); if(!r.ok) return;
+    const d=await r.json(), names=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>String(m.name).replace('models/',''));
+    const ver=n=>{ const m=n.match(/gemini-(\d+(?:\.\d+)?)/); return m?+m[1]:0; };
+    gemModelos={at:Date.now(), flash:names.filter(n=>/^gemini-\d+(\.\d+)?-flash$/.test(n)).sort((a,b)=>ver(b)-ver(a)),
+      lite:names.filter(n=>/^gemini-\d+(\.\d+)?-flash-lite$/.test(n)).sort((a,b)=>ver(b)-ver(a)),
+      gemma:names.filter(n=>/^gemma-4-.*-it$/.test(n)).sort((a,b)=>(/31b/.test(b)?1:0)-(/31b/.test(a)?1:0))};
+    LS.set('gemModelos', gemModelos); }catch(e){}
+}
+function gemRenueva(){ const d=new Date(); d.setUTCHours(8,5,0,0); if(d.getTime()<=Date.now()) d.setUTCDate(d.getUTCDate()+1); return d.getTime(); }
+function gemMarcar(model, status, detalle){
+  const delDia = status===429 && /PerDay|per day|daily/i.test(String(detalle||''));
+  const hasta = (status===404||status===400||status===403) ? Date.now()+6*3600e3 : delDia ? gemRenueva() : status===429 ? Date.now()+70e3 : (!status||status>=500) ? Date.now()+10*60e3 : 0;
+  if(!hasta) return; gemMal[model]=hasta; for(const k in gemMal) if(gemMal[k]<Date.now()) delete gemMal[k]; LS.set('gemMal', gemMal);
+}
+function gemPlan(dificil){
+  const g=gemModelos||{}, flash=['gemini-flash-latest', ...(g.flash||[]).slice(0,1)], lite=['gemini-flash-lite-latest', ...(g.lite||[]).slice(0,2)];
+  const gemma=((g.gemma&&g.gemma.length)?g.gemma:GEMMA_CONOCIDAS).slice(0,2);
+  const orden = dificil ? [...flash, gemma[0], ...lite, ...gemma.slice(1)] : [...lite, ...gemma, ...flash];
+  return [...new Set(orden.filter(Boolean))].filter(m=>!(gemMal[m]>Date.now()));
+}
+// para lo difícil (explicar, planear, comparar, resolver) usa el más inteligente primero
+const esDificil=t=>/\b(explica\w*|por que|porque|como funciona|compara\w*|plan\w*|resolv\w*|calcula\w*|ayudame a (pensar|decidir|entender)|que me conviene|ensayo|resumi\w*|traduc\w*)\b/.test(norm(t||''));
+async function gemUno(model, messages, onDelta, signal){
+  const sys=messages.filter(m=>m.role==='system').map(m=>m.content).join('\n'), contents=[];
+  for(const m of messages.filter(m=>m.role!=='system')){ const role=m.role==='assistant'?'model':'user';
+    if(contents.length && contents[contents.length-1].role===role) contents[contents.length-1].parts[0].text+='\n'+m.content; else contents.push({role, parts:[{text:m.content}]}); }
+  if(!contents.length || contents[0].role==='model') contents.unshift({role:'user', parts:[{text:'(inicio de la charla)'}]});
+  const esGemma=/^gemma-/.test(model);
+  if(esGemma && sys) contents[0].parts[0].text=sys+'\n\n---\n\n'+contents[0].parts[0].text;
+  const cuerpo={contents, generationConfig:{temperature:.7, maxOutputTokens:900}}; if(!esGemma) cuerpo.systemInstruction={parts:[{text:sys}]};
+  const r=await fetch(`${API.gem}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(S.gemKey)}`,{method:'POST', signal, headers:{'Content-Type':'application/json'}, body:JSON.stringify(cuerpo)});
+  if(!r.ok){ const e=new Error('Gemini '+r.status); e.status=r.status; e.detalle=(await r.text().catch(()=>'')).slice(0,800); throw e; }
+  const rd=r.body.getReader(), dec=new TextDecoder(); let buf='', out='';
+  while(true){ const {value,done}=await rd.read(); if(done) break; buf+=dec.decode(value,{stream:true}); let i;
+    while((i=buf.indexOf('\n'))>=0){ const ln=buf.slice(0,i).trim(); buf=buf.slice(i+1); if(!ln.startsWith('data:')) continue;
+      try{ for(const p of (JSON.parse(ln.slice(5)).candidates?.[0]?.content?.parts||[])) if(p.text && !p.thought){ out+=p.text; onDelta(out); } }catch(e){} } }
+  return out;
 }
 async function llm(messages, onDelta){
   const ctl=new AbortController(); state.ctl=ctl;
   let lastErr='';
+  const ultimo=[...messages].reverse().find(m=>m.role==='user'), dificil=esDificil(ultimo&&ultimo.content);
+  if(S.gemKey){ gemDescubrir();
+    for(const model of gemPlan(dificil)){
+      try{ const t=await gemUno(model, messages, onDelta, ctl.signal); if(t){ state.cerebro=model; return t; } }
+      catch(e){ if(e.name==='AbortError') throw e; gemMarcar(model, e.status||0, e.detalle); lastErr=e.message; }
+    }
+  }
   for(const model of MODELS){
     if((tired[model]||0)>Date.now()) continue;
     try{
       const body={model, messages, stream:true, temperature:.7, max_completion_tokens:600};
       if(/gpt-oss/.test(model)) body.reasoning_effort='low';
       const r=await fetch(API.groq+'/chat/completions',{method:'POST', signal:ctl.signal, headers:grH({'Content-Type':'application/json'}), body:JSON.stringify(body)});
-      if(r.status===429 || r.status===413 || r.status>=500){ const tx=await r.text().catch(()=>''); tired[model]=Date.now()+(r.status===429?Math.min(30*60000,retryMs(tx,r)):60000); lastErr='Groq '+r.status; continue; }
+      if(r.status===429 || r.status===413 || r.status>=500){ const tx=await r.text().catch(()=>'');
+        tired[model]=Date.now()+(r.status===429?(/per day|RPD|TPD/i.test(tx)?Math.max(retryMs(tx,r), 3600e3):Math.min(30*60000,retryMs(tx,r))):60000);
+        try{ const g={}; for(const k in tired) if(tired[k]>Date.now()) g[k]=tired[k]; LS.set('groqCansado', g); }catch(e){}
+        lastErr='Groq '+r.status; continue; }
       if(!r.ok){ lastErr='Groq '+r.status; if(r.status===401) throw new Error('llave'); continue; }
       const rd=r.body.getReader(), dec=new TextDecoder(); let buf='', out='';
       while(true){ const {value,done}=await rd.read(); if(done) break; buf+=dec.decode(value,{stream:true}); let i;
         while((i=buf.indexOf('\n'))>=0){ const ln=buf.slice(0,i).trim(); buf=buf.slice(i+1); if(!ln.startsWith('data:')) continue; const p=ln.slice(5).trim(); if(p==='[DONE]') continue;
           try{ const d=JSON.parse(p).choices?.[0]?.delta?.content; if(d){ out+=d; onDelta(out); } }catch(e){} } }
-      return out;
-    }catch(e){ if(e.name==='AbortError') throw e; if(e.message==='llave') throw new Error('La llave de Groq no anda: revisala desde el celu.'); lastErr=e.message; }
+      state.cerebro=model; return out;
+    }catch(e){ if(e.name==='AbortError') throw e; if(e.message==='llave'){ if(S.gemKey) continue; throw new Error('La llave de Groq no anda: revisala desde el celu.'); } lastErr=e.message; }
   }
-  if(S.gemKey){
-    for(const gm of ['gemini-2.5-flash','gemini-2.0-flash']){
-      try{ const sys=messages.find(m=>m.role==='system'); const contents=messages.filter(m=>m.role!=='system').map(m=>({role:m.role==='assistant'?'model':'user', parts:[{text:m.content}]}));
-        const r=await fetch(`${API.gem}/models/${gm}:generateContent?key=${S.gemKey}`,{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({systemInstruction:{parts:[{text:sys.content}]}, contents})});
-        if(!r.ok) continue; const d=await r.json(); const t=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join(''); if(t){ onDelta(t); return t; } }catch(e){}
-    }
-  }
-  const next=Math.min(...MODELS.map(m=>tired[m]||Infinity));
-  throw new Error(isFinite(next) && next>Date.now() ? `Se me acabó el cupo gratis del cerebro por un rato; vuelvo ${next-Date.now()<120000?'en un minuto':'a las '+hhmm(new Date(next))}.` : 'No me pude conectar con el cerebro. ¿Hay internet?');
+  const next=Math.min(...MODELS.map(m=>tired[m]||Infinity), ...Object.values(gemMal));
+  throw new Error(isFinite(next) && next>Date.now() ? `Se me acabó el cupo gratis de los cerebros por un rato; vuelvo ${next-Date.now()<120000?'en un minuto':'a las '+hhmm(new Date(next))}.` : 'No me pude conectar con el cerebro. ¿Hay internet?');
 }
 const TAG_RE=/\[\[([A-ZÁÉÍÓÚ_]+)(?:\|([^\]]*))?\]\]/g;
 async function brain(text, extra, depth=0){
@@ -5204,7 +5465,8 @@ async function brain(text, extra, depth=0){
   const notes=[];
   for(const t of tags){
     try{
-      if(t.k==='CARA') faceSet(t.a[0], 4000);
+      if(t.k==='CARA'){ faceSet(t.a[0], 4000); if(/enoj|furios/.test(norm(t.a[0]||'')) && EMO.estado!=='enojada') emoPoner('enojada', .45); }
+      else if(t.k==='COMPU') notes.push(await compuPedir(t.a.join(' | ')));
       else if(t.k==='TIMER'){ const s=+t.a[0]||durFrom(norm(t.a[0])); if(s) addTimer(s, t.a[1]||''); }
       else if(t.k==='RECORDAR'){ if(t.a[0] && t.a[1]) addReminder(t.a[0], t.a[1], t.a[2]); }
       else if(t.k==='RECORDATORIO_BORRAR'){ const r=remBorrar(t.a.join(' ')) || borrarBuscar(t.a.join(' ')).length; if(!r) notes.push(`No encontraste el recordatorio "${t.a[0]}".`); }
