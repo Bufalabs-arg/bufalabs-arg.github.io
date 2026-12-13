@@ -448,6 +448,103 @@ body.guardia .gpill{display:inline-flex;animation:gblink 2s ease-in-out infinite
 .procs>div{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr auto auto;gap:12px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--card-2)}
 .procs b{font:600 16px var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.procs i{height:6px;border-radius:3px;background:linear-gradient(90deg,#4CC9FF var(--w),rgba(140,190,255,.12) var(--w))}
 .procs small{color:var(--ink-2);font-size:14px;white-space:nowrap}.procs button{border:1px solid var(--edge-2);background:none;color:var(--ink-2);border-radius:999px;padding:6px 12px;font:600 13px var(--text);cursor:pointer}
+/* ---------- el panel de la compu (Casa 8.2) ---------- */
+.pc{display:flex;flex-direction:column;gap:12px;min-height:0}
+.pc .dot{width:10px;height:10px;border-radius:50%;background:var(--ink-3);flex:none}
+.pc-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pc-est{display:flex;align-items:center;gap:12px;flex:0 1 auto;min-width:0;padding:12px 18px;border-radius:18px;background:var(--card);border:1px solid var(--edge);color:var(--ink-2);font-size:16px;white-space:nowrap;overflow:hidden}
+.pc-est.on .dot{background:var(--leaf);box-shadow:0 0 0 4px rgba(95,211,154,.18)}
+.pc-est>b{color:var(--ink);font-weight:650}.pc-est span b{color:var(--ink);font-weight:650}.pc-est .warn{color:var(--lamp)}
+.pc-pow{display:flex;gap:8px}
+.pc-est{height:52px;padding:0 16px}.pc-pow button{height:52px}
+.pc-pow button,.pc-pbtn button,.pc-sub button,.pc-chips button,.pc-keys button,.pcw-q button{min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--edge-2);background:var(--card-2);color:var(--ink);font:600 15px var(--text);cursor:pointer;white-space:nowrap}
+.pc button:active,.pcw button:active{transform:scale(.96)}
+.pc-aviso{margin:0;padding:10px 16px;border-radius:14px;background:var(--lamp-soft);color:var(--lamp);font-size:15px}
+.pc-pide{display:flex;gap:8px;flex:1 1 320px;min-width:0}
+.pc-pide input{flex:1;min-width:0;height:52px;padding:0 22px;border-radius:20px;border:1px solid color-mix(in srgb, var(--friday) 40%, transparent);background:rgba(10,20,36,.85);color:var(--ink);font:500 19px var(--text);outline:none}
+.pc-pide input:focus{border-color:var(--friday);box-shadow:0 0 0 4px var(--friday-soft)}
+.pc-pide button{height:52px;padding:0 26px;border-radius:20px;border:0;background:linear-gradient(180deg,var(--friday),var(--friday-2));color:#04121f;font:700 18px var(--text);cursor:pointer}
+.pc-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.pc-chips::-webkit-scrollbar{display:none}
+.pc-chips button{min-height:40px;border-radius:999px;font-weight:500;color:var(--ink-2)}
+.pc-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;min-height:0;align-items:start}
+.pc-izq,.pc-der{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pc-card{background:var(--card);border:1px solid var(--edge);border-radius:var(--r-mid);padding:14px 16px;min-width:0}
+.pc-card>header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.pc-card h3{margin:0;font:620 19px var(--disp)}
+.pc-pbtn{display:flex;gap:8px}.pc-pbtn button{min-height:42px}.pc-pbtn button.on{border-color:var(--alert);color:var(--alert)}
+.pc-scr{position:relative;aspect-ratio:16/9;border-radius:14px;background:#02060d;border:1px solid var(--edge);display:grid;place-items:center;overflow:hidden;touch-action:none}
+.pc-scr img{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}
+.pc-scr p{margin:0;padding:0 28px;color:var(--ink-2);font-size:16px;line-height:1.45;text-align:center}
+.pc-scr em{position:absolute;right:8px;bottom:8px;padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.6);color:var(--ink-2);font:600 12px var(--text);font-style:normal;pointer-events:none}
+.pc-tq{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid var(--friday);pointer-events:none;animation:pcTq .6s ease-out forwards}
+.pc-tq.der{border-color:var(--lamp)}.pc-tq.doble{border-width:5px}
+@keyframes pcTq{from{transform:scale(.4);opacity:1}to{transform:scale(1.5);opacity:0}}
+.pc-keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pc-keys form{display:flex;gap:6px;flex:1 1 100%}
+.pc-keys input,.pc-busca input,.pc-ws input,.pc-app.nueva input{flex:1;min-width:0;height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--edge-2);background:rgba(6,12,22,.8);color:var(--ink);font:500 16px var(--text);outline:none}
+.pc-keys form button,.pc-busca button,.pc-ws button,.pc-app.nueva button{height:48px;padding:0 16px;border-radius:14px;border:0;background:var(--friday-2);color:#fff;font:650 15px var(--text);cursor:pointer}
+.pc-keys>button{flex:1 1 auto;min-height:42px;padding:0 10px;font-size:14px}
+/* lo que suena */
+.pcnp{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;min-width:0}
+.pcnp-disco{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#0b1424 18%,transparent 19%),conic-gradient(from 0deg,#1d3358,#2d63d8,#7c4dff,#1d3358);flex:none;position:relative}
+.pcnp.on .pcnp-disco{animation:pcGira 6s linear infinite}
+@keyframes pcGira{to{transform:rotate(360deg)}}
+.pcnp-tx{min-width:0;display:flex;flex-direction:column}
+.pcnp-tx small{color:var(--ink-3);font:600 12px var(--text);letter-spacing:.06em}
+.pcnp-tx b{font:650 19px/1.2 var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcnp-tx span{color:var(--ink-2);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcnp-ctl{display:flex;gap:6px}
+.pcnp-ctl button{width:50px;height:50px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.pcnp-ctl button svg{width:22px;height:22px}.pcnp-ctl .pp{width:58px;height:58px;background:var(--friday-2);color:#fff}
+.pc-vol{display:flex;align-items:center;gap:12px;margin-top:12px}
+.pc-vol button{width:46px;height:46px;border-radius:50%;border:1px solid var(--edge-2);background:var(--card-2);cursor:pointer}
+.pc-vol input{flex:1;accent-color:var(--friday);height:36px}.pc-vol b{width:48px;text-align:right;font:650 15px var(--text);color:var(--ink-2)}
+/* pestañas */
+.pc-tabs nav{display:flex;gap:4px;padding:4px;border-radius:16px;background:rgba(0,0,0,.25);margin-bottom:12px}
+.pc-tabs nav button{flex:1;min-height:44px;border:0;border-radius:12px;background:none;color:var(--ink-2);font:600 15px var(--text);cursor:pointer}
+.pc-tabs nav button[aria-pressed="true"]{background:var(--card-3);color:var(--ink)}
+.pc-tb{min-height:120px}
+.pc-ideas{display:flex;align-items:center;gap:12px;min-width:0}.pc-ideas>small{color:var(--ink-3);font:600 13px var(--text);white-space:nowrap}.pc-ideas .pc-chips{flex:1;min-width:0}
+.pc-tb .note{color:var(--ink-2);font-size:15px;margin:8px 2px}
+.pc-apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.pc-app{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:16px;border:1px solid var(--edge);background:var(--card-2);color:var(--ink);cursor:pointer;min-width:0}
+.pc-app i{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font:700 20px var(--disp);font-style:normal;background:linear-gradient(160deg,hsl(var(--h,220) 75% 58%),hsl(calc(var(--h,220) + 40) 70% 42%));color:#fff}
+.pc-app span{font:600 13px/1.2 var(--text);text-align:center;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pc-app.x{border-color:var(--alert)}.pc-app.x i{background:linear-gradient(160deg,#ff6b7d,#c8261a)}
+.pc-app.mas i{background:none;border:2px dashed var(--edge-2);color:var(--ink-2)}
+.pc-app.nueva{grid-column:1/-1;flex-direction:row}
+.pc-sub{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.pc-sub button.on{border-color:var(--alert);color:var(--alert)}
+.pc-tabs .pc-sub:first-child{margin-top:0;margin-bottom:12px}
+.pc-ws{display:flex;gap:6px;margin-bottom:12px}
+.pc-busca{display:flex;gap:8px}
+.pc-toda{display:flex;align-items:center;gap:10px;margin:10px 0;padding:6px 4px;border:0;background:none;color:var(--ink);font:600 15px var(--text);cursor:pointer}.pc-toda small{color:var(--ink-3);font-weight:400}
+.pc-toda i{width:46px;height:28px;border-radius:999px;background:var(--card-3);position:relative;flex:none;transition:background .2s}.pc-toda i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.pc-toda[aria-pressed="true"] i{background:var(--friday-2)}.pc-toda[aria-pressed="true"] i::after{transform:translateX(18px)}
+.pc-res{display:flex;flex-direction:column;gap:6px}
+.pc-res button{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--edge);background:var(--card-2);color:var(--ink);cursor:pointer;min-width:0}
+.pc-res i{grid-row:1/3;font-size:24px;font-style:normal;align-self:center}
+.pc-res b{font:600 16px var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-res small{color:var(--ink-3);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:left}
+.pc-fondos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.pc-fondos button{aspect-ratio:16/10;border-radius:14px;border:1px solid var(--edge);cursor:pointer;display:flex;align-items:flex-end;padding:10px;text-align:left;color:#fff;
+  background:linear-gradient(160deg,hsl(var(--h) 70% 45%),hsl(calc(var(--h) + 60) 70% 22%))}
+.pc-fondos b{font:650 14px/1.2 var(--text);text-shadow:0 1px 4px rgba(0,0,0,.6);overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.pc-fondos .note{grid-column:1/-1}
+.pc-tabs .rings{display:flex;gap:10px;justify-content:space-around;flex-wrap:wrap}.pc-tabs .cring{width:120px;height:120px}
+.pc-tabs .procs{margin-top:10px}
+.pc-vacio{max-width:640px;margin:40px auto;text-align:center}.pc-vacio b{font:620 26px var(--disp)}.pc-vacio p{color:var(--ink-2);font-size:18px;line-height:1.5}
+/* en el inicio: la compu en una tira */
+.widgets{flex-wrap:wrap}
+.widgets>.pcw{flex:1 1 100%}
+.pcw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:12px 16px;border-radius:24px;border:1px solid var(--edge);background:var(--card)}
+.pcw .pcnp-disco{width:46px;height:46px}.pcw .pcnp-ctl button{width:44px;height:44px}.pcw .pcnp-ctl .pp{width:50px;height:50px}.pcw .pcnp-tx b{font-size:17px}
+.pcw-ir{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink);cursor:pointer;padding:0 6px 0 0;border-right:1px solid var(--edge);text-align:left}
+.pcw-ir b{font:650 17px var(--text)}.pcw-ir small{color:var(--ink-3);font-size:13px}
+.pcw-ir .dot{width:9px;height:9px;border-radius:50%;background:var(--leaf);display:inline-block}.pcw.off .pcw-ir .dot{background:var(--ink-3)}
+.pcw-ir>span{display:flex;flex-direction:column}
+.pcw-q{display:flex;gap:6px}.pcw-q button{min-height:44px;padding:0 12px}
+@media (max-width:1100px){ .pc-cols{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ .pcnp.on .pcnp-disco,.pc-tq{animation:none} }
 .cshot{margin:18px 0 0}.cshot img{width:100%;border-radius:14px;border:1px solid var(--edge)}.cshot figcaption{color:var(--ink-2);font-size:14px;margin-top:6px}
 /* llamar sin aparatos */
 .callempty{max-width:560px;margin:40px auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -2842,7 +2939,7 @@ Si hay algo, respondé UNA o dos frases cortas, hablándole directo, como lo dir
 // ================================================================ FRIDAY Casa: la tablet de la casa
 // App propia (no necesita la compu). Con la compu prendida suma lo que la compu sabe (avisos, lo que suena),
 // y si no armaste el servicio de Cloudflare, las luces van por la compu.
-const VERSION='8.1';
+const VERSION='8.2';
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fp.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
            set(k,v){ try{ localStorage.setItem('fp.'+k, JSON.stringify(v)); }catch(e){} },
@@ -4402,7 +4499,7 @@ function autoTick(){
 }
 // la compu hace lo que solo ella puede (la tele LG por wifi, su agenda si la tablet no tiene Google)
 const COMPU_OK=/^(tv_prender|tv_apagar|tv_volumen|tv_app|tv_hdmi|tv_pausa|tv_play|tv_youtube|tv_anunciar|evento|evento_borrar|evento_mover)$/;
-async function compuHacer(list){
+async function compuActs(list){
   list=list.filter(x=>COMPU_OK.test(x.accion)); if(!list.length) return 'Eso no lo puedo pedir a la compu.';
   if(!pcDev()) return 'La tablet no está compartiendo con la compu: en Ajustes, «Compartir con la compu y el celu».';
   const r=await pcActs(list); if(!r) return 'La compu no contestó (¿está prendida?).';
@@ -4411,12 +4508,12 @@ async function compuHacer(list){
 // agenda: borrar y mover (en tu Google; si la tablet no tiene Google, por la compu)
 function evFind(q){ const n=norm(q); return gapp.ev.find(e=>norm(e.t).includes(n)||n.includes(norm(e.t))) || gapp.ev.slice().sort((a,b)=>simil(b.t,q)-simil(a.t,q)).find(e=>simil(e.t,q)>=0.5); }
 async function agendaBorrar(q){
-  if(!googleOn()) return compuHacer([{accion:'evento_borrar', a1:q}]);
+  if(!googleOn()) return compuActs([{accion:'evento_borrar', a1:q}]);
   await agendaLoad(true); const e=evFind(q); if(!e || !e.id) return `No encontré "${q}" en la agenda.`;
   await gfetch(`${API.cal}/calendars/primary/events/${encodeURIComponent(e.id)}`,{method:'DELETE'}); gapp.evAt=0; agendaLoad(true); return `Listo, borré "${e.t}".`;
 }
 async function agendaMover(q, cuando){
-  if(!googleOn()) return compuHacer([{accion:'evento_mover', a1:q, a2:cuando}]);
+  if(!googleOn()) return compuActs([{accion:'evento_mover', a1:q, a2:cuando}]);
   await agendaLoad(true); const e=evFind(q); if(!e || !e.id || e.d) return `No encontré "${q}" en la agenda.`;
   const a0=new Date(e.i), dur=(e.f?new Date(e.f):new Date(a0.getTime()+3600000))-a0; let a=new Date(String(cuando).replace(' ','T'));
   if(/^\d{1,2}:\d{2}$/.test(String(cuando).trim())){ a=new Date(a0); const [h,m]=cuando.split(':').map(Number); a.setHours(h,m,0,0); }
@@ -4449,7 +4546,7 @@ function borrarX(x){
   if(k==='a'){ const a=avisos.find(y=>String(y.at)===id); avisos=avisos.filter(y=>String(y.at)!==id); LS.set('avisos',avisos); render(); return a?a.t:''; }
   if(k==='e'){ const e=gapp.ev.find(y=>(y.id||y.t)===id); gapp.ev=gapp.ev.filter(y=>y!==e); render();
     if(e && e.id && googleOn()) gfetch(`${API.cal}/calendars/primary/events/${encodeURIComponent(e.id)}`,{method:'DELETE'}).then(()=>{ gapp.evAt=0; agendaLoad(true); }).catch(err=>toast('No pude borrarlo en Google: '+err.message));
-    else if(e) compuHacer([{accion:'evento_borrar', a1:e.t}]).then(t=>toast(t));
+    else if(e) compuActs([{accion:'evento_borrar', a1:e.t}]).then(t=>toast(t));
     return e?e.t:''; }
   return '';
 }
@@ -5347,6 +5444,7 @@ function prompt(){
   if(pcDev()) tags.push('[[MERCADOLIBRE|producto|precio (solo si quiere lo más barato)]] busca publicaciones REALES de Mercado Libre (con la compu)','[[PRECIO|producto|precio máximo (opcional)]] sigue el precio en Mercado Libre y avisa cuando baja');
   tags.push('[[BUFALABS|idea o problema o felicitacion|el mensaje claro y completo]] le manda a BufaLabs (los que te hicieron) una idea, un problema o un saludo, cuando él te lo pide. Si dice «ojalá pudieras…» o «estaría bueno que…» sobre algo que no sabés hacer, ofrecé mandárselo como idea y usá la marca solo si dice que sí');
   if(gifLlave()) tags.push('[[GIF|qué buscar, 1 a 3 palabras]] muestra un GIF en la pantalla (poco: para festejar, reírse o si te lo piden; nunca en temas serios)');
+  if(pcDev()) tags.push('[[PC_MUSICA|play o siguiente o anterior]] [[PC_VOLUMEN|0 a 100, subir, bajar o silencio]] [[PC_ABRIR|programa]] [[PC_CERRAR|programa]] [[PC_FONDO|nombre del fondo de Wallpaper Engine o azar]] [[PC_PANTALLA]] lo simple de la compu, al toque (para lo complicado, COMPU)');
   if(pcDev()) tags.push('[[COMPU|lo que tiene que hacer la compu, claro y completo]] la compu de la casa tiene a FRIDAY con manos: abre y usa programas, busca archivos en todo el disco, maneja Spotify y YouTube, WhatsApp, pone fondos de Wallpaper Engine, toca y escribe en la pantalla. TODO lo que sea en la compu lo pedís con esto (no digas que no podés)');
   tags.push('[[CARA|feliz o risa o enamorada o sorprendida o triste o preocupada o pensativa o guiño o canchera o confundida o emocionada o orgullosa o enojada o furiosa o ofendida]] tu cara mientras hablás');
   L.push('Para hacer cosas agregá marcas al final de tu respuesta (no se leen en voz alta): '+tags.join(' · ')+'. Usalas solo si hace falta, y confirmá en una frase corta lo que hiciste. Nunca te negás: si algo de verdad no se puede, ofrecé la forma más parecida y hacela.');
@@ -5467,6 +5565,11 @@ async function brain(text, extra, depth=0){
     try{
       if(t.k==='CARA'){ faceSet(t.a[0], 4000); if(/enoj|furios/.test(norm(t.a[0]||'')) && EMO.estado!=='enojada') emoPoner('enojada', .45); }
       else if(t.k==='COMPU') notes.push(await compuPedir(t.a.join(' | ')));
+      else if(t.k==='PC_MUSICA'){ const m=norm(t.a[0]||'play'); await pcMedia(/sig|prox/.test(m)?'siguiente':/ant|prev|atras/.test(m)?'anterior':'play'); }
+      else if(t.k==='PC_VOLUMEN'){ const m=norm(t.a[0]||''), n=(m.match(/\d{1,3}/)||[])[0]; await pcVol(n && !/sub|baj/.test(m) ? Math.min(100,+n) : /sub/.test(m)?'subir':/baj/.test(m)?'bajar':'silencio'); }
+      else if(t.k==='PC_ABRIR' || t.k==='PC_CERRAR'){ const r=await compuHacer(t.k==='PC_ABRIR'?'abrir':'cerrar', String(t.a[0]||'').trim(), 0); if(!r.ok) notes.push(r.txt); }
+      else if(t.k==='PC_FONDO'){ const r=await pcOrden('pc_fondo', {cual:String(t.a[0]||'azar').trim()}, true); if(!r || !r.ok) notes.push('No pude poner el fondo'+(r&&r.error?': '+r.error:' (la compu no contestó)')); }
+      else if(t.k==='PC_PANTALLA'){ osOpen('compu', {auto:true}); compuPantalla(); }
       else if(t.k==='TIMER'){ const s=+t.a[0]||durFrom(norm(t.a[0])); if(s) addTimer(s, t.a[1]||''); }
       else if(t.k==='RECORDAR'){ if(t.a[0] && t.a[1]) addReminder(t.a[0], t.a[1], t.a[2]); }
       else if(t.k==='RECORDATORIO_BORRAR'){ const r=remBorrar(t.a.join(' ')) || borrarBuscar(t.a.join(' ')).length; if(!r) notes.push(`No encontraste el recordatorio "${t.a[0]}".`); }
@@ -5483,7 +5586,7 @@ async function brain(text, extra, depth=0){
       else if(t.k==='PREGUNTADO'){ const n=norm(t.a.join(' ')); const x=segs.find(y=>!y.done && (norm(y.q).includes(n) || n.includes(norm(y.q)) || simil(y.q, t.a[0])>=0.4)) || segDue()[0]; if(x){ x.done=true; x.doneAt=Date.now(); segSave(); } }
       else if(t.k==='TELE_LG'){ const q=norm(t.a.join(' ')), n=(q.match(/\d+/)||[])[0];
         const acc = /apag/.test(q)?{accion:'tv_apagar'} : /prend|encend/.test(q)?{accion:'tv_prender'} : /volu|subi|baja|silen/.test(q)?{accion:'tv_volumen', a1:n||(/subi/.test(q)?'subir':/silen/.test(q)?'silencio':'bajar')} : /hdmi|entrada/.test(q)?{accion:'tv_hdmi', a1:n||'1'} : /anunci|avis|mensaje/.test(q)?{accion:'tv_anunciar', a1:t.a.slice(1).join(' ')||t.a[0]} : {accion:'tv_app', a1:t.a.slice(1).join(' ')||t.a[0].replace(/^app\s*/i,'')};
-        notes.push('La compu: '+await compuHacer([acc])); }
+        notes.push('La compu: '+await compuActs([acc])); }
       else if(t.k==='COMPRAS'){ const op=norm(t.a[0]), items=(t.a[1]||'').split(/;|,/).map(s=>s.trim()).filter(Boolean); if(/vaci/.test(op)){ compras=[]; shopSave(); } else if(/quit|saca|borr/.test(op)) shopDel(items); else if(/tach|compr/.test(op)){ for(const x of compras) if(items.some(i=>norm(x.t).includes(norm(i)))) x.h=true; shopSave(); } else shopAdd(items); }
       else if(t.k==='NOTA') addNota(t.a[0]);
       else if(t.k==='MEMORIA'){ const d=t.a[0]; if(d && !memory.some(m=>norm(m)===norm(d))){ memory.push(d); memory=memory.slice(-80); LS.set('memory',memory); try{ FSync.scan(); }catch(e){} } }
@@ -5494,7 +5597,7 @@ async function brain(text, extra, depth=0){
       else if(t.k==='BUFALABS'){ const tx=(t.a.length>1 ? t.a.slice(1) : t.a).join(' | '), r=await BLMSJ.mandarDelCerebro(tx, norm(t.a[0]||'')); if(r.ok) toast('📨 Se lo mandé a BufaLabs'); else setTimeout(()=>say(r.por==='inventado' ? 'Perdón, me adelanté: no les mandé nada. ¿Qué querés que les diga a BufaLabs?' : BLMSJ.frase(r), 'worried'), 1500); }
       else if(t.k==='BUSCAR'){ const r=await search(t.a[0]); notes.push(r?`Lo que encontraste sobre "${t.a[0]}": ${r}`:`No encontraste nada sobre "${t.a[0]}": decilo, no inventes.`); }
       else if(t.k==='NOTICIAS'){ const c=t.a[0]?notiCatDe(t.a[0]):{cat:'portada'}; osOpen('noti',{auto:true}); const it=await notiAbrir(c.cat, c.q); notes.push(it.length?'Titulares '+notiTitulo()+': '+it.slice(0,6).map((x,i)=>(i+1)+') '+x.t+(x.src?' ('+x.src+')':'')).join(' | ')+'. Si quiere más de alguna, que te diga cuál.':'No pude traer las noticias'+(noti.err?' ('+noti.err+')':'')+'.'); }
-      else if(t.k==='EVENTO'){ if(googleOn()) await agendaAdd(t.a[0], t.a[1], t.a[2]); else notes.push('La compu: '+await compuHacer([{accion:'evento', a1:String(t.a[1]||'').replace('T',' '), a2:t.a[0], a3:t.a[2]||'60'}])); focusCard('hoy'); }
+      else if(t.k==='EVENTO'){ if(googleOn()) await agendaAdd(t.a[0], t.a[1], t.a[2]); else notes.push('La compu: '+await compuActs([{accion:'evento', a1:String(t.a[1]||'').replace('T',' '), a2:t.a[0], a3:t.a[2]||'60'}])); focusCard('hoy'); }
       else if(t.k==='MAILS'){ const m=await mailsLoad(true); notes.push(m.length?'Mails nuevos: '+m.map(x=>`de ${x.de}: ${x.asunto} (${x.snip})`).join(' | '):'No hay mails nuevos importantes.'); }
       else if(t.k==='COCINA'){ cocinaStart(t.a[0], t.a[1]); }
       else if(t.k==='TAREA_NUEVA'){ notes.push(tareaNueva(t.a[0], t.a[1], t.a[2], t.a[3], t.a[4])); focusCard('tareas'); }
@@ -6173,7 +6276,7 @@ function renderPane(id){
   else if(id==='shop') renderPrecios(); else if(id==='cam') renderCam(); else if(id==='mus') renderMusCtl();
   else if(id==='agenda') renderAgenda();
   else if(id==='cocina') renderCocina(); else if(id==='tareas') renderTareas();
-  else if(id==='proto') renderProto(); else if(id==='guardia') renderGuardia(); else if(id==='tele') renderTele(); else if(id==='compu'){ renderCompu(); if(Date.now()-compu.at>4000 && !compu.pend) compuEstado(); }
+  else if(id==='proto') renderProto(); else if(id==='guardia') renderGuardia(); else if(id==='tele') renderTele(); else if(id==='compu'){ renderCompu(); if(Date.now()-compu.at>15000 && !compu.pend) compuEstado(); if(Date.now()-pcx.npAt>120000) pcNpPedir(); }
   else if(id==='noti'){ renderNoti(); if(!noti.busy && ((!noti.items.length && Date.now()-noti.at>60000) || Date.now()-noti.at>10*60000)) notiAbrir(noti.q?'':(noti.cat||'portada'), noti.q); }
 }
 // ---------------------------------------------------------------- FRIDAY sube cuando escucha o habla
@@ -6590,7 +6693,7 @@ function renderWidgets(){
   if(Date.now()-wid.cargado>15*60000){ wid.cargado=Date.now(); newsGet('portada').then(it=>{ if(it.length && (!noti.items.length || (noti.cat==='portada' && !noti.q))){ noti.items=it; noti.at=Date.now(); } }).catch(()=>{}); }
   const its=(noti.cat==='portada' && !noti.q ? noti.items : (noti.cache.portada||{}).items||[]).slice(0,6);
   if(Date.now()-wid.at>9000){ wid.at=Date.now(); wid.i=(wid.i+1)%Math.max(1,its.length); }
-  const n=its[wid.i]; let h='';
+  const n=its[wid.i]; let h=''; try{ h+=pcCompuWidget(); }catch(e){}
   if(n) h+=`<button type="button" class="wnews" data-wnews="${wid.i}">${n.img?`<img src="${esc(n.img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:`<span class="nofoto">${esc(n.src||'Noticia')}</span>`}<span><small>${OSI.noti} Noticias · ${esc(n.src||'')}${n.at?' · '+notiHace(n.at):''}</small><b>${esc(n.t)}</b></span><i class="dots">${its.map((_,k)=>`<i class="${k===wid.i?'on':''}"></i>`).join('')}</i></button>`;
   const w=weather.data, ahora=new Date().getHours();
   if(w && w.hours && w.hours.length){ const hs=w.hours.filter(x=>+x.h.slice(0,2)!==ahora).slice(0,6);
@@ -7562,27 +7665,197 @@ async function compuHacer(que, v, min){
   if(r.error==='no_permitido') return {ok:false, txt:'La compu tiene una versión vieja de FRIDAY: hay que actualizar friday.html.'};
   if(!r.ok) return {ok:false, txt:r.txt||'La compu dijo que no.'};
   setTimeout(compuEstado, 1500); return {ok:true, txt:r.txt||'Listo.'}; }
-async function compuPantalla(){ compu.img='…'; if(os.cur==='compu') renderCompu(); const r=await pcCall('pc_pantalla', {}); if(!r || !r.ok){ compu.img=null; if(os.cur==='compu') renderCompu(); return false; } return true; }
+// la pantalla: mientras llega la nueva se queda la anterior (no parpadea al tocar ni «en vivo»)
+async function compuPantalla(){
+  if(compu.pidiendo && Date.now()-compu.pidiendo<8000) return true; compu.pidiendo=Date.now();
+  if(!compu.img){ compu.img='…'; if(os.cur==='compu') renderCompu(); }
+  const r=await pcCall('pc_pantalla', {}); if(!r || !r.ok){ compu.pidiendo=0; if(compu.img==='…') compu.img=null; if(os.cur==='compu') renderCompu(); return false; } return true; }
 function compuDecir(d){ if(!d) return 'No sé cómo está la compu: '+(compu.err||'no contesta')+'.';
   let t=`La compu está con el procesador al ${d.cpu}% y la memoria al ${Math.round(d.ramUsed/d.ramTotal*100)}%`;
   if(d.temp) t+=`, a ${d.temp} grados`; if(d.battery!=null && d.battery>=0) t+=`, con ${d.battery}% de batería`; t+='.';
   if(d.procs && d.procs[0] && d.procs[0].c>=15) t+=` Lo que más está usando es ${d.procs[0].n}.`;
   if(d.apagaEn) t+=` Se apaga ${enCuanto(new Date(d.apagaEn))}.`;
   t+= d.cpu<40 && d.ramUsed/d.ramTotal<0.8 ? ' Todo tranquilo.' : ' Está bastante exigida.'; return t; }
+// ================================================================ EL PANEL DE LA COMPU (Casa 8.2)
+// Pedro: «mejorá la interfaz y hacé que pueda hacer lo mismo que la de la PC y más; no usa micrófono,
+// así que sería más como un panel». La tablet es la pantalla táctil de la casa: desde acá se ve y se
+// toca la compu entera. Lo que suena (la compu avisa cuando cambia), la pantalla (y tocarla: un toque
+// es un clic, dejar apretado es el botón derecho, deslizar es la rueda), escribir y atajos, los
+// programas, buscar y abrir archivos, los fondos de Wallpaper Engine, el volumen, apagar y bloquear,
+// y «pedile lo que sea» a la FRIDAY de la compu, que tiene manos.
+//
+// Ojo con el grupo cifrado: va por ntfy, que corta si mandás muchos mensajes seguidos. Por eso nada
+// pregunta a cada rato: lo que suena lo empuja la compu, el estado se pide cada 30 s solo con el
+// panel abierto, y la pantalla «en vivo» se refresca cada 4 s y se apaga sola al minuto y medio.
+const PCAPPS_DEF=['Spotify','Chrome','Discord','WhatsApp','Steam','Wallpaper Engine','Explorador de archivos','Visual Studio Code'];
+const pcx={ tab:LS.get('pcTab','apps'), np:LS.get('pcNp',null), npAt:+LS.get('pcNpAt',0)||0, vol:null, apps:LS.get('pcApps',PCAPPS_DEF),
+  cerrar:false, busca:'', toda:false, res:null, buscando:false, fondos:null, fondosAt:0, cargando:'', vivo:0, envios:[], nuevaApp:false, viejo:false };
+function pcOnline(){ try{ const p=pcDev() && FSync.st.peers[pcDev()]; return !!(p && Date.now()-p.t<25*60000); }catch(e){ return false; } }
+// manda una orden a la compu sin pasarse del ritmo (40 por minuto) y entendiendo una compu vieja
+async function pcOrden(a, x, quieto){
+  if(!pcDev()){ if(!quieto) toast('No hay ninguna compu unida a la tablet', 4000); return null; }
+  const now=Date.now(); pcx.envios=pcx.envios.filter(t=>now-t<60000);
+  if(pcx.envios.length>=40){ if(!quieto) toast('Despacito: le pedí muchas cosas seguidas a la compu', 3500); return null; }
+  pcx.envios.push(now);
+  const r=await pcCall(a, x||{});
+  if(!r){ if(!quieto) toast('La compu no contesta (¿está prendida, con FRIDAY abierta?)', 4500); return null; }
+  if(r.error==='no_permitido'){ pcx.viejo=true; if(!quieto) toast('La compu tiene una FRIDAY vieja: se actualiza sola en un rato (o abrí FRIDAY en la compu)', 6000); renderCompu(); return null; }
+  pcx.viejo=false; return r;
+}
+// lo que suena en la compu: llega solo (k:'np'), o al abrir el panel
+function pcNpLlego(v, at){ pcx.np=v||null; pcx.npAt=at||Date.now(); LS.set('pcNp', pcx.np); LS.set('pcNpAt', pcx.npAt); if(os.cur==='compu') renderCompu(); try{ renderWidgets(); }catch(e){} }
+async function pcNpPedir(){ const r=await pcOrden('pc_musica', {}, true); if(r && r.ok) pcNpLlego(r.v, Date.now()); }
+async function pcMedia(modo){ const r=await pcOrden('pc_media', {modo}); if(r && r.ok===false) toast('La compu no pudo'); }
+async function pcVol(modo){ const r=await pcOrden('pc_volumen', {modo:String(modo)}); if(r && r.nivel!=null){ pcx.vol=r.nivel; if(os.cur==='compu') renderCompu(); } else if(r) toast(modo==='silencio'?'🔇 Silencio en la compu':'🔊 Listo', 2500); }
+// la pantalla: pedirla, refrescarla después de tocar, y «en vivo»
+let pcShotT=null;
+function pcShotLuego(ms){ clearTimeout(pcShotT); pcShotT=setTimeout(()=>{ if(os.cur==='compu') compuPantalla(); }, ms||900); }
+function pcVivo(on){ pcx.vivo=on?Date.now()+90000:0; if(on) compuPantalla(); renderCompu(); }
+setInterval(()=>{ if(pcx.vivo && (os.cur!=='compu' || Date.now()>pcx.vivo || document.hidden)){ pcx.vivo=0; if(os.cur==='compu') renderCompu(); } else if(pcx.vivo && compu.img!=='…') compuPantalla(); }, 4000);
+async function pcToque(op, fx, fy, extra){
+  const r=await pcOrden('pc_control', Object.assign({op, x:fx, y:fy}, extra||{}), true);
+  if(!r) toast('La compu no recibió el toque', 2500); else pcShotLuego(op==='scroll'?600:900);
+}
+async function pcTeclas(t){ const r=await pcOrden('pc_control', {op:'keys', text:t}); if(r) pcShotLuego(700); }
+async function pcEscribir(t){ t=String(t||''); if(!t) return; const r=await pcOrden('pc_control', {op:'type', text:t}); if(r){ toast('⌨️ Escrito en la compu', 2000); pcShotLuego(700); } }
+// programas
+async function pcApp(nombre){
+  if(pcx.cerrar){ const r=await compuHacer('cerrar', nombre, 0); toast(r.txt, 3500); return; }
+  toast('Abriendo '+nombre+' en la compu…', 2500); const r=await compuHacer('abrir', nombre, 0); toast(r.txt, 3500); if(r.ok && compu.img) pcShotLuego(2500);
+}
+function pcAppsGuardar(){ LS.set('pcApps', pcx.apps); renderCompu(); }
+// archivos
+async function pcBuscar(q){
+  q=String(q||'').trim(); if(!q) return; pcx.busca=q; pcx.buscando=true; pcx.res=null; renderCompu();
+  const r=await pcOrden('pc_buscar', {texto:q, toda:pcx.toda}); pcx.buscando=false;
+  pcx.res = r && r.ok ? {l:r.r||[], parecidos:!!r.parecidos} : {l:[], err:(r&&r.error)||'no contestó'}; renderCompu();
+}
+async function pcAbrirArchivo(p, n){ toast('Abriendo '+(n||'el archivo')+' en la compu…', 2500); const r=await pcOrden('pc_abrir_archivo', {ruta:p}); if(r) toast(r.ok?'Listo, está abierto en la compu':'La compu no lo pudo abrir', 3500); }
+// fondos de Wallpaper Engine
+async function pcFondos(forzar){
+  if(pcx.cargando==='fondos' || (!forzar && pcx.fondos && Date.now()-pcx.fondosAt<10*60000)) return;
+  pcx.cargando='fondos'; renderCompu(); const r=await pcOrden('pc_fondos', {}, true); pcx.cargando='';
+  pcx.fondos = r && r.ok ? {l:r.f||[], total:r.total||0} : {l:[], err:(r&&r.error)||'La compu no contestó.'}; pcx.fondosAt=Date.now(); renderCompu();
+}
+async function pcFondo(cual, t){ toast('Poniendo '+(t||'un fondo')+'…', 2500); const r=await pcOrden('pc_fondo', {cual}); if(r) toast(r.ok?'🖼️ Listo: '+(r.t||t||'fondo nuevo'):(r.error||'No pude ponerlo'), 4000); }
+// «pedile lo que sea»: lo hace la FRIDAY de la compu con sus manos, y la tablet cuenta qué pasó
+async function pcPedir(que){
+  que=String(que||'').trim(); if(!que) return;
+  pushHist('user', que+' (en la compu)'); faceSet('thinking', 3000);
+  const r=await compuPedir(que);
+  const t=r.replace(/^La compu hizo lo que le pediste y contestó: «([\s\S]*)»$/, '$1');
+  say(t, /no contest|no hay ninguna/i.test(r)?'worried':'happy'); if(compu.img) pcShotLuego(2500);
+}
+const PCI={ play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>', pausa:'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>',
+  sig:'<svg viewBox="0 0 24 24"><path d="M6 6l8.5 6L6 18zM16 6h2v12h-2z" fill="currentColor"/></svg>', ant:'<svg viewBox="0 0 24 24"><path d="M18 6l-8.5 6L18 18zM6 6h2v12H6z" fill="currentColor"/></svg>' };
+function pcNpHtml(compacto){
+  const v=pcx.np, viejo=Date.now()-pcx.npAt>6*3600e3;
+  const tit = v && !viejo ? (v.t || ('Suena algo en '+(v.app||'la compu'))) : 'No suena nada';
+  const sub = v && !viejo ? [v.a, v.app].filter(Boolean).join(' · ') : 'Tocá ▶ para seguir lo que estaba sonando';
+  return `<div class="pcnp${v&&!viejo?' on':''}${compacto?' chico':''}"><div class="pcnp-disco" aria-hidden="true"><i></i></div><div class="pcnp-tx"><small>Suena en la compu</small><b>${esc(tit)}</b><span>${esc(sub)}</span></div>
+    <div class="pcnp-ctl"><button type="button" data-pcm="anterior" aria-label="Tema anterior">${PCI.ant}</button><button type="button" class="pp" data-pcm="play" aria-label="Pausa o play">${v&&!viejo?PCI.pausa:PCI.play}</button><button type="button" data-pcm="siguiente" aria-label="Tema siguiente">${PCI.sig}</button></div></div>`;
+}
+function pcCompuWidget(){
+  if(!pcDev()) return '';
+  const on=pcOnline();
+  return `<div class="pcw${on?'':' off'}"><button type="button" class="pcw-ir" data-pcir="1"><i class="dot"></i><span><b>La compu</b><small>${on?'en línea · tocá para manejarla':'sin conexión'}</small></span></button>
+    ${pcNpHtml(true)}
+    <div class="pcw-q"><button type="button" data-pcir="pantalla">🖥️ Pantalla</button></div></div>`;
+}
 function renderCompu(){
-  const el=$('pCompu'); if(!el) return; const d=compu.d;
-  const ring=(lbl, v, txt, col)=>{ const C=2*Math.PI*44, f=Math.max(0,Math.min(100,v))/100; return `<div class="cring" style="--c:${col}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C*(1-f)).toFixed(1)}"/></svg><b>${esc(txt)}</b><small>${esc(lbl)}</small></div>`; };
-  let html;
-  if(!d) html=`<p class="empty">${compu.err?'No pude ver la compu: '+esc(compu.err)+'.':'Preguntándole a la compu…'}</p>`;
-  else { const ram=d.ramTotal?d.ramUsed/d.ramTotal*100:0, disk=d.diskTotal?(1-d.diskFree/d.diskTotal)*100:0;
-    const spark=(d.hist||[]).length>1?`<svg class="spark" viewBox="0 0 300 60" preserveAspectRatio="none"><polyline points="${d.hist.map((v,i)=>`${(i/(d.hist.length-1)*300).toFixed(1)},${(58-v/100*56).toFixed(1)}`).join(' ')}"/></svg>`:'';
-    html=`<div class="hud"><div class="rings">${ring('Procesador', d.cpu, d.cpu+'%', '#4CC9FF')}${ring('Memoria', ram, Math.round(ram)+'%', '#A78BFA')}${ring('Disco · '+Math.round(d.diskFree)+' GB libres', disk, Math.round(disk)+'%', '#5FD39A')}${d.battery!=null&&d.battery>=0?ring('Batería', d.battery, d.battery+'%', '#FFB547'):''}</div>
-      <div class="hstat"><span>${d.temp?`🌡️ ${d.temp}°`:''}</span><span>⏱️ prendida ${d.uptimeH>=24?Math.floor(d.uptimeH/24)+' d '+Math.round(d.uptimeH%24)+' h':Math.round(d.uptimeH*10)/10+' h'}</span>${d.apagaEn?`<span class="warn">⏻ se apaga ${enCuanto(new Date(d.apagaEn))}</span>`:''}<span class="mut">actualizado ${Math.max(0,Math.round((Date.now()-compu.at)/1000))} s</span></div>
-      ${spark}<h3>Lo que más consume</h3><div class="procs">${(d.procs||[]).map(p=>`<div><b>${esc(p.n)}</b><i style="--w:${Math.min(100,p.c)}%"></i><small>${p.c}% · ${p.m>=1024?(p.m/1024).toFixed(1)+' GB':p.m+' MB'}</small><button type="button" data-compu="cerrar" data-v="${esc(p.n)}">Cerrar</button></div>`).join('')}</div></div>`; }
-  const acts=`<div class="cacts"><button type="button" data-compu="bloquear">🔒 Bloquear</button><button type="button" data-compu="volumen" data-v="silencio">🔇 Silenciar</button><button type="button" data-compu="volumen" data-v="bajar">🔉 Bajar</button><button type="button" data-compu="volumen" data-v="subir">🔊 Subir</button>${d&&d.apagaEn?`<button type="button" data-compu="cancelar">Cancelar el apagado</button>`:`<button type="button" data-compu="apagar" data-min="30">⏻ Apagar en 30 min</button>`}<button type="button" data-compu="pantalla">🖥️ Ver la pantalla</button></div>`;
-  const shot=compu.img==='…'?'<p class="note">Pidiéndole la pantalla a la compu…</p>':compu.img?`<figure class="cshot"><img src="${compu.img}" alt="La pantalla de la compu"><figcaption>La pantalla de la compu a las ${hhmm(new Date(compu.imgAt))}</figcaption></figure>`:'';
-  const all=acts+html+shot+'<p class="note">Por voz: <q>¿Cómo está la compu?</q>, <q>bloqueá la compu</q>, <q>apagá la compu en 20 minutos</q>, <q>abrí Spotify en la compu</q>, <q>mostrame la pantalla de la compu</q>.</p>';
-  if(el.dataset.h!==all){ el.dataset.h=all; el.innerHTML=all; } }
+  const el=$('pCompu'); if(!el) return; const d=compu.d, on=pcOnline();
+  if(!pcDev()){ const h0=`<div class="pc-vacio"><b>No hay ninguna compu unida a la tablet</b><p>En la compu, abrí FRIDAY → Ajustes → «Tablet de la casa». Después, desde acá manejás la compu entera: la pantalla, la música, los programas, los archivos y los fondos.</p></div>`; if(el.dataset.h!==h0){ el.dataset.h=h0; el.innerHTML=h0; } return; }
+  const ram=d&&d.ramTotal?Math.round(d.ramUsed/d.ramTotal*100):null;
+  const est = d ? `<span>CPU <b>${d.cpu}%</b></span><span>RAM <b>${ram}%</b></span>${d.temp?`<span><b>${d.temp}°</b></span>`:''}${d.apagaEn?`<span class="warn">⏻ se apaga ${enCuanto(new Date(d.apagaEn))}</span>`:''}` : `<span>${compu.err?esc(compu.err):'preguntando…'}</span>`;
+  const top=`<div class="pc-top"><div class="pc-est${on?' on':''}"><i class="dot"></i><b>${on?'En línea':'Sin conexión'}</b>${est}</div>
+    <form class="pc-pide" id="pcPide" autocomplete="off"><input id="pcPideIn" placeholder="Pedile lo que sea a la compu…" enterkeyhint="send" spellcheck="false"><button type="submit" aria-label="Pedir">Pedir</button></form>
+    <div class="pc-pow"><button type="button" data-compu="bloquear">🔒 Bloquear</button>${d&&d.apagaEn?'<button type="button" data-compu="cancelar">✋ No apagar</button>':'<button type="button" data-compu="apagar" data-min="30">⏻ Apagar…</button>'}</div></div>
+    ${pcx.viejo?'<p class="pc-aviso">La compu tiene una versión vieja de FRIDAY. Se actualiza sola; si no, abrí FRIDAY en la compu.</p>':''}`;
+  const pide=`<div class="pc-chips">${['Poné música para estudiar','Poneme un fondo de Wallpaper Engine que te guste','Ordená la carpeta Descargas','Abrí YouTube'].map(c=>`<button type="button" data-pcpide="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
+  // la pantalla, táctil
+  const img = compu.img && compu.img!=='…';
+  const pant=`<section class="pc-card pc-pant"><header><h3>Pantalla</h3><div class="pc-pbtn"><button type="button" data-compu="pantalla">${img?'↻ Actualizar':'👁️ Ver'}</button><button type="button" class="${pcx.vivo?'on':''}" data-pcvivo="1">${pcx.vivo?'● En vivo':'En vivo'}</button></div></header>
+    <div class="pc-scr" id="pcScr">${img?`<img src="${compu.img}" alt="La pantalla de la compu" draggable="false"><em>${hhmm(new Date(compu.imgAt))}</em>`:`<p>${compu.img==='…'?'Pidiéndole la pantalla a la compu…':'Tocá «Ver» para traer la pantalla. Después la tocás como si fuera la compu: un toque es un clic, dejar apretado es el botón derecho, dos toques es doble clic y deslizar es la rueda.'}</p>`}</div>
+    <div class="pc-keys"><form id="pcEsc" autocomplete="off"><input id="pcEscIn" placeholder="Escribir en la compu…" enterkeyhint="send" spellcheck="false"><button type="submit">⌨️</button></form>
+      ${[['{ENTER}','Enter'],['{ESC}','Esc'],['{BACKSPACE}','⌫'],['%{TAB}','Alt+Tab'],['^c','Copiar'],['^v','Pegar'],['^z','Deshacer'],['^{ESC}','Inicio']].map(k=>`<button type="button" data-pck="${esc(k[0])}">${k[1]}</button>`).join('')}</div></section>`;
+  const mus=`<section class="pc-card">${pcNpHtml(false)}<div class="pc-vol"><button type="button" data-pcvol="silencio" aria-label="Silenciar">🔇</button><input type="range" min="0" max="100" step="5" id="pcVolR" value="${pcx.vol!=null?pcx.vol:50}" aria-label="Volumen de la compu"><b id="pcVolN">${pcx.vol!=null?pcx.vol+'%':''}</b></div></section>`;
+  // las pestañas
+  const tabs=[['apps','Programas'],['arch','Archivos'],['fondos','Fondos'],['rend','Rendimiento']];
+  let cuerpo='';
+  if(pcx.tab==='apps') cuerpo=`<div class="pc-apps">${pcx.apps.map((a,i)=>`<button type="button" class="pc-app${pcx.cerrar?' x':''}" data-pcapp="${i}"><i style="--h:${(a.split('').reduce((x,c)=>x+c.charCodeAt(0),0)*37)%360}">${esc((a.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ0-9]/)||['?'])[0].toUpperCase())}</i><span>${esc(a)}</span></button>`).join('')}
+      ${pcx.nuevaApp?`<form class="pc-app nueva" id="pcAppNueva"><input id="pcAppIn" placeholder="Nombre del programa" spellcheck="false"><button type="submit">Agregar</button></form>`:'<button type="button" class="pc-app mas" data-pcappmas="1"><i>+</i><span>Agregar</span></button>'}</div>
+      <div class="pc-sub"><button type="button" class="${pcx.cerrar?'on':''}" data-pccerrar="1">${pcx.cerrar?'✔ Tocá uno para cerrarlo':'✖ Cerrar programas'}</button>${pcx.cerrar?'<button type="button" data-pcquitar="1">Sacar de la lista…</button>':''}</div>`;
+  else if(pcx.tab==='arch'){ const r=pcx.res;
+    cuerpo=`<form class="pc-busca" id="pcBusca" autocomplete="off"><input id="pcBuscaIn" value="${esc(pcx.busca)}" placeholder="Buscar un archivo o carpeta…" enterkeyhint="search" spellcheck="false"><button type="submit">Buscar</button></form>
+      <button type="button" class="pc-toda" data-pctoda="1" aria-pressed="${pcx.toda}"><i></i>En toda la compu <small>(todos los discos, tarda un poco más)</small></button>
+      <div class="pc-res">${pcx.buscando?'<p class="note">Buscando en la compu…</p>':!r?'<p class="note">Tocá un resultado y se abre en la compu.</p>':r.err?`<p class="note">No pude buscar: ${esc(r.err)}</p>`:!r.l.length?'<p class="note">No encontré nada con ese nombre. Probá «En toda la compu».</p>':
+        (r.parecidos?'<p class="note">Igual no encontré, pero hay parecidos:</p>':'')+r.l.map((h,i)=>`<button type="button" data-pcarch="${i}"><i>${h.d?'📁':/\.(jpe?g|png|gif|webp|heic)$/i.test(h.n)?'🖼️':/\.(mp4|mkv|mov|avi|webm)$/i.test(h.n)?'🎬':/\.(mp3|wav|flac|m4a|ogg)$/i.test(h.n)?'🎵':/\.pdf$/i.test(h.n)?'📕':/\.(docx?|odt|txt|md)$/i.test(h.n)?'📝':/\.(xlsx?|csv|ods)$/i.test(h.n)?'📊':/\.(exe|lnk|msi)$/i.test(h.n)?'⚙️':'📄'}</i><b>${esc(h.n)}</b><small>${esc(h.p)}</small></button>`).join('')}</div>`; }
+  else if(pcx.tab==='fondos'){ const f=pcx.fondos;
+    cuerpo=`<div class="pc-sub"><button type="button" data-pcfondo="azar">🎲 Uno al azar</button><button type="button" data-pcfondo="nuevo">✨ El más nuevo</button><button type="button" data-pcfondos="1" aria-label="Actualizar la lista">↻</button></div>
+      <form id="pcWs" class="pc-ws" autocomplete="off"><input id="pcWsIn" placeholder="Buscar fondos nuevos en el Workshop…" spellcheck="false"><button type="submit">Workshop</button></form>
+      <div class="pc-fondos">${pcx.cargando==='fondos'?'<p class="note">Mirando tus fondos…</p>':!f?'':f.err?`<p class="note">${esc(f.err)}</p>`:!f.l.length?'<p class="note">No tenés fondos de Wallpaper Engine todavía. Buscá uno en el Workshop.</p>':
+        f.l.map((x,i)=>`<button type="button" data-pcfi="${i}" style="--h:${(x.id.split('').reduce((a,c)=>a+c.charCodeAt(0),0)*47)%360}"><b>${esc(x.t||'Sin nombre')}</b></button>`).join('')+(f.total>f.l.length?`<p class="note">Y ${f.total-f.l.length} más: pedíselo por nombre.</p>`:'')}</div>`; }
+  else { cuerpo = d ? (()=>{ const ring=(lbl, v, txt, col)=>{ const C=2*Math.PI*44, fr=Math.max(0,Math.min(100,v))/100; return `<div class="cring" style="--c:${col}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C*(1-fr)).toFixed(1)}"/></svg><b>${txt}</b><small>${lbl}</small></div>`; };
+      const disk=d.diskTotal?(1-d.diskFree/d.diskTotal)*100:0;
+      return `<div class="rings">${ring('Procesador', d.cpu, d.cpu+'%', '#4CC9FF')}${ring('Memoria', ram, ram+'%', '#A78BFA')}${ring(Math.round(d.diskFree)+' GB libres', disk, Math.round(disk)+'%', '#5FD39A')}</div>
+        <div class="procs">${(d.procs||[]).map(p=>`<div><b>${esc(p.n)}</b><i style="--w:${Math.min(100,p.c)}%"></i><small>${p.c}% · ${p.m>=1024?(p.m/1024).toFixed(1)+' GB':p.m+' MB'}</small><button type="button" data-compu="cerrar" data-v="${esc(p.n.replace(/\.exe$/i,''))}">Cerrar</button></div>`).join('')}</div>`; })() : `<p class="note">${compu.err?esc(compu.err):'Preguntándole a la compu…'}</p>`; }
+  const panel=`<section class="pc-card pc-tabs"><nav>${tabs.map(t=>`<button type="button" data-pctab="${t[0]}" aria-pressed="${pcx.tab===t[0]}">${t[1]}</button>`).join('')}</nav><div class="pc-tb">${cuerpo}</div></section>`;
+  const all=`<div class="pc">${top}<div class="pc-cols"><div class="pc-izq">${pant}</div><div class="pc-der">${mus}${panel}</div></div><div class="pc-ideas"><small>Ideas para pedirle</small>${pide}</div></div>`;
+  if(el.dataset.h===all) return;
+  // no pisar lo que estás escribiendo
+  const foco=document.activeElement && el.contains(document.activeElement) ? document.activeElement.id : '', val=foco && $(foco) ? $(foco).value : null;
+  el.dataset.h=all; el.innerHTML=all;
+  if(foco && $(foco)){ $(foco).value=val; $(foco).focus(); }
+}
+// tocar la pantalla de la compu
+(function(){
+  let t0=null, ult=0, largoT=null, unoT=null, hecho=false;
+  const frac=(e, img)=>{ const r=img.getBoundingClientRect(); return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)), Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]; };
+  const marca=(e, img, cls)=>{ const s=$('pcScr'); if(!s) return; const r=s.getBoundingClientRect(), m=document.createElement('span'); m.className='pc-tq '+(cls||''); m.style.left=(e.clientX-r.left)+'px'; m.style.top=(e.clientY-r.top)+'px'; s.appendChild(m); setTimeout(()=>m.remove(), 700); };
+  document.addEventListener('pointerdown', e=>{ const img=e.target.closest && e.target.closest('#pcScr img'); if(!img) return; e.preventDefault();
+    t0={x:e.clientX, y:e.clientY, img, e}; hecho=false; clearTimeout(largoT);
+    largoT=setTimeout(()=>{ if(!t0) return; hecho=true; const [fx,fy]=frac(t0.e, img); marca(t0.e, img, 'der'); pcToque('right', fx, fy); }, 600); });
+  document.addEventListener('pointermove', e=>{ if(!t0) return; if(Math.abs(e.clientY-t0.y)>18 || Math.abs(e.clientX-t0.x)>18) clearTimeout(largoT); });
+  document.addEventListener('pointerup', e=>{ if(!t0) return; clearTimeout(largoT); const s=t0; t0=null; if(hecho) return;
+    const dy=e.clientY-s.y, dx=e.clientX-s.x;
+    if(Math.abs(dy)>40 && Math.abs(dy)>Math.abs(dx)){ const [fx,fy]=frac(s.e, s.img); pcToque('scroll', fx, fy, {cuanto:Math.max(-15, Math.min(15, Math.round(dy/45)))}); return; }
+    const [fx,fy]=frac(s.e, s.img);
+    if(Date.now()-ult<320){ clearTimeout(unoT); ult=0; marca(s.e, s.img, 'doble'); pcToque('double', fx, fy); return; }
+    ult=Date.now(); marca(s.e, s.img); unoT=setTimeout(()=>pcToque('click', fx, fy), 330); });
+  document.addEventListener('pointercancel', ()=>{ clearTimeout(largoT); t0=null; });
+})();
+document.addEventListener('submit', e=>{
+  const f=e.target; if(!f || !f.closest || !f.closest('#pCompu, #widgets')) return; e.preventDefault();
+  if(f.id==='pcPide'){ const v=$('pcPideIn').value.trim(); if(v){ $('pcPideIn').value=''; pcPedir(v); } }
+  else if(f.id==='pcEsc'){ const v=$('pcEscIn').value; if(v){ $('pcEscIn').value=''; pcEscribir(v); } }
+  else if(f.id==='pcBusca'){ pcBuscar($('pcBuscaIn').value); }
+  else if(f.id==='pcWs'){ const v=$('pcWsIn').value.trim(); pcOrden('pc_workshop', {buscar:v}).then(r=>{ if(r) toast(r.ok?'🛠️ Abrí el Workshop en la compu':'No pude abrir el Workshop', 3500); }); }
+  else if(f.id==='pcAppNueva'){ const v=$('pcAppIn').value.trim(); if(v && !pcx.apps.includes(v)){ pcx.apps.push(v); } pcx.nuevaApp=false; pcAppsGuardar(); }
+}, true);
+document.addEventListener('change', e=>{
+  if(e.target.id==='pcVolR'){ const v=+e.target.value; pcx.vol=v; const n=$('pcVolN'); if(n) n.textContent=v+'%'; pcVol(v); }
+}, true);
+document.addEventListener('input', e=>{ if(e.target.id==='pcVolR'){ const n=$('pcVolN'); if(n) n.textContent=e.target.value+'%'; } }, true);
+document.addEventListener('click', e=>{
+  const t=e.target; if(!t.closest) return;
+  const m=t.closest('[data-pcm]'); if(m){ pcMedia(m.dataset.pcm); return; }
+  const vo=t.closest('[data-pcvol]'); if(vo){ pcVol(vo.dataset.pcvol); return; }
+  const ir=t.closest('[data-pcir]'); if(ir){ osOpen('compu'); if(ir.dataset.pcir==='pantalla') compuPantalla(); return; }
+  const tb=t.closest('[data-pctab]'); if(tb){ pcx.tab=tb.dataset.pctab; LS.set('pcTab', pcx.tab); if(pcx.tab==='fondos') pcFondos(); if(pcx.tab==='rend') compuEstado(); renderCompu(); return; }
+  if(t.closest('[data-pcvivo]')){ pcVivo(!pcx.vivo); return; }
+  if(t.closest('[data-pctoda]')){ pcx.toda=!pcx.toda; const b=t.closest('[data-pctoda]'); b.setAttribute('aria-pressed', pcx.toda); return; }
+  const k=t.closest('[data-pck]'); if(k){ pcTeclas(k.dataset.pck); return; }
+  const pp=t.closest('[data-pcpide]'); if(pp){ pcPedir(pp.dataset.pcpide); return; }
+  const ap=t.closest('[data-pcapp]'); if(ap){ const n=pcx.apps[+ap.dataset.pcapp]; if(!n) return;
+    if(pcx.quitar){ pcx.apps.splice(+ap.dataset.pcapp,1); pcx.quitar=false; pcx.cerrar=false; pcAppsGuardar(); toast('Saqué '+n+' de la lista'); return; } pcApp(n); return; }
+  if(t.closest('[data-pcappmas]')){ pcx.nuevaApp=true; renderCompu(); setTimeout(()=>{ const i=$('pcAppIn'); if(i) i.focus(); }, 50); return; }
+  if(t.closest('[data-pccerrar]')){ pcx.cerrar=!pcx.cerrar; pcx.quitar=false; renderCompu(); return; }
+  if(t.closest('[data-pcquitar]')){ pcx.quitar=true; toast('Tocá el que querés sacar de la lista', 3500); return; }
+  const ar=t.closest('[data-pcarch]'); if(ar){ const h=pcx.res && pcx.res.l[+ar.dataset.pcarch]; if(h) pcAbrirArchivo(h.p, h.n); return; }
+  const fo=t.closest('[data-pcfondo]'); if(fo){ pcFondo(fo.dataset.pcfondo, fo.dataset.pcfondo==='azar'?'uno al azar':'el más nuevo'); return; }
+  const fi=t.closest('[data-pcfi]'); if(fi){ const x=pcx.fondos && pcx.fondos.l[+fi.dataset.pcfi]; if(x) pcFondo(x.id, x.t); return; }
+  if(t.closest('[data-pcfondos]')){ pcFondos(true); return; }
+}, true);
 function compuFast(text, nf){
   const n=nf.replace(/^(che |dale |friday )+/,''); if(!/\b(compu|computadora|pc|notebook)\b/.test(n)) return false;
   const hacer=(que, v, min, ok)=>{ pushHist('user', text); compuHacer(que, v, min).then(r=>say(r.ok?(ok||r.txt):r.txt, r.ok?'happy':'worried')); return true; };
@@ -7655,7 +7928,8 @@ function jarvisMsg(o){
   if(o.k==='guardia' && o.est){ if(!!o.on!==guardia.on){ guardiaSet(!!o.on, {silencio:true, remoto:true, demora:o.on?30:0}); say(o.on?'Me pidieron desde el celu que active la guardia. La activo en 30 segundos.':'Desactivaron la guardia desde el celu.', 'happy'); } return true; }
   if(o.k==='guardia') return true;   // (la foto que mandó esta misma tablet)
   if(o.k==='proto' && o.n){ const p=protoFind(o.n); if(p) protoRun(p, {desdeCompu:true}); else FSync.send({k:'aviso', to:o.f, i:'⚡', t:'No hay protocolo «'+o.n+'» en la tablet', s:'', v:''}); return true; }
-  if(o.k==='pantalla' && o._att){ FSync.openFile(o._att).then(b=>{ const u=URL.createObjectURL(new Blob([b], {type:'image/jpeg'})); compu.img=u; compu.imgAt=Date.now(); if(os.cur!=='compu') osOpen('compu',{auto:true}); renderCompu(); }).catch(e=>{ compu.img=null; say('No pude abrir la pantalla de la compu.', 'worried'); }); return true; }
+  if(o.k==='np'){ pcNpLlego(o.v, o.at); return true; }
+  if(o.k==='pantalla' && o._att){ FSync.openFile(o._att).then(b=>{ const u=URL.createObjectURL(new Blob([b], {type:'image/jpeg'})); if(compu.img && /^blob:/.test(compu.img)) try{ URL.revokeObjectURL(compu.img); }catch(e){} compu.img=u; compu.imgAt=Date.now(); compu.pidiendo=0; if(os.cur!=='compu') osOpen('compu',{auto:true}); renderCompu(); }).catch(e=>{ compu.img=null; say('No pude abrir la pantalla de la compu.', 'worried'); }); return true; }
   return false; }
 // ================================================================ FRIDAY, más JARVIS (fin)
 
@@ -7697,7 +7971,7 @@ async function boot(){
     onVeto:d=>{ stopTalk(); turnoMio.quien=d?Call.label(d,(FSync.st.peers[d]||{}).n):'la compu'; turnoPerdi(turnoMio.ult||''); } });
   setInterval(()=>{ proactTick().catch(()=>{}); }, 30000); setTimeout(()=>{ proactTick().catch(()=>{}); }, 20000);
   if(guardia.on){ document.body.classList.add('guardia'); guardia.desde=Math.max(guardia.desde, Date.now()+20000); guardiaLoop(); gdOv(); }
-  setInterval(()=>{ if(os.cur==='compu' && !compu.pend && Date.now()-compu.at>4000) compuEstado(); }, 2000);
+  setInterval(()=>{ if(os.cur==='compu' && !document.hidden && !compu.pend && Date.now()-compu.at>30000) compuEstado(); }, 5000);
   setInterval(talkSync, 250); setInterval(resumenTick, 30000); setInterval(budTick, 450); setInterval(tareasTick, 30000); /* (Casa 5: sin cámara ni micrófono propios, no busca caras) */
   setInterval(()=>{ applyLight(); agendaCheck(); autoTick(); }, 30000);
   setInterval(()=>{ const mins=+S.ambMin; if(mins && !amb.on && !setsOpen() && !(os.cur && !os.auto) && state.started && state.mode==='idle' && !speakingNow() && Date.now()-state.lastUser>mins*60000) ambOn(); }, 5000);
