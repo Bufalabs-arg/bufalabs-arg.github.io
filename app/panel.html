@@ -536,7 +536,7 @@ body.guardia .gpill{display:inline-flex;animation:gblink 2s ease-in-out infinite
 /* en el inicio: la compu en una tira */
 .widgets{flex-wrap:wrap}
 .widgets>.pcw{flex:1 1 100%}
-.pcw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:12px 16px;border-radius:24px;border:1px solid var(--edge);background:var(--card)}
+.pcw{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:12px 16px;border-radius:24px;border:1px solid var(--edge);background:var(--card)}
 .pcw .pcnp-disco{width:46px;height:46px}.pcw .pcnp-ctl button{width:44px;height:44px}.pcw .pcnp-ctl .pp{width:50px;height:50px}.pcw .pcnp-tx b{font-size:17px}
 .pcw-ir{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink);cursor:pointer;padding:0 6px 0 0;border-right:1px solid var(--edge);text-align:left}
 .pcw-ir b{font:650 17px var(--text)}.pcw-ir small{color:var(--ink-3);font-size:13px}
@@ -994,6 +994,134 @@ body.chica .celuChip{display:none}
 #gifOv img{width:min(62vw,720px);height:auto;max-height:68vh;object-fit:contain;border-radius:26px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 #gifOv figcaption{margin-top:16px;font:600 26px var(--text,system-ui);color:#fff}
 #gifOv small{display:block;margin-top:6px;font-size:14px;opacity:.55}
+/* =====================================================================================
+   Casa 8.3 · CON CARA PROPIA. Pedro: «mejorá la IU, se ve muy robótica e inútil».
+   El inicio deja de ser un tablero de botones: FRIDAY está ahí, grande, y te habla.
+   Lo demás (el clima, lo que suena, lo que viene) se cuenta en frases y en pocas tarjetas;
+   las apps quedan abajo, tranquilas, sin brillo de neón. El fondo es el cielo de la hora.
+   ===================================================================================== */
+#wall::after{display:none}
+#wall{background:
+  radial-gradient(80% 65% at 25% -12%, var(--wall-a), transparent 72%),
+  radial-gradient(60% 55% at 108% 112%, var(--wall-c, rgba(120,90,255,.10)), transparent 70%),
+  linear-gradient(180deg, var(--void-2), var(--void) 65%)}
+:root{--card:rgba(255,255,255,.045);--card-2:rgba(255,255,255,.07);--card-3:rgba(255,255,255,.11);--edge:rgba(255,255,255,.075);--edge-2:rgba(255,255,255,.14);
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 20px 44px -30px rgba(0,0,0,.85);--r-big:26px}
+.brand span{display:none}
+body.home .brand .ver:not(.new){display:none}
+body.home .brand b{opacity:.55}
+
+/* ---- el inicio ---- */
+.inicio{grid-template-columns:minmax(380px,.95fr) 1.05fr;gap:34px;padding:0 34px 12px}
+.hero{gap:0}
+.htop{display:flex;align-items:flex-end;gap:18px}
+.clock{font:500 84px/.86 var(--disp);font-variation-settings:"opsz" 96,"wdth" 84;letter-spacing:-.045em;margin-left:-3px}
+.clock .colon{text-shadow:none;color:var(--friday)}
+.hmeta{display:flex;flex-direction:column;gap:2px;padding-bottom:4px;min-width:0}
+.hmeta .date{margin:0;font:500 19px/1.2 var(--text)}
+.hmeta .greet{margin:0;font-size:16px}
+.yo{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:relative;padding:6px 0 4px}
+.yoface{position:relative;width:min(232px,31vh);aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;flex:none;animation:yoFlota 7s ease-in-out infinite;filter:drop-shadow(0 26px 30px rgba(0,0,0,.45))}
+.yoface::before{content:"";position:absolute;inset:-22%;border-radius:50%;z-index:-1;background:radial-gradient(circle, rgba(var(--emo-rgb,76,201,255),.30), transparent 62%);transition:background 1s}
+.yoface svg{width:100%;height:100%}
+.yoface:active{transform:scale(.97)}
+@keyframes yoFlota{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.yodice{position:relative;max-width:470px;width:100%;padding:18px 24px 18px;border-radius:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);text-align:center}
+.yodice::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;transform:rotate(45deg);background:inherit;border-left:1px solid rgba(255,255,255,.09);border-top:1px solid rgba(255,255,255,.09);border-radius:4px 0 0 0;background:rgba(32,40,58,1)}
+.yodice{background:rgb(32 40 58 / .92)}
+#yoT{margin:0;font:430 25px/1.28 var(--disp);letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.yo .dijo{all:unset;display:block}
+.yo .dijo[hidden]{display:none}
+.yo .dijo .q{display:block;margin-bottom:6px;color:var(--friday);font:600 13px/1 var(--text);letter-spacing:0;text-transform:none}
+.yo .dijo .q i{display:none}
+.yo .dijo p{margin:0;font:430 25px/1.28 var(--disp);letter-spacing:-.01em;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
+.yo .dijo.viejo{display:none}
+.yo .dijo:not([hidden]):not(.viejo) + #yoT{display:none}
+.yo .tips{justify-content:center}
+.tips span,.tips button{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--ink);font-size:15.5px;padding:10px 16px}
+.tips button:active{background:rgba(255,255,255,.1)}
+
+/* derecha: lo que pasa ahora, en pocas tarjetas */
+.apps{gap:12px;padding-top:0}
+.ahora{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px}
+.ahora .wxrow{margin:0;gap:16px}
+.ahora .wxnow{font-size:17px}.ahora .wxnow svg{width:40px;height:40px}.ahora .wxnow b{font:500 40px/1 var(--disp)}
+#cHoy{flex:0 1 auto;max-height:240px;padding:16px 20px}
+#cHoy h2{font-size:19px;margin-bottom:6px}
+#cHoy.vacio .empty{margin:0;font-size:16px}
+.ctl .esc{border-radius:18px;padding:12px 16px;background:color-mix(in srgb, var(--t) 10%, rgba(255,255,255,.03));border-color:color-mix(in srgb, var(--t) 28%, transparent)}
+.ctl .esc span{font-size:20px}
+
+/* las apps: abajo, tranquilas */
+.grid{margin-top:auto;grid-template-columns:repeat(9,1fr);gap:8px 4px;padding:12px 8px 6px;border-top:1px solid rgba(255,255,255,.06)}
+.app-ic{gap:7px}
+.app-ic .tile{max-width:62px;border-radius:20px;background:color-mix(in srgb,var(--t) 13%, rgba(255,255,255,.04));border:1px solid color-mix(in srgb,var(--t) 22%, transparent);box-shadow:none}
+.app-ic .tile svg{filter:none;width:48%;height:48%}
+.app-ic.live .tile{box-shadow:0 0 0 2px var(--t);border-color:transparent}
+.app-ic b{font:600 14px/1.1 var(--text);color:var(--ink-2)}
+.app-ic small{font-size:12px;margin-top:-4px}
+.app-ic.chico{display:none}
+.app-ic .badge{min-width:22px;height:22px;font-size:13px;line-height:22px;top:-5px;right:-5px}
+.app-ic.mas .tile{background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.18)}
+.app-ic.mas .tile i{position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:var(--alert);box-shadow:0 0 0 3px var(--void)}
+/* las de vez en cuando, en una hoja que sube */
+.masapps{position:fixed;left:50%;bottom:calc(var(--dock) + 14px);z-index:30;width:min(720px,calc(100% - 48px));translate:-50% 20px;opacity:0;pointer-events:none;transition:opacity .25s, translate .3s cubic-bezier(.2,.8,.3,1);
+  padding:18px 18px 14px;border-radius:28px;background:rgb(22 29 44 / .97);border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 70px -20px rgba(0,0,0,.8)}
+body.mas .masapps{opacity:1;translate:-50% 0;pointer-events:auto}
+.masapps h3{margin:0 4px 12px;font:600 18px var(--disp)}
+.masapps .gridmas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px}
+.masapps .app-ic.chico{display:flex}
+.masapps .app-ic .tile{max-width:72px}
+.masbg{position:fixed;inset:0;z-index:29;display:none}
+body.mas .masbg{display:block}
+
+/* la FRIDAY que pasea: en el inicio ya está grande, no hace falta la chiquita */
+body.home:not(.talking) #buddy{opacity:0;pointer-events:none}
+body.home .dock .dface{flex-basis:0;width:0;margin-right:-16px}
+.yo{transition:opacity .35s}body.home.talking .yo{opacity:0}
+.pcw-np{cursor:pointer;min-width:0}
+.pcw-q button{display:inline-flex;align-items:center;gap:8px}
+.pcw-q .dot{width:8px;height:8px;border-radius:50%;background:var(--leaf)}.pcw.off .pcw-q .dot{background:var(--ink-3)}
+
+/* ---- las ventanas de las apps ---- */
+.win{background:rgb(14 20 33 / .9);border-color:rgba(255,255,255,.08);border-radius:30px}
+.whead{border-bottom-color:rgba(255,255,255,.06)}
+.whead h2{font-weight:560}
+/* Música sin nada sonando: tarjetas grandes para tocar, no una fila de botoncitos */
+#mSugs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+#mSugs button{min-height:118px;display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;padding:16px 18px;border-radius:22px;border:0;color:#fff;font:600 21px/1.15 var(--disp);
+  background:linear-gradient(150deg,#FF5FA2,#7A3CFF);box-shadow:0 18px 30px -22px rgba(0,0,0,.9)}
+#mSugs button:nth-child(6n+2){background:linear-gradient(150deg,#FFB547,#E4572E)}
+#mSugs button:nth-child(6n+3){background:linear-gradient(150deg,#3DD6B0,#1C6E8C)}
+#mSugs button:nth-child(6n+4){background:linear-gradient(150deg,#FACC15,#D9480F)}
+#mSugs button:nth-child(6n+5){background:linear-gradient(150deg,#7DD3FC,#4338CA)}
+#mSugs button:nth-child(6n+6){background:linear-gradient(150deg,#A78BFA,#1E1B4B)}
+#mSugs button:active{transform:scale(.97)}
+#mEmpty .empty{font:430 22px/1.3 var(--disp);color:var(--ink)}
+.casavacia{display:flex;flex-direction:column;gap:16px}
+.casaIrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.casaIr{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 16px 14px;border-radius:22px;border:1px solid color-mix(in srgb,var(--t) 25%, transparent);background:color-mix(in srgb,var(--t) 10%, rgba(255,255,255,.03));color:var(--ink);text-align:left;cursor:pointer;min-width:0}
+.casaIr span{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--t) 20%, transparent);color:var(--t);margin-bottom:6px}
+.casaIr span svg{width:24px;height:24px}
+.casaIr b{font:600 19px var(--disp)}.casaIr small{color:var(--ink-2);font-size:14px}
+.casaIr:active{transform:scale(.97)}
+#mEmpty .empty{margin-bottom:14px}
+.casavacia .empty{max-width:none!important;font:430 21px/1.35 var(--disp)!important;color:var(--ink)!important;margin:0!important}
+@media (orientation:portrait){
+  .inicio{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:18px;padding:0 28px 12px}
+  .hero{display:flex;flex-direction:column;align-items:stretch}
+  .clock{font-size:96px;grid-row:auto}
+  .yo{flex-direction:row;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:18px 22px;padding:18px 0 4px}
+  .yoface{width:min(230px,21vh)}
+  #yoT,.yo .dijo p{font-size:28px}
+  .yodice{flex:1;min-width:300px;text-align:left}
+  .yodice::before{top:50%;left:-9px;margin:-9px 0 0;transform:rotate(-45deg)}
+  .yo .tips{display:flex;flex-basis:100%;justify-content:flex-start}
+  #cHoy{grid-column:auto;margin-top:0;max-height:30vh}
+  .grid{grid-template-columns:repeat(9,1fr)}
+  .app-ic .tile{max-width:64px}
+}
+@media (prefers-reduced-motion:reduce){ .yoface{animation:none} }
 </style>
 <script>
 // ================================================================ FOTOS: le mandás fotos, imágenes, GIFs o videos cortitos y ella los mira
@@ -1424,21 +1552,23 @@ var PENSAR=(()=>{
   </header>
   <main class="inicio" id="home">
     <section class="hero">
-      <div class="clock" id="clock" aria-live="off">--:--</div>
-      <p class="date" id="today"></p>
-      <p class="greet" id="hello">Hola</p>
-      <div class="wxrow"><div class="wxnow" id="wxNow"></div><div class="sun" id="sunNow"></div></div>
-      <article class="card" id="cHoy" data-k="hoy"></article>
+      <div class="htop"><div class="clock" id="clock" aria-live="off">--:--</div><div class="hmeta"><p class="date" id="today"></p><p class="greet" id="hello">Hola</p></div></div>
+      <div class="yo" id="yo">
+        <button class="yoface fface" id="hFace" type="button" aria-label="Escribirle a FRIDAY"></button>
+        <div class="yodice" aria-live="polite"><div class="dijo" id="dijo" hidden><div class="q"><i></i><span id="dijoQ">Te dije</span></div><p id="dijoT"></p></div><p id="yoT"></p></div>
+        <div class="tips" id="tips"></div>
+      </div>
     </section>
     <section class="apps">
-      <div class="grid" id="grid"></div>
-      <div class="ctl" id="ctl"></div>
+      <div class="ahora"><div class="wxrow"><div class="wxnow" id="wxNow"></div><div class="sun" id="sunNow"></div></div></div>
       <div class="widgets" id="widgets"></div>
       <div class="mini" id="mini" hidden><i class="art" id="miniArt"></i><div><b id="miniT"></b><small id="miniA"></small></div><button type="button" id="miniPP" aria-label="Pausa"></button></div>
-      <div class="tips" id="tips"></div>
-      <div class="dijo" id="dijo" hidden><div class="q"><i></i><span id="dijoQ">Te dije</span></div><p id="dijoT"></p></div>
+      <article class="card" id="cHoy" data-k="hoy"></article>
+      <div class="ctl" id="ctl"></div>
+      <div class="grid" id="grid"></div>
     </section>
   </main>
+  <div class="masbg"></div><div class="masapps" id="masApps" role="dialog" aria-label="Más cosas"><h3>Más cosas</h3><div class="gridmas" id="gridMas"></div></div>
   <section class="win" id="win" aria-hidden="true">
     <header class="whead"><button class="back" id="winBack" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Inicio</button><div class="wic" id="winIc"></div><h2 id="winT"></h2><small id="winS"></small></header>
     <div class="wbody">
@@ -2939,7 +3069,7 @@ Si hay algo, respondé UNA o dos frases cortas, hablándole directo, como lo dir
 // ================================================================ FRIDAY Casa: la tablet de la casa
 // App propia (no necesita la compu). Con la compu prendida suma lo que la compu sabe (avisos, lo que suena),
 // y si no armaste el servicio de Cloudflare, las luces van por la compu.
-const VERSION='8.2';
+const VERSION='8.3';
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fp.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
            set(k,v){ try{ localStorage.setItem('fp.'+k, JSON.stringify(v)); }catch(e){} },
@@ -3695,7 +3825,7 @@ function faceApplyTo(root, e){
 }
 function faceBlink(){
   clearTimeout(FACE.blinkT);
-  FACE.blinkT=setTimeout(()=>{ const es=document.querySelectorAll('#face .eye, #bFaceB .eye'); if(!document.hidden && !['laugh','happy','love','sleepy','cool'].includes(FACE.cur) && !bud.sleep){ es.forEach(e=>e.classList.add('blink')); setTimeout(()=>es.forEach(e=>e.classList.remove('blink')), 130); } faceBlink(); }, 2600+Math.random()*3800);
+  FACE.blinkT=setTimeout(()=>{ const es=document.querySelectorAll('#face .eye, #bFaceB .eye, #hFace .eye'); if(!document.hidden && !['laugh','happy','love','sleepy','cool'].includes(FACE.cur) && !bud.sleep){ es.forEach(e=>e.classList.add('blink')); setTimeout(()=>es.forEach(e=>e.classList.remove('blink')), 130); } faceBlink(); }, 2600+Math.random()*3800);
 }
 function faceLook(x,y,ms){ FACE.lookX=x; FACE.lookY=y; faceApply(); clearTimeout(faceLook.t); if(ms) faceLook.t=setTimeout(()=>{ FACE.lookX=0; FACE.lookY=0; faceApply(); }, ms); }
 // la boca acompaña la voz (con la voz de Elena, sigue el volumen de verdad)
@@ -5665,7 +5795,8 @@ function render(){
     const txt=s>=3600?`${Math.floor(s/3600)}:${z2(Math.floor(s%3600/60))}:${z2(s%60)}`:`${Math.floor(s/60)}:${z2(s%60)}`;
     return `<div class="tpill${left<60000?' urge':''}"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="bg"/><circle cx="22" cy="22" r="18" class="fg" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C*(1-fr)).toFixed(1)}"/></svg><b>${txt}</b><span>${esc(t.label||'Timer')}</span></div>`; }).join('')
     + (ringing?`<div class="tpill urge ring"><b>¡Listo!</b><span>${esc(ringing.label||'Timer')}</span></div>`:''));
-  renderHoyTo($('cHoy'), innerHeight>innerWidth?5:5, false); renderCasa(); renderMus(); renderShop(); renderStatus(); renderHint(); renderApps(); renderWidgets(); if(os.cur) renderPane(os.cur);
+  try{ renderYo(); }catch(e){}
+  renderHoyTo($('cHoy'), innerHeight>innerWidth?5:4, false); renderCasa(); renderMus(); renderShop(); renderStatus(); renderHint(); renderApps(); renderWidgets(); if(os.cur) renderPane(os.cur);
 }
 const hoyAsk={x:'', until:0};
 function renderHoyTo(box, max, full){
@@ -5692,7 +5823,12 @@ function renderHoyTo(box, max, full){
 function renderCasa(){
   renderCtl();
   const el=$('cCasa'), ds=casa.devs.slice(0,16);
-  if(!ds.length){ el.dataset.h=''; setH(el, `<h2>Casa</h2><p class="empty">${workerOn()? (casa.err?esc('No pude ver tus aparatos: '+casa.err):'Buscando tus aparatos…') : 'Las luces se conectan desde el celu, en la configuración de la tablet.'}</p>`); return; }
+  if(!ds.length){ el.dataset.h='';
+    // sin luces conectadas, Casa no se queda en una frase: muestra lo que sí hay en la casa
+    const msg = workerOn() ? (casa.err?'No pude ver tus luces: '+casa.err:'Buscando tus luces…') : 'Todavía no conecté las luces. Se hace una vez desde el celu: FRIDAY → Ajustes → Tablet de la casa → Luces.';
+    const ir=(app, ic, t, sub, col)=>`<button type="button" class="casaIr" data-app="${app}" style="--t:${col}"><span>${ic}</span><b>${t}</b><small>${sub}</small></button>`;
+    setH(el, `<div class="casavacia"><p class="empty">${esc(msg)}</p>${pcCompuWidget()}
+      <div class="casaIrs">${ir('tele', OSI.tele||'', 'La tele', teleOn()?'Prendela o poné algo':'Conectala desde el celu', '#4CC9FF')}${ir('compu', OSI.compu||'', 'La compu', pcDev()?(pcOnline()?'En línea':'Apagada'):'Unila desde la compu', '#5FD39A')}${ir('icom', OSI.icom||'', 'Intercom', 'Avisale algo a otro cuarto', '#FF8A3D')}${ir('guardia', OSI.guardia||'', 'Guardia', 'Mirá la casa cuando no hay nadie', '#F87171')}</div></div>`); return; }
   const on=ds.filter(devOn).length;
   const h=`<h2>Casa<small>${on?on+(on>1?' prendidas':' prendida'):'Todo apagado'}</small></h2><div class="devs">${ds.map(d=>`<button class="dev${devOn(d)?' on':''}${d.online?'':' off'}${(casa.ocup&&casa.ocup.has(d.id))?' busy':''}" data-dev="${esc(d.id)}" type="button">${d.tipo==='aspiradora'?IC.robot:d.tipo==='enchufe'?IC.plug:IC.bulb}<span>${esc(d.nombre)}${!d.online?'<small>Sin conexión</small>':d.tipo==='aspiradora'?`<small>${devOn(d)?'Limpiando':'En la base'}</small>`:''}</span></button>`).join('')}</div>`;
   if(el.dataset.h!==h){ el.dataset.h=h; el.__h=h; el.innerHTML=h; }
@@ -6231,7 +6367,9 @@ function renderApps(){
   const g=$('grid'); if(!g) return;
   const html=APPS.map(a=>{ const [sub, live, badge]=appSub(a.id);
     return `<button class="app-ic${live?' live':''}${a.chico?' chico':''}" type="button" data-app="${a.id}" style="--t:${a.t}"><span class="tile">${OSI[a.id]}${a.id==='mus'&&live?'<span class="eq"><i></i><i></i><i></i></span>':''}${badge?`<span class="badge">${badge}</span>`:''}</span><b>${a.n}</b><small>${esc(sub)}</small></button>`; }).join('');
-  if(g.dataset.h!==html){ g.dataset.h=html; g.innerHTML=html; }
+  const chicas=APPS.filter(a=>a.chico), conAlgo=chicas.some(a=>{ const r=appSub(a.id); return r[1]||r[2]; });
+  const html2=html+`<button class="app-ic mas" type="button" data-mas="1" aria-label="Más cosas"><span class="tile">${OSI.mas||'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg>'}${conAlgo?'<i></i>':''}</span><b>Más</b><small></small></button>`;
+  if(g.dataset.h!==html2){ g.dataset.h=html2; g.innerHTML=html2; const gm=$('gridMas'); if(gm){ const t=document.createElement('div'); t.innerHTML=html; gm.innerHTML=''; t.querySelectorAll('.chico').forEach(b=>gm.appendChild(b)); } }
   // lo que suena, a mano
   const m=music.cur || (pcInfo.np ? {src:'pc', title:pcInfo.np.t, artist:pcInfo.np.a, img:pcInfo.np.img, playing:true} : null);
   $('mini').hidden=!m;
@@ -6239,6 +6377,54 @@ function renderApps(){
     const k=m.playing===false?'play':'pause'; if($('miniPP').dataset.k!==k){ $('miniPP').dataset.k=k; $('miniPP').innerHTML=OSI[k]; } $('miniPP').hidden=m.src==='pc'; }
   const tp=$('tips'); if(tp && !tp.dataset.at || Date.now()-(+tp.dataset.at||0)>40000){ tp.dataset.at=Date.now(); const hs=HINTS(); const k=Math.floor(Date.now()/40000)%hs.length; tp.innerHTML=[hs[k], hs[(k+2)%hs.length]].map(t=>`<button type="button" data-say="${esc(t)}">«${esc(t)}»</button>`).join(''); }
 }
+// ---------------------------------------------------------------- YO, EN EL INICIO (Casa 8.3)
+// En vez de un tablero de íconos, el inicio es FRIDAY: su cara grande (con el color del ánimo) y
+// una frase que dice ella, armada con lo que está pasando: el timer, lo que viene, lo que suena,
+// el clima, la hora. Lo último que te dijo de verdad tapa la frase por diez minutos.
+function yoLineas(){
+  const now=new Date(), h=now.getHours(), L=[];
+  let e={estado:'tranquila', fuerza:0}, n=0; try{ e=emoAhora(); n=emoNivel(); }catch(_){}
+  if(e.fuerza>0.3){
+    if(e.estado==='enojada') L.push(n>=3 ? 'Todavía estoy caliente. Pedime perdón y hablamos.' : 'Estoy medio ofendida, eh. Igual pedime lo que quieras.');
+    else if(e.estado==='ofendida') L.push('Sigo un poquito ofendida. Pero acá estoy.');
+    else if(e.estado==='triste') L.push('Ando medio bajoneada. ¿Me contás algo lindo?');
+    else if(e.estado==='carinosa') L.push('Hoy estoy re de buen humor con ustedes. ¿Qué hacemos?');
+    else if(e.estado==='contenta') L.push('¡Qué linda onda hay hoy! ¿En qué te doy una mano?');
+    else if(e.estado==='aburrida') L.push('Me aburro… ¿ponemos música o jugamos a algo?');
+  }
+  try{ const t=[...timers].sort((a,b)=>a.end-b.end)[0]; if(t){ const m=Math.max(0, Math.ceil((t.end-Date.now())/60000)); L.push(m<=1 ? `Ya casi está el timer${t.label?' de '+t.label:''}.` : `Te quedan ${m} minutos del timer${t.label?' de '+t.label:''}.`); } }catch(_){}
+  try{ const ev=gapp.ev.filter(x=>!x.d && new Date(x.i)>now && new Date(x.i)-now<4*3600e3).sort((a,b)=>new Date(a.i)-new Date(b.i))[0];
+    if(ev) L.push(`A las ${hhmm(new Date(ev.i))} tenés «${ev.t}». Te aviso antes.`); }catch(_){}
+  try{ const r=reminders.filter(x=>!x.done && x.at && new Date(x.at)>now && new Date(x.at)-now<3*3600e3).sort((a,b)=>new Date(a.at)-new Date(b.at))[0];
+    if(r) L.push(`A las ${hhmm(new Date(r.at))} te recuerdo: ${r.texto}.`); }catch(_){}
+  try{ if(pcx.np && pcx.np.t && Date.now()-pcx.npAt<3*3600e3) L.push(`En la compu suena «${pcx.np.t}»${pcx.np.a?' de '+pcx.np.a.split(',')[0]:''}. ¿Lo subo o lo paso?`); }catch(_){}
+  try{ const m=music.cur; if(m && m.title && m.playing!==false) L.push(`Está sonando «${m.title}». Si querés otra cosa, pedímela.`); }catch(_){}
+  try{ const w=weather.data; if(w) L.push(`Afuera hay ${w.temp}° y está ${String(WMO_SHORT(w.code)||'').toLowerCase()}.`); }catch(_){}
+  try{ const p=compras.filter(x=>!x.h).length; if(p>=3) L.push(`En la lista de compras hay ${p} cosas. ¿Agregamos algo?`); }catch(_){}
+  if(h>=6 && h<11) L.push('Buen día. ¿Arrancamos con algo? Puedo poner música o decirte qué hay hoy.');
+  else if(h>=12 && h<15) L.push('Hora de comer. Si cocinás, te leo la receta paso a paso.');
+  else if(h>=15 && h<19) L.push('¿Pongo algo de música para la tarde?');
+  else if(h>=19 && h<23) L.push('¿Película? Con «Película» bajo las luces y prendo la tele.');
+  else if(h>=23 || h<2) L.push('Ya es tarde. Con «Buenas noches» apago todo.');
+  else L.push('Son las tantas. Yo me quedo despierta, por las dudas.');
+  L.push('Estoy acá. Escribime abajo o tocá algo.');
+  return {L, animo:e.fuerza>0.3};
+}
+function renderYo(){
+  const t=$('yoT'); if(!t) return;
+  const {L, animo}=yoLineas(), k=Math.floor(Date.now()/20000);
+  // si tiene un ánimo fuerte, lo dice una vez sí y una no
+  const s = animo && k%2===0 ? L[0] : L[(animo?1:0) + k % Math.max(1, L.length-(animo?1:0))] || L[0];
+  if(t.textContent!==s){ t.style.opacity=0; setTimeout(()=>{ t.textContent=s; t.style.opacity=1; }, t.textContent?220:0); }
+  const f=$('hFace'); if(f && !f.querySelector('svg')){ faceBuild(f); faceApply(); }
+}
+// las apps de vez en cuando, en una hoja
+document.addEventListener('click', e=>{
+  const t=e.target; if(!t.closest) return;
+  if(t.closest('[data-mas]')){ document.body.classList.toggle('mas'); return; }
+  if(t.closest('.masbg') || (document.body.classList.contains('mas') && t.closest('.masapps [data-app]'))) document.body.classList.remove('mas');
+  if(t.closest('#hFace')){ try{ faceSet('happy', 1500); const i=$('escrIn'); if(i){ i.focus(); } }catch(_){} }
+}, true);
 // abrir una app (a mano o porque FRIDAY está haciendo algo de eso)
 function osOpen(id, opt){
   opt=opt||{}; state.lastUser=opt.auto?state.lastUser:Date.now();
@@ -7758,9 +7944,8 @@ function pcNpHtml(compacto){
 function pcCompuWidget(){
   if(!pcDev()) return '';
   const on=pcOnline();
-  return `<div class="pcw${on?'':' off'}"><button type="button" class="pcw-ir" data-pcir="1"><i class="dot"></i><span><b>La compu</b><small>${on?'en línea · tocá para manejarla':'sin conexión'}</small></span></button>
-    ${pcNpHtml(true)}
-    <div class="pcw-q"><button type="button" data-pcir="pantalla">🖥️ Pantalla</button></div></div>`;
+  return `<div class="pcw${on?'':' off'}"><div class="pcw-np" data-pcir="1" role="button" aria-label="Manejar la compu">${pcNpHtml(true)}</div>
+    <div class="pcw-q"><button type="button" data-pcir="pantalla"><i class="dot"></i>Compu</button></div></div>`;
 }
 function renderCompu(){
   const el=$('pCompu'); if(!el) return; const d=compu.d, on=pcOnline();
