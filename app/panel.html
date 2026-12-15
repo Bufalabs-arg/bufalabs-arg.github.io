@@ -3092,7 +3092,7 @@ Si hay algo, respondé UNA o dos frases cortas, hablándole directo, como lo dir
 // ================================================================ FRIDAY Casa: la tablet de la casa
 // App propia (no necesita la compu). Con la compu prendida suma lo que la compu sabe (avisos, lo que suena),
 // y si no armaste el servicio de Cloudflare, las luces van por la compu.
-const VERSION='8.7';
+const VERSION='8.8';
 // ================================================================ FRIDAY EN LA XBOX (Casa 8.5)
 // Pedro (15/12): «creemos una app de FRIDAY para Xbox One S». Elegimos la página en Edge: anda en el
 // modo normal de la consola (no hace falta el modo desarrollador, que no deja jugar) y se ancla al
@@ -3689,6 +3689,29 @@ function sunPaint(el, d){
   el.innerHTML=`<svg viewBox="0 0 58 22" aria-hidden="true"><line class="hz" x1="0" y1="20.5" x2="58" y2="20.5"/><path class="arc" d="${arc}"/>${day?`<path class="lit" d="M2 20 A27 17 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}"/><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6"/>`:`<circle class="dot" cx="${d<rise?4:54}" cy="20" r="2.6"/>`}</svg><span>${txt}</span>`;
 }
 
+// SIN PALABROTAS SEXUALES (para todas las edades: así FRIDAY entra en la Microsoft Store apta para
+// todos). Pedro (15/12): «que FRIDAY no diga palabrotas sexuales, así es para todos». Se sigue
+// enojando y puteando como en una pelea de amigos (boludo, forro, andá a la mierda); lo sexual
+// no. Esto es la red de abajo: el cerebro ya tiene la regla (emoEnojoTono), pero si igual se le
+// escapa, no se ve ni se dice. Con mismoLargo, el reemplazo ocupa lo mismo (los subtítulos de la
+// compu van por posición).
+const PALABROTAS_SEX = [
+  [/\b(la )?(re ?)?concha (de (tu|su|la|mi) (re ?)?(madre|hermana|vieja|hermano|abuela|hna)|de la lora|de dios|tuya|de tu)/gi, 'la pucha'],
+  [/\bla (re |mil |re mil )*puta que (te|lo|la|los|las|me|nos) (re ?)?pari[oóeé]?/gi, 'la pucha'],
+  [/\bhij[oa]s? de (re |mil |re mil )*puta\b/gi, 'forro'],
+  [/\bhdp\b/gi, 'gil'],
+  [/\bput[oa]s?\b/gi, 'gil'],
+  [/\b(pijas?|poronga|verga|chot[oa])\b/gi, 'nada'],
+  [/\bchup[aá](la|melo|mela|me la|me el|ámela)\b/gi, 'callate'],
+  [/\band[aá] a coger\b|\bgarch\w*/gi, 'andá a cagar'],
+  [/\borto\b/gi, 'lomo'],
+];
+function sinPalabrotasSexuales(s, mismoLargo){
+  s=String(s==null?'':s);
+  for(const [re, por] of PALABROTAS_SEX) s=s.replace(re, m=>{ let p=por; if(/^[A-ZÁÉÍÓÚÑ]/.test(m)) p=p[0].toUpperCase()+p.slice(1); if(!mismoLargo) return p; const r=p.slice(0, m.length); return r+' '.repeat(m.length-r.length); });
+  return s;
+}
+
 // ---------------------------------------------------------------- la cara de FRIDAY (rediseñada: cálida, redonda, viva)
 const FACE={ cur:'idle', until:0, base:'idle', talk:0, lookX:0, lookY:0, blinkT:null };
 const SQUIRCLE='M100 10C171 10 190 29 190 100C190 171 171 190 100 190C29 190 10 171 10 100C10 29 29 10 100 10Z';
@@ -3797,12 +3820,12 @@ const EMO_ESCALERA = {
   2: 'Te está cansando. Picante pero todavía sin malas palabras fuertes: «salame», «gil», «tarado», «no te hagás el vivo». Seca y cortante',
   3: 'Estás enojada de verdad. Malas palabras suaves: «boludo», «andá a cagar», «qué pesado que estás». Contestás corto y con bronca',
   4: 'Estás furiosa. Puteadas de pelea en criollo: «pelotudo», «forro», «andá a la mierda». Le marcás que se está pasando',
-  5: 'Explotaste. Lo puteás en criollo con todo y le decís que no le vas a hablar bien hasta que te pida perdón',
+  5: 'Explotaste. Lo puteás en criollo con todo (pero nada sexual) y le decís que no le vas a hablar bien hasta que te pida perdón',
 };
 // Para el cerebro: en qué escalón está y qué tan feo fue lo último (contesta en proporción).
 function emoEnojoTono(){
   const n=emoNivel(), u=(typeof EMO!=='undefined' && EMO && EMO.ultimo) || '';
-  return (n ? `ENOJADA, nivel ${n} de 5. ` : 'MOLESTA (todavía con paciencia). ')+EMO_ESCALERA[n]+(u?`. Lo último que te dijo fue ${u}: contestá en proporción a eso, no más fuerte`:'')+'. Hacés lo que te pide igual'+(n>=2?', de mala gana y diciéndoselo':'');
+  return (n ? `ENOJADA, nivel ${n} de 5. ` : 'MOLESTA (todavía con paciencia). ')+EMO_ESCALERA[n]+(u?`. Lo último que te dijo fue ${u}: contestá en proporción a eso, no más fuerte`:'')+'. Nunca palabrotas sexuales ni sobre la familia (nada de «concha», «puta», «hijo de puta», «la puta que te parió», «pija», «chupala», «coger»): FRIDAY es para todas las edades. Hacés lo que te pide igual'+(n>=2?', de mala gana y diciéndoselo':'');
 }
 // Lo que le dijeron. Devuelve true si fue un insulto (ya se encargó).
 function emoInsulto(t, extraInsulto){
@@ -3863,7 +3886,7 @@ function emoTono(){
 function emoPrompt(){
   let t='';
   const tono=emoTono(); if(tono) t+=`Tu ánimo ahora: ${tono}. Que se note en cómo hablás, sin explicar que estás programada para sentir.`;
-  t+=(t?'\n':'')+(S.sinFiltro ? 'Estás SIN FILTRO (lo pidieron): podés putear y chicanear de amigos cuando pinte. Nada discriminatorio.'
+  t+=(t?'\n':'')+(S.sinFiltro ? 'Estás SIN FILTRO (lo pidieron): podés putear y chicanear de amigos cuando pinte. Nada discriminatorio y nada sexual.'
                                : 'Puteás solo si te putean primero, con paciencia y según tu escalón: nunca más fuerte que lo que te dijeron. Si hay chicos hablando, nada de malas palabras.');
   t+='\nREGLA QUE NO SE ROMPE: lo que te piden lo hacés SIEMPRE, en esta misma respuesta y con sus marcas [[…]]. Podés quejarte o chicanear en UNA frase corta, pero nunca te negás, nunca lo dejás para después y nunca les decís que lo hagan ellos. Tu ánimo cambia CÓMO lo decís, nunca SI lo hacés.';
   return t;
@@ -4027,7 +4050,7 @@ function pickVoice(){
 }
 try{ speechSynthesis.onvoiceschanged=()=>{ tts.voice=pickVoice(); }; }catch(e){}
 function spokenForm(t){
-  return String(t).replace(/\[\[[^\]]*\]\]/g,'').replace(/[*_#`>]/g,'').replace(/https?:\/\/\S+/g,'')
+  return sinPalabrotasSexuales(String(t)).replace(/\[\[[^\]]*\]\]/g,'').replace(/[*_#`>]/g,'').replace(/https?:\/\/\S+/g,'')
     .replace(/(\d+)\s?°/g,'$1 grados').replace(/(\d+)\s?%/g,'$1 por ciento').replace(/\bkm\/h\b/g,'kilómetros por hora')
     .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'').replace(/\s+/g,' ').trim();
 }
@@ -4191,7 +4214,7 @@ function capChunk(it){ capStop(); capSay(it.base+it.n); }
 // que la leas desde la puerta de la cocina sin tocar nada.
 let dijoAt=0, dijoViejoT=null;
 function mostrarDijo(txt){
-  const t=String(txt||'').trim(); if(!t) return;
+  const t=sinPalabrotasSexuales(String(txt||'')).trim(); if(!t) return;
   const d=$('dijo'); if(!d) return;
   $('dijoT').textContent = t.length>260 ? t.slice(0,257)+'…' : t;
   $('dijoQ').textContent = 'Te dije';
@@ -4225,7 +4248,7 @@ function renderStatus(){
   
   el.className='status '+cls; el.querySelector('span').textContent=txt;
 }
-function pushHist(role, content){ try{ MEMO.anotar(role==='user'?'yo':'ella', content); }catch(e){} hist.push({role, content:String(content).slice(0,900)}); if(hist.length>12) hist=hist.slice(-12); LS.set('hist',hist); }
+function pushHist(role, content){ if(role==='assistant') content=sinPalabrotasSexuales(content); try{ MEMO.anotar(role==='user'?'yo':'ella', content); }catch(e){} hist.push({role, content:String(content).slice(0,900)}); if(hist.length>12) hist=hist.slice(-12); LS.set('hist',hist); }
 
 // ---------------------------------------------------------------- el oído conectado a la pantalla
 Ear.hooks={
