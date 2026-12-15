@@ -1,11 +1,11 @@
 {
- "version": "7.2",
- "titulo": "Me entero sola",
+ "version": "7.3",
+ "titulo": "Naranja",
  "items": [
   {
-   "icono": "😴",
-   "titulo": "Si BufaLabs me pone a dormir, me entero",
-   "texto": "Cuando BufaLabs pone a FRIDAY a dormir una siesta (o la despierta), ahora te enterás aunque tengas la app en segundo plano, sin tener que cerrarla y abrirla de nuevo."
+   "icono": "🧡",
+   "titulo": "FRIDAY es naranja",
+   "texto": "El color de FRIDAY ahora es el naranja, igual en el celu, la compu y la tablet."
   }
  ]
 }

@@ -2778,9 +2778,9 @@ const SIESTA = (() => {
 
 <script>
 'use strict';
-const VERSION='7.2';
+const VERSION='7.3';
 // Lo nuevo de esta versión: lo muestra la mini presentación y, publicado en version.json, el aviso de actualización
-const NOVEDADES_M={"version": "7.2", "titulo": "Me entero sola", "items": [{"icono": "😴", "titulo": "Si BufaLabs me pone a dormir, me entero", "texto": "Cuando BufaLabs pone a FRIDAY a dormir una siesta (o la despierta), ahora te enterás aunque tengas la app en segundo plano, sin tener que cerrarla y abrirla de nuevo."}]};
+const NOVEDADES_M={"version": "7.3", "titulo": "Naranja", "items": [{"icono": "🧡", "titulo": "FRIDAY es naranja", "texto": "El color de FRIDAY ahora es el naranja, igual en el celu, la compu y la tablet."}]};
 const PANEL=!!window.__PANEL;   // panel.html: la tablet de la casa (todo por voz)
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fm.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
@@ -2801,7 +2801,8 @@ BUFIA.app='celu';
 if(!S.vozV2){ S.voice='__elena'; S.vozV2=true; }
 // Móvil 7.1: una sola FRIDAY para todos. Pedro: «que no puedas elegir tantas cosas, así tenemos una
 // FRIDAY igual para todo». El trato, la voz, el color, cómo escucha y el modo charla quedan fijos.
-function unaSolaFriday(){ Object.assign(S, {trato:'nombre', theme:'jarvis', voice:'__elena', convo:true, hfMotor:'whisper'}); }
+// 7.3: el color de FRIDAY es el naranja (Pedro: «el color de FRIDAY siempre va a ser ese naranjita»)
+function unaSolaFriday(){ Object.assign(S, {trato:'nombre', theme:'friday', voice:'__elena', convo:true, hfMotor:'whisper'}); }
 unaSolaFriday();   // 4.1: Elena por defecto (se puede volver a la del celu)
 const saveS=()=>LS.set('cfg',S);
 let hist=LS.get('history',[]), memory=LS.get('memory',[]), reminders=LS.get('rems',[]);
