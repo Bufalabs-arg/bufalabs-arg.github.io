@@ -2186,7 +2186,9 @@ const SIESTA = (() => {
     if (p && p.ok !== false) { await aplicar(p.siesta); if (p.mensaje && p.mensaje.id && S.alMensaje) { try { S.alMensaje(p.mensaje); } catch (e) { } } }
     else if (S.on && Date.now() > S.hasta + 60000) despertar();   // sin internet: a la hora se despierta igual
   }
-  function vuelta() { clearTimeout(S.prox); S.prox = setTimeout(async () => { if (!document.hidden) await mirar(); vuelta(); }, S.on ? 60000 : 180000); }
+  // Revisa aunque la página no esté a la vista: si no, una orden del mando no llegaba hasta que
+  // alguien recargaba (Pedro: «si las apago desde el mando, alguien tiene que apretar F5»).
+  function vuelta() { clearTimeout(S.prox); S.prox = setTimeout(async () => { await mirar(); vuelta(); }, S.on ? 60000 : 120000); }
   async function despertarTodo() {
     const k = S.clave(); if (!k) { ronquido(); return false; }
     const r = await pedir(S.srv + '/admin/siesta', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Clave': k }, body: JSON.stringify({ on: false }) }, 9000);
@@ -2776,9 +2778,9 @@ const SIESTA = (() => {
 
 <script>
 'use strict';
-const VERSION='7.1';
+const VERSION='7.2';
 // Lo nuevo de esta versión: lo muestra la mini presentación y, publicado en version.json, el aviso de actualización
-const NOVEDADES_M={"version": "7.1", "titulo": "Con paciencia, y te escucho siempre", "items": [{"icono": "😤", "titulo": "Se enoja con paciencia", "texto": "Si le decís algo feo, FRIDAY ya no arranca puteando: con un «tonto» suelto te dice «ey, tranqui». Se enoja de a poco, contesta según lo que le dijiste (nunca más fuerte) y le dura según qué tan feo fue: lo leve se le pasa en un minuto, lo fuerte le dura más. «Che boludo» de amigos no cuenta. Y se le ve en la cara."}, {"icono": "🎤", "titulo": "El micrófono es obligatorio", "texto": "FRIDAY necesita escucharte para ser FRIDAY: te pide el permiso al empezar y, si el celu lo tiene bloqueado, te muestra dónde activarlo."}, {"icono": "🤝", "titulo": "Una sola FRIDAY para todos", "texto": "Menos cosas para elegir: la voz, el color, cómo te trata y el modo charla ya vienen puestos, iguales para todos."}]};
+const NOVEDADES_M={"version": "7.2", "titulo": "Me entero sola", "items": [{"icono": "😴", "titulo": "Si BufaLabs me pone a dormir, me entero", "texto": "Cuando BufaLabs pone a FRIDAY a dormir una siesta (o la despierta), ahora te enterás aunque tengas la app en segundo plano, sin tener que cerrarla y abrirla de nuevo."}]};
 const PANEL=!!window.__PANEL;   // panel.html: la tablet de la casa (todo por voz)
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fm.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },

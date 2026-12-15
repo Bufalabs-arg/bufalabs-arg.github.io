@@ -3092,7 +3092,7 @@ Si hay algo, respondé UNA o dos frases cortas, hablándole directo, como lo dir
 // ================================================================ FRIDAY Casa: la tablet de la casa
 // App propia (no necesita la compu). Con la compu prendida suma lo que la compu sabe (avisos, lo que suena),
 // y si no armaste el servicio de Cloudflare, las luces van por la compu.
-const VERSION='8.5';
+const VERSION='8.6';
 // ================================================================ FRIDAY EN LA XBOX (Casa 8.5)
 // Pedro (15/12): «creemos una app de FRIDAY para Xbox One S». Elegimos la página en Edge: anda en el
 // modo normal de la consola (no hace falta el modo desarrollador, que no deja jugar) y se ancla al
@@ -4380,7 +4380,9 @@ const SIESTA = (() => {
     if (p && p.ok !== false) { await aplicar(p.siesta); if (p.mensaje && p.mensaje.id && S.alMensaje) { try { S.alMensaje(p.mensaje); } catch (e) { } } }
     else if (S.on && Date.now() > S.hasta + 60000) despertar();   // sin internet: a la hora se despierta igual
   }
-  function vuelta() { clearTimeout(S.prox); S.prox = setTimeout(async () => { if (!document.hidden) await mirar(); vuelta(); }, S.on ? 60000 : 180000); }
+  // Revisa aunque la página no esté a la vista: si no, una orden del mando no llegaba hasta que
+  // alguien recargaba (Pedro: «si las apago desde el mando, alguien tiene que apretar F5»).
+  function vuelta() { clearTimeout(S.prox); S.prox = setTimeout(async () => { await mirar(); vuelta(); }, S.on ? 60000 : 120000); }
   async function despertarTodo() {
     const k = S.clave(); if (!k) { ronquido(); return false; }
     const r = await pedir(S.srv + '/admin/siesta', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Clave': k }, body: JSON.stringify({ on: false }) }, 9000);

@@ -1,21 +1,11 @@
 {
- "version": "7.1",
- "titulo": "Con paciencia, y te escucho siempre",
+ "version": "7.2",
+ "titulo": "Me entero sola",
  "items": [
   {
-   "icono": "😤",
-   "titulo": "Se enoja con paciencia",
-   "texto": "Si le decís algo feo, FRIDAY ya no arranca puteando: con un «tonto» suelto te dice «ey, tranqui». Se enoja de a poco, contesta según lo que le dijiste (nunca más fuerte) y le dura según qué tan feo fue: lo leve se le pasa en un minuto, lo fuerte le dura más. «Che boludo» de amigos no cuenta. Y se le ve en la cara."
-  },
-  {
-   "icono": "🎤",
-   "titulo": "El micrófono es obligatorio",
-   "texto": "FRIDAY necesita escucharte para ser FRIDAY: te pide el permiso al empezar y, si el celu lo tiene bloqueado, te muestra dónde activarlo."
-  },
-  {
-   "icono": "🤝",
-   "titulo": "Una sola FRIDAY para todos",
-   "texto": "Menos cosas para elegir: la voz, el color, cómo te trata y el modo charla ya vienen puestos, iguales para todos."
+   "icono": "😴",
+   "titulo": "Si BufaLabs me pone a dormir, me entero",
+   "texto": "Cuando BufaLabs pone a FRIDAY a dormir una siesta (o la despierta), ahora te enterás aunque tengas la app en segundo plano, sin tener que cerrarla y abrirla de nuevo."
   }
  ]
 }
