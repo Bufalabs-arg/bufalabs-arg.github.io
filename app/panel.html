@@ -1099,7 +1099,7 @@ body.home .dock .dface{flex-basis:0;width:0;margin-right:-16px}
 #mSugs button:active{transform:scale(.97)}
 #mEmpty .empty{font:430 22px/1.3 var(--disp);color:var(--ink)}
 .casavacia{display:flex;flex-direction:column;gap:16px}
-.casaIrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.casaIrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .casaIr{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 16px 14px;border-radius:22px;border:1px solid color-mix(in srgb,var(--t) 25%, transparent);background:color-mix(in srgb,var(--t) 10%, rgba(255,255,255,.03));color:var(--ink);text-align:left;cursor:pointer;min-width:0}
 .casaIr span{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--t) 20%, transparent);color:var(--t);margin-bottom:6px}
 .casaIr span svg{width:24px;height:24px}
@@ -1122,6 +1122,29 @@ body.home .dock .dface{flex-basis:0;width:0;margin-right:-16px}
   .app-ic .tile{max-width:64px}
 }
 @media (prefers-reduced-motion:reduce){ .yoface{animation:none} }
+/* ---------- FRIDAY en la Xbox: para verla desde el sillón ---------- */
+html.xbox body{--focus:var(--friday)}
+/* lo que tiene el foco se ve desde lejos: borde celeste grueso y un brillo */
+html.xbox :focus{outline:none}
+html.xbox :focus-visible, html.xb-cruceta :focus{outline:4px solid var(--friday)!important;outline-offset:4px;box-shadow:0 0 0 10px rgba(76,201,255,.22)!important;border-radius:18px}
+html.xbox .app-ic:focus-visible .tile, html.xb-cruceta .app-ic:focus .tile{transform:scale(1.12)}
+html.xbox .app-ic:focus-visible, html.xb-cruceta .app-ic:focus{outline:none!important;box-shadow:none!important}
+html.xbox .app-ic:focus-visible .tile, html.xb-cruceta .app-ic:focus .tile{box-shadow:0 0 0 4px var(--friday), 0 0 0 12px rgba(76,201,255,.2)}
+html.xbox .app-ic .tile{transition:transform .15s}
+/* letra un poco más grande (se mira de lejos) y botones más gordos para el cursor */
+html.xbox .app-ic b{font-size:16px}
+html.xbox .tips span, html.xbox .tips button{font-size:17px;padding:12px 18px}
+html.xbox .pc-pow button, html.xbox .pc-pbtn button, html.xbox .pc-sub button, html.xbox .pc-chips button, html.xbox .pc-keys button{min-height:54px;font-size:16px}
+html.xbox #yoT, html.xbox .yo .dijo p{font-size:27px}
+/* la tele recorta los bordes: un margen de seguridad */
+html.xbox body{padding:1.5vh 2vw;box-sizing:border-box}
+/* la Xbox no tiene cámara: sin la pantalla táctil de «tocar la compu» por dedo, el cursor igual toca */
+/* la barrita de botones */
+.xbAyuda{position:fixed;left:50%;translate:-50% 0;top:2.2vh;z-index:25;display:flex;gap:16px;padding:8px 16px;border-radius:999px;background:rgb(10 16 28 / .82);border:1px solid rgba(255,255,255,.08);color:var(--ink-2);font:600 14px var(--text);pointer-events:none}
+.xbAyuda span{display:flex;align-items:center;gap:7px}
+.xbAyuda i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--text);font-style:normal;color:#06121f}
+.xbAyuda .a{background:#5FD39A}.xbAyuda .b{background:#F87171}.xbAyuda .y{background:#FACC15}.xbAyuda .x{background:#60A5FA}.xbAyuda .m{background:#CBD5E1;font-size:12px}
+@media (prefers-reduced-motion:reduce){ html.xbox .app-ic .tile{transition:none} }
 </style>
 <script>
 // ================================================================ FOTOS: le mandás fotos, imágenes, GIFs o videos cortitos y ella los mira
@@ -3069,7 +3092,113 @@ Si hay algo, respondé UNA o dos frases cortas, hablándole directo, como lo dir
 // ================================================================ FRIDAY Casa: la tablet de la casa
 // App propia (no necesita la compu). Con la compu prendida suma lo que la compu sabe (avisos, lo que suena),
 // y si no armaste el servicio de Cloudflare, las luces van por la compu.
-const VERSION='8.4';
+const VERSION='8.5';
+// ================================================================ FRIDAY EN LA XBOX (Casa 8.5)
+// Pedro (15/12): «creemos una app de FRIDAY para Xbox One S». Elegimos la página en Edge: anda en el
+// modo normal de la consola (no hace falta el modo desarrollador, que no deja jugar) y se ancla al
+// inicio. Es FRIDAY Casa con un modo para la tele: se maneja con el joystick, letra y marcos grandes,
+// sin lo que necesita cámara o micrófono (la One S no tiene), y le hablás desde el celu.
+//
+// El joystick en Edge de la Xbox anda de dos maneras: como cursor (lo normal: el stick mueve una
+// flechita y A toca) o «como control de juego» (Edge lo ofrece cuando una página usa la API de
+// joysticks). Las dos sirven: con el cursor todo es grande para apuntar fácil, y en modo control la
+// cruceta salta de botón en botón, A elige, B vuelve, Y escribe, X pausa la música de la compu y
+// ☰ vuelve al inicio. Con un teclado, las flechas hacen lo mismo.
+const XBOX = (()=>{ try{
+  if(/[?&]xbox=0\b/.test(location.search)){ localStorage.removeItem('fp.xbox'); return false; }
+  if(/[?&]xbox\b/.test(location.search)) localStorage.setItem('fp.xbox','1');
+  return /Xbox/i.test(navigator.userAgent) || localStorage.getItem('fp.xbox')==='1';
+}catch(e){ return /Xbox/i.test(navigator.userAgent); } })();
+const XBOX_SIN=['llamar','cam','guardia'];   // necesitan cámara o micrófono
+if(XBOX){
+  document.documentElement.classList.add('xbox');
+  try{ navigator.gamepadInputEmulation='gamepad'; }catch(e){}
+}
+// ---- moverse por la pantalla con la cruceta (o las flechas)
+function xbCapa(){
+  const tp=$('tap'); if(tp && !tp.hidden) return {querySelectorAll:()=>[tp]};
+  if(document.body.classList.contains('mas')) return $('masApps');
+  const st=$('setup'); if(st && !st.hidden) return st;
+  if(typeof os!=='undefined' && os.cur) return $('win');
+  return document.body;
+}
+const xbVisible=el=>{ if(!el || el.disabled) return false; const r=el.getBoundingClientRect(); if(r.width<4 || r.height<4) return false;
+  if(r.bottom<0 || r.top>innerHeight || r.right<0 || r.left>innerWidth) { /* puede estar más abajo en algo que se desplaza */ }
+  const cs=getComputedStyle(el); return cs.visibility!=='hidden' && cs.display!=='none' && !el.closest('[hidden],[aria-hidden="true"]') && +cs.opacity!==0; };
+function xbFocables(){
+  const capa=xbCapa();
+  return [...capa.querySelectorAll('button, a[href], input:not([type=hidden]), select, textarea, [tabindex]:not([tabindex="-1"]), [data-app], [data-pcir]')]
+    .filter(el=>xbVisible(el) && !(capa===document.body && el.closest('#win, #masApps, #talk, #setup, #ambient')));
+}
+function xbMover(dir){
+  const l=xbFocables(); if(!l.length) return;
+  const act=document.activeElement && l.includes(document.activeElement) ? document.activeElement : null;
+  if(!act){ xbFoco(l.find(el=>el.closest('.grid')) || l[0]); return; }
+  const a=act.getBoundingClientRect(), ax=a.left+a.width/2, ay=a.top+a.height/2;
+  let mejor=null, mp=Infinity;
+  for(const el of l){ if(el===act) continue; const r=el.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, dx=x-ax, dy=y-ay;
+    const prim = dir==='der'?dx : dir==='izq'?-dx : dir==='aba'?dy : -dy;   // cuánto avanza en esa dirección
+    const lat = (dir==='der'||dir==='izq') ? Math.abs(dy) : Math.abs(dx);   // cuánto se corre al costado
+    if(prim<=4) continue;
+    const p=prim + lat*2.2; if(p<mp){ mp=p; mejor=el; } }
+  if(mejor) xbFoco(mejor);
+}
+function xbFoco(el){ try{ el.focus({preventScroll:true}); el.scrollIntoView({block:'nearest', inline:'nearest', behavior:'smooth'}); }catch(e){} document.documentElement.classList.add('xb-cruceta'); }
+function xbAtras(){
+  if(document.body.classList.contains('mas')){ document.body.classList.remove('mas'); return; }
+  if(typeof os!=='undefined' && os.cur){ osClose(); return; }
+  try{ if(typeof stopTalk==='function') stopTalk(); }catch(e){}
+}
+function xbElegir(){ const tp=$('tap'); if(tp && !tp.hidden){ tp.click(); return; } const el=document.activeElement; if(!el || el===document.body){ xbMover('aba'); return; }
+  if(el.matches('input, textarea, select')){ el.focus(); return; } el.click(); }
+function xbEscribir(){ const i=$('escrIn'); if(i){ if(typeof os!=='undefined' && os.cur) osClose(); i.focus(); try{ i.click(); }catch(e){} } }
+function xbPausa(){ try{ if(pcDev()) pcMedia('play'); }catch(e){} }
+// teclado (o el joystick en modo teclado)
+document.addEventListener('keydown', e=>{
+  if(!XBOX) return;
+  const enTexto=e.target && e.target.matches && e.target.matches('input, textarea');
+  const k=e.key;
+  if(enTexto && !['ArrowUp','ArrowDown','Escape','GamepadB'].includes(k)) return;
+  const dir={ArrowRight:'der', ArrowLeft:'izq', ArrowDown:'aba', ArrowUp:'arr', GamepadDPadRight:'der', GamepadDPadLeft:'izq', GamepadDPadDown:'aba', GamepadDPadUp:'arr'}[k];
+  if(dir){ e.preventDefault(); if(enTexto) e.target.blur(); xbMover(dir); return; }
+  if(k==='Escape' || k==='GamepadB' || (k==='Backspace' && !enTexto)){ e.preventDefault(); xbAtras(); return; }
+  if(k==='GamepadA'){ e.preventDefault(); xbElegir(); return; }
+  if(k==='GamepadY'){ e.preventDefault(); xbEscribir(); return; }
+  if(k==='GamepadX'){ e.preventDefault(); xbPausa(); return; }
+  if(k==='GamepadMenu'){ e.preventDefault(); if(typeof os!=='undefined' && os.cur) osClose(); return; }
+}, true);
+// el joystick como control de juego (API de joysticks)
+const xbPad={prev:{}, rep:{}, on:false};
+function xbLoop(){
+  const pads=navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : [];
+  if(!pads.length){ xbPad.on=false; return; }
+  const g=pads[0], now=performance.now(), b=i=>!!(g.buttons[i] && g.buttons[i].pressed);
+  const ax=g.axes||[0,0,0,0];
+  const est={ A:b(0), B:b(1), X:b(2), Y:b(3), View:b(8), Menu:b(9),
+    arr:b(12)||ax[1]<-0.6, aba:b(13)||ax[1]>0.6, izq:b(14)||ax[0]<-0.6, der:b(15)||ax[0]>0.6 };
+  for(const [k,v] of Object.entries(est)){
+    const antes=xbPad.prev[k];
+    if(v && !antes){ xbPad.rep[k]=now+380; xbBoton(k); }
+    else if(v && ['arr','aba','izq','der'].includes(k) && now>xbPad.rep[k]){ xbPad.rep[k]=now+110; xbBoton(k); }
+  }
+  // el stick derecho desplaza lo que haya abierto
+  if(Math.abs(ax[3]||0)>0.25){ const c=(typeof os!=='undefined' && os.cur) ? ($('win').querySelector('.wbody')||$('win')) : document.scrollingElement; c.scrollBy(0, (ax[3]||0)*26); }
+  xbPad.prev=est; requestAnimationFrame(xbLoop);
+}
+function xbBoton(k){
+  if(['arr','aba','izq','der'].includes(k)){ const el=document.activeElement; if(el && el.matches('input, textarea')) el.blur(); xbMover(k); return; }
+  if(k==='A') xbElegir(); else if(k==='B') xbAtras(); else if(k==='Y') xbEscribir(); else if(k==='X') xbPausa();
+  else if(k==='Menu'){ if(typeof os!=='undefined' && os.cur) osClose(); } else if(k==='View') document.body.classList.toggle('mas');
+}
+if(XBOX){
+  addEventListener('gamepadconnected', ()=>{ if(!xbPad.on){ xbPad.on=true; requestAnimationFrame(xbLoop); } });
+  // la barrita de abajo que dice qué hace cada botón
+  setTimeout(()=>{
+    const h=document.createElement('div'); h.className='xbAyuda'; h.setAttribute('aria-hidden','true');
+    h.innerHTML='<span><i class="a">A</i>Elegir</span><span><i class="b">B</i>Volver</span><span><i class="y">Y</i>Escribir</span><span><i class="x">X</i>Pausa</span><span><i class="m">☰</i>Inicio</span>';
+    document.body.appendChild(h);
+  }, 0);
+}
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fp.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
            set(k,v){ try{ localStorage.setItem('fp.'+k, JSON.stringify(v)); }catch(e){} },
@@ -5873,7 +6002,7 @@ function renderCasa(){
     const msg = workerOn() ? (casa.err?'No pude ver tus luces: '+casa.err:'Buscando tus luces…') : 'Todavía no conecté las luces. Se hace una vez desde el celu: FRIDAY → Ajustes → Tablet de la casa → Luces.';
     const ir=(app, ic, t, sub, col)=>`<button type="button" class="casaIr" data-app="${app}" style="--t:${col}"><span>${ic}</span><b>${t}</b><small>${sub}</small></button>`;
     setH(el, `<div class="casavacia"><p class="empty">${esc(msg)}</p>${pcCompuWidget()}
-      <div class="casaIrs">${ir('tele', OSI.tele||'', 'La tele', teleOn()?'Prendela o poné algo':'Conectala desde el celu', '#4CC9FF')}${ir('compu', OSI.compu||'', 'La compu', pcDev()?(pcOnline()?'En línea':'Apagada'):'Unila desde la compu', '#5FD39A')}${ir('icom', OSI.icom||'', 'Intercom', 'Avisale algo a otro cuarto', '#FF8A3D')}${ir('guardia', OSI.guardia||'', 'Guardia', 'Mirá la casa cuando no hay nadie', '#F87171')}</div></div>`); return; }
+      <div class="casaIrs">${ir('tele', OSI.tele||'', 'La tele', teleOn()?'Prendela o poné algo':'Conectala desde el celu', '#4CC9FF')}${ir('compu', OSI.compu||'', 'La compu', pcDev()?(pcOnline()?'En línea':'Apagada'):'Unila desde la compu', '#5FD39A')}${ir('icom', OSI.icom||'', 'Intercom', 'Avisale algo a otro cuarto', '#FF8A3D')}${XBOX?'':ir('guardia', OSI.guardia||'', 'Guardia', 'Mirá la casa cuando no hay nadie', '#F87171')}</div></div>`); return; }
   const on=ds.filter(devOn).length;
   const h=`<h2>Casa<small>${on?on+(on>1?' prendidas':' prendida'):'Todo apagado'}</small></h2><div class="devs">${ds.map(d=>`<button class="dev${devOn(d)?' on':''}${d.online?'':' off'}${(casa.ocup&&casa.ocup.has(d.id))?' busy':''}" data-dev="${esc(d.id)}" type="button">${d.tipo==='aspiradora'?IC.robot:d.tipo==='enchufe'?IC.plug:IC.bulb}<span>${esc(d.nombre)}${!d.online?'<small>Sin conexión</small>':d.tipo==='aspiradora'?`<small>${devOn(d)?'Limpiando':'En la base'}</small>`:''}</span></button>`).join('')}</div>`;
   if(el.dataset.h!==h){ el.dataset.h=h; el.__h=h; el.innerHTML=h; }
@@ -6410,9 +6539,9 @@ function appSub(id){
 }
 function renderApps(){
   const g=$('grid'); if(!g) return;
-  const html=APPS.map(a=>{ const [sub, live, badge]=appSub(a.id);
+  const html=APPS.filter(a=>!(XBOX && XBOX_SIN.includes(a.id))).map(a=>{ const [sub, live, badge]=appSub(a.id);
     return `<button class="app-ic${live?' live':''}${a.chico?' chico':''}" type="button" data-app="${a.id}" style="--t:${a.t}"><span class="tile">${OSI[a.id]}${a.id==='mus'&&live?'<span class="eq"><i></i><i></i><i></i></span>':''}${badge?`<span class="badge">${badge}</span>`:''}</span><b>${a.n}</b><small>${esc(sub)}</small></button>`; }).join('');
-  const chicas=APPS.filter(a=>a.chico), conAlgo=chicas.some(a=>{ const r=appSub(a.id); return r[1]||r[2]; });
+  const chicas=APPS.filter(a=>a.chico && !(XBOX && XBOX_SIN.includes(a.id))), conAlgo=chicas.some(a=>{ const r=appSub(a.id); return r[1]||r[2]; });
   const html2=html+`<button class="app-ic mas" type="button" data-mas="1" aria-label="Más cosas"><span class="tile">${OSI.mas||'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg>'}${conAlgo?'<i></i>':''}</span><b>Más</b><small></small></button>`;
   if(g.dataset.h!==html2){ g.dataset.h=html2; g.innerHTML=html2; const gm=$('gridMas'); if(gm){ const t=document.createElement('div'); t.innerHTML=html; gm.innerHTML=''; t.querySelectorAll('.chico').forEach(b=>gm.appendChild(b)); } }
   // lo que suena, a mano
