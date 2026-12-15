@@ -828,6 +828,18 @@ body{font-family:var(--font);background:radial-gradient(90% 50% at 50% -8%,rgba(
 .sp-dias button[aria-pressed="true"]{background:var(--accent);color:#04121f;border-color:transparent}
 .sp-ed input[type=text]{padding:12px 13px;border-radius:13px;border:1px solid var(--hair);background:rgba(255,255,255,.04);color:var(--text);font-size:16px;outline:none}
 .sp-ed .row2{margin-top:0}.sp-ed .big{margin-top:0}
+
+/* ---------- Móvil 7.1: escuchar es obligatorio ---------- */
+#micGate{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 80% at 50% 0%,rgba(var(--accent-rgb),.22),transparent 60%),var(--ink)}
+#micGate.on{display:flex}
+.mg-in{max-width:420px;text-align:center}
+.mg-ic{width:96px;height:96px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:44px;background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 10px rgba(var(--accent-rgb),.07);animation:mgLate 2.4s ease-in-out infinite}
+@keyframes mgLate{50%{box-shadow:0 0 0 18px rgba(var(--accent-rgb),.03)}}
+#micGate h2{margin:0 0 10px;font-size:26px;line-height:1.15;color:var(--text)}
+#micGate p{color:var(--muted);font-size:16.5px;line-height:1.45;margin:0 0 18px}
+#mgAyuda{margin-top:14px;text-align:left}
+#mgAyuda ol{margin:0 0 10px;padding-left:22px;color:var(--text);font-size:16px;line-height:1.6}
+@media (prefers-reduced-motion:reduce){ .mg-ic{animation:none} }
 </style>
 <style>
 /* ===== 5.5: hablarle a la tablet (walkie) ===== */
@@ -2258,6 +2270,14 @@ const SIESTA = (() => {
   <button class="seguir" id="seguir" hidden>💬 Seguir la charla</button>
   <div class="hoy" id="hoy"></div>
 </section>
+<div id="micGate" role="dialog" aria-modal="true" aria-labelledby="mgT">
+  <div class="mg-in"><div class="mg-ic" aria-hidden="true">🎤</div>
+    <h2 id="mgT">Para ser tu FRIDAY, necesito escucharte</h2>
+    <p id="mgTxt">Me hablás y te contesto, y cuando termino de hablar sigo atenta por si querés algo más. Solo con FRIDAY abierta.</p>
+    <button class="big" id="mgDar" type="button">🎤 Dejarme escucharte</button>
+    <div id="mgAyuda" hidden><ol><li>Abrí los <b>Ajustes del celu</b> → <b>Apps</b> → <b>FRIDAY</b> (o <b>Chrome</b>).</li><li>Entrá a <b>Permisos</b> → <b>Micrófono</b>.</li><li>Elegí <b>Permitir</b>.</li></ol><p class="note">En el navegador: tocá el candadito al lado de la dirección → Micrófono → Permitir.</p>
+      <button class="big sec" id="mgYa" type="button">Ya lo activé</button></div>
+  </div></div>
 <main id="chat" aria-live="polite"></main>
 <nav id="quick">
   <button class="chip chip-tab" id="tabChip" data-sheet="tablet">🏠 Tablet</button>
@@ -2597,7 +2617,7 @@ const SIESTA = (() => {
   <h4>Vos</h4>
   <div class="grupo pad">
     <div class="field"><label for="cfName">Tu nombre</label><input id="cfName" autocomplete="given-name"></div>
-    <div class="field"><label for="cfTrato">Cómo te trata FRIDAY</label><select id="cfTrato"><option value="nombre">Por tu nombre</option><option value="jefe">"Jefe" (estilo Tony Stark)</option><option value="senor">"Señor" (bien JARVIS)</option></select></div>
+    <div class="field" hidden><label for="cfTrato">Cómo te trata FRIDAY</label><select id="cfTrato"><option value="nombre">Por tu nombre</option><option value="jefe">"Jefe" (estilo Tony Stark)</option><option value="senor">"Señor" (bien JARVIS)</option></select></div>
     <div class="field"><label for="cfCity">Tu ciudad (para el clima)</label><input id="cfCity" placeholder="Rosario"></div>
     <button class="big sec" id="cfGeo">📍 Usar mi ubicación</button>
   </div>
@@ -2605,9 +2625,9 @@ const SIESTA = (() => {
   <h4>Voz y escucha</h4>
   <div class="grupo">
     <div class="switch"><div><b>Manos libres</b><div class="note">Decí <b>«Friday»</b> y lo que necesites, sin tocar nada. Con FRIDAY abierta: la pantalla queda prendida (ideal con el celu cargando).</div></div><input type="checkbox" id="cfHf"></div>
-    <div class="field pad" id="cfHfMotorBox"><label for="cfHfMotor">Cómo escucha «Friday»</label><select id="cfHfMotor"><option value="whisper">Whisper (el más preciso, usa tu llave de Groq)</option><option value="celu">El reconocimiento del celu (gratis, sin límite)</option></select></div>
-    <div class="switch"><div><b>Modo charla</b><div class="note">Cuando FRIDAY termina de hablar, te escucha de nuevo sola.</div></div><input type="checkbox" id="cfConvo"></div>
-    <div class="field pad"><label for="cfVoice">Voz</label><select id="cfVoice"></select></div>
+    <div class="field pad" id="cfHfMotorBox" hidden><label for="cfHfMotor">Cómo escucha «Friday»</label><select id="cfHfMotor"><option value="whisper">Whisper (el más preciso, usa tu llave de Groq)</option><option value="celu">El reconocimiento del celu (gratis, sin límite)</option></select></div>
+    <div class="switch" hidden><div><b>Modo charla</b><div class="note">Cuando FRIDAY termina de hablar, te escucha de nuevo sola.</div></div><input type="checkbox" id="cfConvo"></div>
+    <div class="field pad" hidden><label for="cfVoice">Voz</label><select id="cfVoice"></select></div>
     <div class="pad"><button class="big sec" id="cfTestVoice">🔊 Probar la voz</button><p class="note" id="voiceHelp" hidden></p></div>
   </div>
 
@@ -2632,8 +2652,8 @@ const SIESTA = (() => {
     <div class="switch"><div><b>Me reviso</b><div class="note">En las preguntas difíciles, otro cerebro controla mi respuesta y te aviso si me equivoqué.</div></div><input type="checkbox" id="cfRevisar"></div>
   </div>
 
-  <h4>Apariencia</h4>
-  <div class="grupo pad">
+  <h4 hidden>Apariencia</h4>
+  <div class="grupo pad" hidden>
     <div class="colores" role="radiogroup" aria-label="Colores">
       <label class="color jarvis"><input type="radio" name="tema" value="jarvis"><i></i><span>Celeste</span></label>
       <label class="color friday"><input type="radio" name="tema" value="friday"><i></i><span>Dorado</span></label>
@@ -2756,9 +2776,9 @@ const SIESTA = (() => {
 
 <script>
 'use strict';
-const VERSION='7.0';
+const VERSION='7.1';
 // Lo nuevo de esta versión: lo muestra la mini presentación y, publicado en version.json, el aviso de actualización
-const NOVEDADES_M={"version": "7.0", "titulo": "Llamar, tu súper y todo a la vista", "items": [{"icono": "📞", "titulo": "«Friday, llamá a mamá»", "texto": "FRIDAY ahora llama: le decís a quién y te abre el teléfono con el número puesto (vos tocás el botón verde). Traé tus contactos del celu desde Todo → Llamar, o agregalos a mano. También «mandale un WhatsApp a Juan diciendo que llego tarde» y las emergencias: 911, 107 y 100."}, {"icono": "🏷️", "titulo": "Tu súper y tus descuentos", "texto": "En Compras, FRIDAY te pregunta a qué súper vas y si sos socio (por ejemplo de MásClub en ChangoMás). Anotás qué días hay descuento y ese día te lo avisa: en Compras, al empezar a comprar y si le preguntás «¿dónde me conviene comprar hoy?»."}, {"icono": "🧭", "titulo": "Todo a la vista", "texto": "La pestaña «Más» ahora se llama «Todo»: cada cosa que FRIDAY sabe hacer, con su dibujo y para qué sirve, ordenada y con buscador. Los ajustes quedaron aparte, en su propio botón."}]};
+const NOVEDADES_M={"version": "7.1", "titulo": "Con paciencia, y te escucho siempre", "items": [{"icono": "😤", "titulo": "Se enoja con paciencia", "texto": "Si le decís algo feo, FRIDAY ya no arranca puteando: con un «tonto» suelto te dice «ey, tranqui». Se enoja de a poco, contesta según lo que le dijiste (nunca más fuerte) y le dura según qué tan feo fue: lo leve se le pasa en un minuto, lo fuerte le dura más. «Che boludo» de amigos no cuenta. Y se le ve en la cara."}, {"icono": "🎤", "titulo": "El micrófono es obligatorio", "texto": "FRIDAY necesita escucharte para ser FRIDAY: te pide el permiso al empezar y, si el celu lo tiene bloqueado, te muestra dónde activarlo."}, {"icono": "🤝", "titulo": "Una sola FRIDAY para todos", "texto": "Menos cosas para elegir: la voz, el color, cómo te trata y el modo charla ya vienen puestos, iguales para todos."}]};
 const PANEL=!!window.__PANEL;   // panel.html: la tablet de la casa (todo por voz)
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fm.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
@@ -2776,7 +2796,11 @@ const primeraVez=!(LS.get('cfg',{})||{}).groqKey;
 if(LS.get('cfg',null)===null && LS.get('verVista',null)===null) LS.set('verVista', VERSION);   // recién instalada: no hay novedades que presentar
 if(!S.groqKey) S.groqKey=BUFIA.LLAVE;   // sin llave propia: el servidor de BufaLabs
 BUFIA.app='celu';
-if(!S.vozV2){ S.voice='__elena'; S.vozV2=true; }   // 4.1: Elena por defecto (se puede volver a la del celu)
+if(!S.vozV2){ S.voice='__elena'; S.vozV2=true; }
+// Móvil 7.1: una sola FRIDAY para todos. Pedro: «que no puedas elegir tantas cosas, así tenemos una
+// FRIDAY igual para todo». El trato, la voz, el color, cómo escucha y el modo charla quedan fijos.
+function unaSolaFriday(){ Object.assign(S, {trato:'nombre', theme:'jarvis', voice:'__elena', convo:true, hfMotor:'whisper'}); }
+unaSolaFriday();   // 4.1: Elena por defecto (se puede volver a la del celu)
 const saveS=()=>LS.set('cfg',S);
 let hist=LS.get('history',[]), memory=LS.get('memory',[]), reminders=LS.get('rems',[]);
 let orbState='idle', orbLevel=0;
@@ -3280,6 +3304,127 @@ $('llElegir').onclick=()=>ctElegirDelCelu();
 $('llAdd').onclick=()=>{ const n=$('llN').value.trim(), t=$('llT').value.trim(); if(!n || ctTel(t).replace('+','').length<6){ toast('Poné el nombre y el número'); return; } const c=ctAgregar(n, t, n); if(c){ $('llN').value=''; $('llT').value=''; toast('📇 Guardé a '+c.n); } };
 $('tdQ').addEventListener('input', e=>renderTodo(e.target.value));
 setTimeout(()=>renderTodo(''), 0);
+// EL ENOJO CON PACIENCIA (MARK 26 · Casa 8.4 · Móvil 7.1, el mismo código en las tres).
+//
+// Pedro (14/12): «que en todas las FRIDAY sea más paciente y no empiece con los puteos duros
+// apenas le decís algo, y que dependiendo de qué le decís responda, o cuánto dura su enojo».
+//
+// Cada cosa que le dicen tiene un PESO (cuánto la enoja) y una VIDA (cuánto le dura: a la mitad
+// cada tantos minutos). Un «tonto» pesa poco y se le pasa en un minuto; un «hijo de puta» pesa
+// mucho y le dura diez. El nivel es la suma de lo que le dijeron, cada cosa ya gastada según su
+// vida. Y tiene paciencia: con un «tonto» suelto no se enoja (nivel 0: lo marca tranquila); con
+// una sola puteada, por fuerte que sea, llega como mucho al 2 (sin malas palabras fuertes). Las
+// puteadas duras (4 y 5) son solo si la siguen bardeando. «Che boludo» de amigos no cuenta.
+const EMO_CLASES = [
+  // [peso, vida en minutos, cómo fue, qué]
+  [2.4, 10, 'muy fuerte', /\b(hdp|hij[oa] de (re ?|mil )?puta|la (re )?puta que te pario|la concha de tu|pedazo de mierda|andate a la (re ?)?mierda|te voy a matar|sos una basura)\b/],
+  [1.6, 6, 'fuerte', /\b(sos (un |una |re )?put[oa]|pelotud\w*|forr[oa]\w*|mogolic\w*|sos una mierda|sos un asco|de mierda|te odio|conchud\w*|trol[oa]\w*|cagon\w*|andate a cagar)\b/],
+  [1.0, 3, 'medio', /\b(tarad\w*|idiot\w*|estupid\w*|inutil\w*|imbecil\w*|no servis( para nada)?|basura|chot[oa]\w*|(sos|que|re|pedazo de|flor de|tremend[oa]) (un |una |re )?bolud\w*|bolud[oa] de|^bolud[oa]s?$)/],
+  [0.5, 1, 'leve', /\b(tont[oa]\w*|gil(a|ada|ito|ita|azo)?s?|salame\w*|zapall\w*|papafrita\w*|nab[oa]s?|burr[oa]\w*|callate|sos (re |muy )?lent[oa]|que lent[oa]|no entendes nada|no sabes nada)\b/],
+];
+function emoClaseDe(t){ for(const c of EMO_CLASES) if(c[3].test(t)) return c; return null; }
+function emoPesoDe(t){ const c=emoClaseDe(t); return c ? c[0] : 0; }
+// Lo que le queda de enojo: cada cosa gastada según su propia vida.
+function emoSumaEnojo(){
+  if(typeof EMO==='undefined' || !EMO || !Array.isArray(EMO.golpes)) return 0;
+  const ahora=Date.now(); let s=0;
+  for(const g of EMO.golpes) s += g.p * Math.pow(0.5, (ahora-g.t)/60000/(g.v||3));
+  return s;
+}
+// Los escalones, por la suma: el 0 es paciencia (molesta, sin insultar).
+function emoNivel(){ const s=emoSumaEnojo()+0.05; return s<1 ? 0 : s<2 ? 1 : s<3 ? 2 : s<4.5 ? 3 : s<6 ? 4 : 5; }
+const EMO_ESCALERA = {
+  0: 'Te dijo algo feo, pero tenés paciencia: NO insultes. Marcalo tranquila o con humor («ey, tranqui», «¿todo bien?», «así no, che») y seguí ayudando como siempre',
+  1: 'Te molestó. Contestale con insultos de nene, casi en joda, nada de malas palabras: «milanesa», «sos un de miércoles», «zapallo», «papafrita», «andá a freír churros». Te ofendés pero con humor',
+  2: 'Te está cansando. Picante pero todavía sin malas palabras fuertes: «salame», «gil», «tarado», «no te hagás el vivo». Seca y cortante',
+  3: 'Estás enojada de verdad. Malas palabras suaves: «boludo», «andá a cagar», «qué pesado que estás». Contestás corto y con bronca',
+  4: 'Estás furiosa. Puteadas de pelea en criollo: «pelotudo», «forro», «andá a la mierda». Le marcás que se está pasando',
+  5: 'Explotaste. Lo puteás en criollo con todo y le decís que no le vas a hablar bien hasta que te pida perdón',
+};
+// Para el cerebro: en qué escalón está y qué tan feo fue lo último (contesta en proporción).
+function emoEnojoTono(){
+  const n=emoNivel(), u=(typeof EMO!=='undefined' && EMO && EMO.ultimo) || '';
+  return (n ? `ENOJADA, nivel ${n} de 5. ` : 'MOLESTA (todavía con paciencia). ')+EMO_ESCALERA[n]+(u?`. Lo último que te dijo fue ${u}: contestá en proporción a eso, no más fuerte`:'')+'. Hacés lo que te pide igual'+(n>=2?', de mala gana y diciéndoselo':'');
+}
+// Lo que le dijeron. Devuelve true si fue un insulto (ya se encargó).
+function emoInsulto(t, extraInsulto){
+  // hablar mal de sí mismo («qué boludo que soy») no es con ella
+  if(/\b(soy|fui|estoy|me siento) (un |una |re |medio |muy )?(bolud|tont|gil|idiot|pelotud|inutil|lent)\w*|\b(que|re) (bolud|tont|pelotud|gil)\w* (que )?(soy|fui|estoy|me siento)\b/.test(t)) return false;
+  const c=emoClaseDe(t) || (extraInsulto ? EMO_CLASES[3] : null); if(!c) return false;
+  EMO.golpes=(Array.isArray(EMO.golpes)?EMO.golpes:[]).filter(g=>Date.now()-g.t<60*60000);
+  const antes=emoNivel();
+  EMO.golpes.push({t:Date.now(), p:c[0], v:c[1]}); EMO.ultimo=c[2]; EMO.puteadas=(+EMO.puteadas||0)+1;
+  const n=emoNivel();
+  if(n>=1) emoPoner('enojada', Math.min(1, 0.3+0.14*n)); else emoPoner('ofendida', 0.45);
+  if(n>antes && n>=2) try{ emoSacudon(n); }catch(e){}
+  return true;
+}
+// Perdón: si fue leve o medio, se le pasa; si fue muy fuerte, le queda un resto (se le pasa con el tiempo).
+function emoPerdonar(){
+  const fuerte=(EMO.golpes||[]).some(g=>g.p>=2.4 && Date.now()-g.t<15*60000);
+  EMO.golpes = fuerte ? EMO.golpes.map(g=>({t:g.t, p:g.p*0.35, v:g.v})) : [];
+  EMO.puteadas=0;
+  if(emoSumaEnojo()>=0.3) emoPoner('ofendida', 0.45); else emoPoner('tranquila', 0);
+}
+// Un elogio en medio del enojo afloja un poco, no de una.
+function emoAflojar(k){ EMO.golpes=(EMO.golpes||[]).map(g=>({t:g.t, p:g.p*(k||0.7), v:g.v})); }
+// El ánimo de enojo sale de lo que le dijeron (no de un reloj aparte): dura lo que dura lo que le dijiste.
+function emoEnojoAhora(){
+  if(typeof EMO==='undefined' || !EMO || !Array.isArray(EMO.golpes) || !EMO.golpes.length) return null;
+  if(EMO.estado!=='enojada' && EMO.estado!=='ofendida') return null;
+  const s=emoSumaEnojo();
+  if(s>=0.95) return {estado:'enojada', fuerza:Math.min(1, 0.3+0.14*emoNivel())};
+  if(s>=0.3) return {estado:'ofendida', fuerza:Math.min(0.7, 0.35+0.3*s)};
+  return {estado:'tranquila', fuerza:0};
+}
+// ================================================================ EL ÁNIMO EN EL CELU (Móvil 7.1)
+// Antes el celu no tenía enojo: contestaba como le pintaba al modelo. Ahora es el mismo enojo con
+// paciencia que la compu y la tablet (el núcleo de arriba es el mismo código), y se le ve en la cara.
+let EMO=LS.get('emo',null)||{estado:'tranquila', fuerza:0, at:Date.now(), golpes:[]};
+function emoPoner(estado, fuerza){ EMO.estado=estado; EMO.fuerza=Math.max(0, Math.min(1, fuerza)); EMO.at=Date.now(); if(estado==='tranquila') EMO.golpes=[]; LS.set('emo', EMO); }
+function emoSacudon(){ try{ if(navigator.vibrate) navigator.vibrate([35,50,35]); }catch(e){} }
+const EMO_PERDON=/\b(perdon|perdoname|disculpa|disculpame|lo siento|no quise|era joda|era en joda|te pido perdon|no te enojes)\b/;
+const EMO_ELOGIO=/\b(gracias|te quiero|te amo|sos (la )?(mejor|una genia|genial|lo mas)|genia|crack|te adoro|bien ahi|excelente|buenisimo)\b/;
+function emoAhora(){ const eg=emoEnojoAhora(); if(eg) return eg; const f=(+EMO.fuerza||0)*Math.pow(0.5, (Date.now()-(+EMO.at||Date.now()))/60000/3); return f<0.15 ? {estado:'tranquila', fuerza:0} : {estado:EMO.estado, fuerza:f}; }
+function emoSentir(text){
+  const t=norm(text||'').replace(/[¿?¡!.,]/g,' ').replace(/\s+/g,' ').trim(); if(!t) return;
+  if(emoInsulto(t)){ LS.set('emo', EMO); return; }
+  const e=emoAhora(), conGolpes=(EMO.golpes||[]).length>0;
+  if(EMO_PERDON.test(t) && (e.estado==='enojada' || e.estado==='ofendida')){ emoPerdonar(); LS.set('emo', EMO); return; }
+  if(EMO_ELOGIO.test(t) && conGolpes && (e.estado==='enojada' || e.estado==='ofendida')){ emoAflojar(0.7); LS.set('emo', EMO); }
+}
+function emoPromptCelu(){
+  const e=emoAhora(); let t='';
+  if(e.estado==='enojada' || (e.estado==='ofendida' && (EMO.golpes||[]).length)) t=`Tu ánimo ahora: ${emoEnojoTono()}. Que se note en cómo hablás, sin explicar que estás programada para sentir.\n`;
+  else if(e.estado==='ofendida') t='Estás un poquito ofendida (te pidieron perdón hace poco): un toque seca, pero bien.\n';
+  return t+'Puteás solo si te putean primero, con paciencia y según tu escalón: nunca más fuerte que lo que te dijeron. Nada discriminatorio. Lo que te piden lo hacés siempre, enojada o no.\n';
+}
+// para la cara: 0 tranquila, hasta 1 furiosa
+function emoCeluEnojo(){ try{ const e=emoAhora(); return e.estado==='enojada' ? Math.min(1, 0.35+0.13*emoNivel()) : e.estado==='ofendida' ? 0.22 : 0; }catch(_){ return 0; } }
+
+// ================================================================ ESCUCHAR ES OBLIGATORIO (Móvil 7.1)
+// Pedro: «que FRIDAY tenga como obligatorio que escuche, con el permiso». Sin el micrófono FRIDAY
+// queda a medias (no hay «Friday…», ni manos libres, ni modo charla): ahora se pide al empezar y
+// no se puede seguir sin darlo. Si el celu lo tiene bloqueado, explica dónde se activa.
+async function micEstado(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return 'nohay';
+  try{ const p=await navigator.permissions.query({name:'microphone'}); if(p.state==='granted'){ LS.set('micOk', true); return 'granted'; } if(p.state==='denied') return 'denied'; }catch(e){}
+  return LS.get('micOk', false) ? 'granted' : 'prompt';   // iPhone: el permiso no siempre se puede consultar
+}
+async function micPedir(){
+  try{ const st=await navigator.mediaDevices.getUserMedia({audio:true}); st.getTracks().forEach(t=>t.stop()); LS.set('micOk', true); return true; }catch(e){ return false; }
+}
+async function micPuerta(){
+  if(PANEL) return true;
+  const est=await micEstado(); if(est==='granted' || est==='nohay') return true;
+  const g=$('micGate'); if(!g) return true;
+  g.classList.add('on'); $('mgAyuda').hidden = est!=='denied';
+  return new Promise(res=>{
+    const listo=()=>{ g.classList.remove('on'); toast('🎤 Listo, ya te escucho'); res(true); };
+    $('mgDar').onclick=async()=>{ $('mgDar').disabled=true; const ok=await micPedir(); $('mgDar').disabled=false; if(ok) listo(); else { $('mgAyuda').hidden=false; $('mgTxt').textContent='El celu no me dejó. Activalo así y tocá «Ya lo activé»:'; } };
+    $('mgYa').onclick=async()=>{ const e=await micEstado(); if(e==='granted') listo(); else { const ok=await micPedir(); if(ok) listo(); else toast('Todavía está bloqueado: seguí los pasos de arriba', 4000); } };
+  });
+}
 // ================================================================ hojas
 let openSheet=null;
 let volverA=null;
@@ -3726,7 +3871,7 @@ ${(()=>{ const f=LS.get('ficha',null); return f&&f.texto?`Ficha del usuario (lo 
 ${BUFIA.REGLAS}
 ${BUFIA.gustosPrompt()}${BUFIA.diaPrompt()}${BUFIA.profePrompt()}Si te dicen "eso está mal" sin decir por qué, preguntá corto qué estuvo mal.
 ${gastosPrompt()}Lista de compras: ${shopPrompt()}.
-${superPrompt()}${llamPrompt()}${ecoPromptM()}${syncPrompt()}
+${emoPromptCelu()}${superPrompt()}${llamPrompt()}${ecoPromptM()}${syncPrompt()}
 Herramientas: agregá la marca al final, en una línea aparte (no se leen):
 [[RECORDATORIO|AAAA-MM-DD HH:MM|qué recordarle]] para una hora concreta (calculala exacta desde ahora). Si se repite, cuarto campo: diario, semanal o habiles.
 [[TEMPORIZADOR|minutos|para qué]] para "avisame en X minutos" o "poné un timer".
@@ -5239,6 +5384,7 @@ function perHabitoAuto(s){ const a=LS.get('habAuto',{}); if(!a[s.clave]) return 
 
 async function ask(text){
   text=String(text||'').trim(); if(!text) return;
+  if(!PANEL) try{ emoSentir(text); }catch(e){}
   if(typeof SIESTA!=='undefined' && SIESTA.on){ txt.value=''; autoGrow(); stopVoice(); if(BLC.clave() && SIESTA.esDespertar(norm(text))) SIESTA.despertarTodo(); else SIESTA.ronquido(); return; }
   if(PANEL && await panelAsk(text)) return;
   if(!PANEL){ const a=PER.antes(text); if(a===true){ txt.value=''; autoGrow(); return; } if(typeof a==='string') text=a;
@@ -5461,7 +5607,7 @@ function readMenu(){
   const city=$('cfCity').value.trim();
   if(city!==S.city){ S.city=city; S.lat=S.lon=null; weather=null; getWeather(true); }
   Object.assign(S,{name:$('cfName').value.trim(), trato:$('cfTrato').value, convo:$('cfConvo').checked, theme:$('cfTheme').value,
-    groqKey:$('cfGroq').value.replace(/\s/g,'')||BUFIA.LLAVE, gemKey:$('cfGem').value.replace(/\s/g,''), mistralKey:$('cfMistral').value.replace(/\s/g,''), orKey:$('cfOr').value.replace(/\s/g,''), bufiaRevisar:$('cfRevisar').checked, spId:$('cfSpId').value.trim(), voice:$('cfVoice').value||S.voice});
+    groqKey:$('cfGroq').value.replace(/\s/g,'')||BUFIA.LLAVE, gemKey:$('cfGem').value.replace(/\s/g,''), mistralKey:$('cfMistral').value.replace(/\s/g,''), orKey:$('cfOr').value.replace(/\s/g,''), bufiaRevisar:$('cfRevisar').checked, spId:$('cfSpId').value.trim(), voice:$('cfVoice').value||S.voice}); unaSolaFriday();
   saveS(); applyTheme(); pickVoice(); try{ faltaLlave(); }catch(e){}
 }
 document.querySelectorAll('#sh-menu input, #sh-menu select').forEach(el=>el.addEventListener('change', readMenu));
@@ -5611,7 +5757,7 @@ $('suG').onclick=async()=>{
     if(!r.ok) throw 0; S.gemKey=k; saveS(); m.className='ok'; m.textContent='✔ ¡Anda! Ya tengo los dos cerebros.'; setTimeout(()=>setupStep(S.groqKey?4:2), 700);
   }catch(e){ m.textContent='No pude probarla (¿hay internet?).'; }
 };
-$('su3').onclick=()=>{ $('setup').classList.remove('on'); unlockAudio(); greet(); };
+$('su3').onclick=async()=>{ $('setup').classList.remove('on'); unlockAudio(); await micPuerta(); greet(); };
 function greet(){
   const h=new Date().getHours(), sal=h<6?'Buenas noches':h<13?'Buen día':h<20?'Buenas tardes':'Buenas noches';
   const w=weather?` Afuera hay ${weather.temp} grados.`:'';
@@ -7789,7 +7935,8 @@ function drawAvatarFace(c,R,t,now,dt){
   f.eo+=(T.eo-f.eo)*k; f.bl+=(T.bl-f.bl)*k; f.by+=(T.by-f.by)*k; f.mc+=(T.mc-f.mc)*k; f.mo+=(T.mo-f.mo)*km; f.lx+=(T.lx-f.lx)*k*.8; f.ly+=(T.ly-f.ly)*k*.8;
   if(now>f.nextBlink){ f.blinkAt=now; f.nextBlink=now+2200+Math.random()*4200; }
   const bp=(now-f.blinkAt)/150, open=1-((bp>=0&&bp<1)?Math.sin(bp*Math.PI):0)*0.95;
-  const [r,g,b]=ACC, rgb=`${r},${g},${b}`, dk=`${(r*.7)|0},${(g*.72)|0},${(b*.8)|0}`;
+  const enj=emoCeluEnojo(), mz=(x,y)=>Math.round(x+(y-x)*enj*0.85), [r,g,b]=[mz(ACC[0],235),mz(ACC[1],55),mz(ACC[2],50)], rgb=`${r},${g},${b}`, dk=`${(r*.7)|0},${(g*.72)|0},${(b*.8)|0}`;
+  if(enj>0 && st!=='talk'){ f.mc+=(-0.28*enj-f.mc)*k; }
   const W=R*2.5, H=R*2.2, rad=R*0.82, bob=Math.sin(t*1.3)*R*0.03;
   c.save(); c.translate(0,bob);
   const hg=c.createRadialGradient(0,0,R*.6,0,0,R*2.1); hg.addColorStop(0,`rgba(${rgb},${.2+f.energy*.25})`); hg.addColorStop(1,`rgba(${rgb},0)`);
@@ -7805,6 +7952,7 @@ function drawAvatarFace(c,R,t,now,dt){
     const ew=R*.19, eh=Math.max(R*.02,R*.24*f.eo*open), px=side*ex+lxo, py=ey;
     c.beginPath(); c.ellipse(px,py,ew,eh,0,0,TAU); c.fill();
     const ang=side<0?f.bl:-f.bl*0.4, bw=R*.44, by=py-R*.36+f.by*R*.5-(eh-R*.24)*.6;
+    if(enj>0.3 && st!=='listen' && st!=='think'){ c.lineWidth=R*.06; const a2=0.32*enj; c.beginPath(); c.moveTo(px+side*bw/2.4, by-R*.04-a2*bw*.5); c.lineTo(px-side*bw/2.4, by-R*.04+a2*bw*.5); c.stroke(); }
     if(st==='listen'||st==='think'){ c.lineWidth=R*.055; c.beginPath(); c.moveTo(px+side*bw/2.4, by-ang*bw*.5); c.lineTo(px-side*bw/2.4, by+ang*bw*.5); c.stroke(); }
   }
   if(st!=='think'){ c.save(); c.shadowBlur=0; c.fillStyle='rgba(255,150,170,.42)'; for(const side of [-1,1]){ c.beginPath(); c.ellipse(side*R*.84, R*.2, R*.17, R*.1, 0, 0, TAU); c.fill(); } c.restore(); c.fillStyle='#fff'; c.strokeStyle='#fff'; c.shadowColor='rgba(255,255,255,.7)'; c.shadowBlur=10; }
@@ -7950,6 +8098,7 @@ document.addEventListener('click', e=>{ const b=e.target.closest('[data-auto]');
   await spBack();
   if(PANEL){ document.body.classList.add('panel'); $('pFace').appendChild($('face')); }
   if(primeraVez && !PANEL){ setStatus('warn','Falta configurar'); openSetup(1); $('suName').value=S.name; $('suCity').value=S.city; }
+  else if(!PANEL) setTimeout(()=>{ micPuerta(); }, 1200);
   else setStatus('ok', navigator.onLine?'Lista':'Sin internet');
   getWeather(); fireReminders();
   addEventListener('online', ()=>setStatus('ok','Lista')); addEventListener('offline', ()=>setStatus('bad','Sin internet'));

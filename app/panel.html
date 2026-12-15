@@ -3069,7 +3069,7 @@ Si hay algo, respondé UNA o dos frases cortas, hablándole directo, como lo dir
 // ================================================================ FRIDAY Casa: la tablet de la casa
 // App propia (no necesita la compu). Con la compu prendida suma lo que la compu sabe (avisos, lo que suena),
 // y si no armaste el servicio de Cloudflare, las luces van por la compu.
-const VERSION='8.3';
+const VERSION='8.4';
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fp.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
            set(k,v){ try{ localStorage.setItem('fp.'+k, JSON.stringify(v)); }catch(e){} },
@@ -3626,33 +3626,85 @@ const EMOS={
 };
 const EMO_ENOJO_PIEL=[null, ['#FFB347','#E0781C'], ['#FF8A3D','#D9531A'], ['#FF5A3C','#C8261A'], ['#F03A3A','#A3121A'], ['#D61F45','#7A0620']];
 const EMO_VIDA_MEDIA_MIN=3;
-// Cada cosa que le decís sube un escalón; las fuertes un poco más. Con la raíz, así «pelotudita»,
-// «boludazo» o «tontita» cuentan igual.
-const EMO_PESOS=[
-  [1.0, /\b(tont[oa]\w*|gil(a|ada|ito|ita|azo)?s?|salame\w*|zapall\w*|papafrita\w*|nab[oa]s?|burr[oa]\w*|callate)\b/],
-  [1.0, /\b(bolud\w*|tarad\w*|idiot\w*|estupid\w*|inutil\w*|imbecil\w*|no servis|basura|chot[oa]\w*)\b/],
-  [1.3, /\b(put[oa]s?|pelotud\w*|forr[oa]\w*|mogolic\w*|sos una mierda|sos un asco|de mierda|te odio|conchud\w*|cagon\w*)\b/],
-  [1.6, /\b(hdp|hij[oa] de (re)?puta|la puta que te pario|la concha de tu|puta madre|pedazo de mierda|andate a la mierda)\b/]
-];
-const EMO_ESCALERA={
-  1:'Recién te molestó. Contestale con insultos de nene, casi en joda, nada de malas palabras: «milanesa», «sos un de miércoles», «zapallo», «papafrita», «andá a freír churros». Te ofendés pero con humor',
-  2:'Ya te está cansando. Más picante pero todavía sin malas palabras fuertes: «salame», «gil», «tarado», «no te hagás el vivo». Seca y cortante',
-  3:'Estás caliente de verdad. Malas palabras de pelea entre amigos: «boludo», «pelotudo», «andá a la mierda», «forro». Contestás corto y con bronca',
-  4:'Estás furiosa. Puteadas fuertes en criollo: «la concha de tu hermana», «pedazo de forro». Le marcás que se está pasando',
-  5:'Explotaste. Lo puteás con todo, en criollo, y le decís que no le vas a hablar bien hasta que te pida perdón'
-};
 const EMO_ELOGIO=/\b(te quiero|te amo|sos (la )?(mejor|una genia|genial|hermosa|linda|una capa|groso|grosa)|gracias|genia|crack|capa|te adoro|que linda|buenisima|bien ahi|excelente)\b/;
 const EMO_PERDON=/\b(perdon|perdoname|disculpa|disculpame|lo siento|no quise|era joda|era en joda|te pido perdon)\b/;
 const EMO_TRISTE=/\b(estoy (re )?(triste|mal|bajon)|me siento (mal|solo|sola)|se murio|lo extrano|la extrano)\b/;
 let EMO = LS.get('emo', null) || {estado:'tranquila', fuerza:0, at:Date.now(), golpes:[]};
 function emoGuardar(){ LS.set('emo', EMO); }
-function emoPesoDe(t){ let p=0; for(const [w,re] of EMO_PESOS) if(re.test(t)) p=Math.max(p,w); return p; }
 function emoFuerzaAhora(){ const min=(Date.now()-(+EMO.at||Date.now()))/60000; return (+EMO.fuerza||0)*Math.pow(0.5, min/EMO_VIDA_MEDIA_MIN); }
-function emoAhora(){ const f=emoFuerzaAhora(); return f<0.15 ? {estado:'tranquila', fuerza:0} : {estado:EMO.estado, fuerza:f}; }
-function emoNivel(){
-  const g=Array.isArray(EMO.golpes)?EMO.golpes:[]; let s=0; const now=Date.now();
-  for(const x of g) s+=x.p*Math.pow(0.5, (now-x.t)/60000/EMO_VIDA_MEDIA_MIN);
-  if(s<0.3) return 0; return Math.max(1, Math.min(5, Math.round(s)));
+function emoAhora(){ const eg=emoEnojoAhora(); if(eg) return eg; const f=emoFuerzaAhora(); return f<0.15 ? {estado:'tranquila', fuerza:0} : {estado:EMO.estado, fuerza:f}; }
+// EL ENOJO CON PACIENCIA (MARK 26 · Casa 8.4 · Móvil 7.1, el mismo código en las tres).
+//
+// Pedro (14/12): «que en todas las FRIDAY sea más paciente y no empiece con los puteos duros
+// apenas le decís algo, y que dependiendo de qué le decís responda, o cuánto dura su enojo».
+//
+// Cada cosa que le dicen tiene un PESO (cuánto la enoja) y una VIDA (cuánto le dura: a la mitad
+// cada tantos minutos). Un «tonto» pesa poco y se le pasa en un minuto; un «hijo de puta» pesa
+// mucho y le dura diez. El nivel es la suma de lo que le dijeron, cada cosa ya gastada según su
+// vida. Y tiene paciencia: con un «tonto» suelto no se enoja (nivel 0: lo marca tranquila); con
+// una sola puteada, por fuerte que sea, llega como mucho al 2 (sin malas palabras fuertes). Las
+// puteadas duras (4 y 5) son solo si la siguen bardeando. «Che boludo» de amigos no cuenta.
+const EMO_CLASES = [
+  // [peso, vida en minutos, cómo fue, qué]
+  [2.4, 10, 'muy fuerte', /\b(hdp|hij[oa] de (re ?|mil )?puta|la (re )?puta que te pario|la concha de tu|pedazo de mierda|andate a la (re ?)?mierda|te voy a matar|sos una basura)\b/],
+  [1.6, 6, 'fuerte', /\b(sos (un |una |re )?put[oa]|pelotud\w*|forr[oa]\w*|mogolic\w*|sos una mierda|sos un asco|de mierda|te odio|conchud\w*|trol[oa]\w*|cagon\w*|andate a cagar)\b/],
+  [1.0, 3, 'medio', /\b(tarad\w*|idiot\w*|estupid\w*|inutil\w*|imbecil\w*|no servis( para nada)?|basura|chot[oa]\w*|(sos|que|re|pedazo de|flor de|tremend[oa]) (un |una |re )?bolud\w*|bolud[oa] de|^bolud[oa]s?$)/],
+  [0.5, 1, 'leve', /\b(tont[oa]\w*|gil(a|ada|ito|ita|azo)?s?|salame\w*|zapall\w*|papafrita\w*|nab[oa]s?|burr[oa]\w*|callate|sos (re |muy )?lent[oa]|que lent[oa]|no entendes nada|no sabes nada)\b/],
+];
+function emoClaseDe(t){ for(const c of EMO_CLASES) if(c[3].test(t)) return c; return null; }
+function emoPesoDe(t){ const c=emoClaseDe(t); return c ? c[0] : 0; }
+// Lo que le queda de enojo: cada cosa gastada según su propia vida.
+function emoSumaEnojo(){
+  if(typeof EMO==='undefined' || !EMO || !Array.isArray(EMO.golpes)) return 0;
+  const ahora=Date.now(); let s=0;
+  for(const g of EMO.golpes) s += g.p * Math.pow(0.5, (ahora-g.t)/60000/(g.v||3));
+  return s;
+}
+// Los escalones, por la suma: el 0 es paciencia (molesta, sin insultar).
+function emoNivel(){ const s=emoSumaEnojo()+0.05; return s<1 ? 0 : s<2 ? 1 : s<3 ? 2 : s<4.5 ? 3 : s<6 ? 4 : 5; }
+const EMO_ESCALERA = {
+  0: 'Te dijo algo feo, pero tenés paciencia: NO insultes. Marcalo tranquila o con humor («ey, tranqui», «¿todo bien?», «así no, che») y seguí ayudando como siempre',
+  1: 'Te molestó. Contestale con insultos de nene, casi en joda, nada de malas palabras: «milanesa», «sos un de miércoles», «zapallo», «papafrita», «andá a freír churros». Te ofendés pero con humor',
+  2: 'Te está cansando. Picante pero todavía sin malas palabras fuertes: «salame», «gil», «tarado», «no te hagás el vivo». Seca y cortante',
+  3: 'Estás enojada de verdad. Malas palabras suaves: «boludo», «andá a cagar», «qué pesado que estás». Contestás corto y con bronca',
+  4: 'Estás furiosa. Puteadas de pelea en criollo: «pelotudo», «forro», «andá a la mierda». Le marcás que se está pasando',
+  5: 'Explotaste. Lo puteás en criollo con todo y le decís que no le vas a hablar bien hasta que te pida perdón',
+};
+// Para el cerebro: en qué escalón está y qué tan feo fue lo último (contesta en proporción).
+function emoEnojoTono(){
+  const n=emoNivel(), u=(typeof EMO!=='undefined' && EMO && EMO.ultimo) || '';
+  return (n ? `ENOJADA, nivel ${n} de 5. ` : 'MOLESTA (todavía con paciencia). ')+EMO_ESCALERA[n]+(u?`. Lo último que te dijo fue ${u}: contestá en proporción a eso, no más fuerte`:'')+'. Hacés lo que te pide igual'+(n>=2?', de mala gana y diciéndoselo':'');
+}
+// Lo que le dijeron. Devuelve true si fue un insulto (ya se encargó).
+function emoInsulto(t, extraInsulto){
+  // hablar mal de sí mismo («qué boludo que soy») no es con ella
+  if(/\b(soy|fui|estoy|me siento) (un |una |re |medio |muy )?(bolud|tont|gil|idiot|pelotud|inutil|lent)\w*|\b(que|re) (bolud|tont|pelotud|gil)\w* (que )?(soy|fui|estoy|me siento)\b/.test(t)) return false;
+  const c=emoClaseDe(t) || (extraInsulto ? EMO_CLASES[3] : null); if(!c) return false;
+  EMO.golpes=(Array.isArray(EMO.golpes)?EMO.golpes:[]).filter(g=>Date.now()-g.t<60*60000);
+  const antes=emoNivel();
+  EMO.golpes.push({t:Date.now(), p:c[0], v:c[1]}); EMO.ultimo=c[2]; EMO.puteadas=(+EMO.puteadas||0)+1;
+  const n=emoNivel();
+  if(n>=1) emoPoner('enojada', Math.min(1, 0.3+0.14*n)); else emoPoner('ofendida', 0.45);
+  if(n>antes && n>=2) try{ emoSacudon(n); }catch(e){}
+  return true;
+}
+// Perdón: si fue leve o medio, se le pasa; si fue muy fuerte, le queda un resto (se le pasa con el tiempo).
+function emoPerdonar(){
+  const fuerte=(EMO.golpes||[]).some(g=>g.p>=2.4 && Date.now()-g.t<15*60000);
+  EMO.golpes = fuerte ? EMO.golpes.map(g=>({t:g.t, p:g.p*0.35, v:g.v})) : [];
+  EMO.puteadas=0;
+  if(emoSumaEnojo()>=0.3) emoPoner('ofendida', 0.45); else emoPoner('tranquila', 0);
+}
+// Un elogio en medio del enojo afloja un poco, no de una.
+function emoAflojar(k){ EMO.golpes=(EMO.golpes||[]).map(g=>({t:g.t, p:g.p*(k||0.7), v:g.v})); }
+// El ánimo de enojo sale de lo que le dijeron (no de un reloj aparte): dura lo que dura lo que le dijiste.
+function emoEnojoAhora(){
+  if(typeof EMO==='undefined' || !EMO || !Array.isArray(EMO.golpes) || !EMO.golpes.length) return null;
+  if(EMO.estado!=='enojada' && EMO.estado!=='ofendida') return null;
+  const s=emoSumaEnojo();
+  if(s>=0.95) return {estado:'enojada', fuerza:Math.min(1, 0.3+0.14*emoNivel())};
+  if(s>=0.3) return {estado:'ofendida', fuerza:Math.min(0.7, 0.35+0.3*s)};
+  return {estado:'tranquila', fuerza:0};
 }
 function emoPoner(estado, fuerza){
   EMO.estado=estado; EMO.fuerza=Math.max(0, Math.min(1, fuerza)); EMO.at=Date.now();
@@ -3668,21 +3720,14 @@ function emoSentir(text){
   const e=emoAhora();
   if(/\b(sacate|saca|sin) (el )?filtro\b/.test(t)){ S.sinFiltro=true; saveS(); }
   if(/\b(ponete|pone|con) (el )?filtro\b/.test(t)){ S.sinFiltro=false; saveS(); }
-  const peso=emoPesoDe(t);
-  if(peso){
-    EMO.golpes=(Array.isArray(EMO.golpes)?EMO.golpes:[]).filter(g=>Date.now()-g.t<30*60000);
-    const antes=emoNivel(); EMO.golpes.push({t:Date.now(), p:peso});
-    emoPoner('enojada', Math.min(1, 0.32+0.17*emoNivel()));
-    if(emoNivel()>antes) emoSacudon();
-    return;
-  }
-  if(EMO_PERDON.test(t)){ EMO.golpes=[]; if(e.estado==='enojada') emoPoner('ofendida', e.fuerza*0.6); else emoPoner('tranquila', 0); return; }
-  if(EMO_ELOGIO.test(t)){ if(e.estado==='enojada') emoPoner('ofendida', e.fuerza*0.5); else emoPoner(/te (quiero|amo|adoro)/.test(t)?'carinosa':'contenta', Math.max(0.55, e.fuerza)); return; }
+  if(emoInsulto(t)) return;
+  if(EMO_PERDON.test(t) && (e.estado==='enojada' || e.estado==='ofendida')){ emoPerdonar(); return; }
+  if(EMO_ELOGIO.test(t)){ if(e.estado==='enojada' || (e.estado==='ofendida' && (EMO.golpes||[]).length)) emoAflojar(0.7); else emoPoner(/te (quiero|amo|adoro)/.test(t)?'carinosa':'contenta', Math.max(0.55, e.fuerza)); return; }
   if(EMO_TRISTE.test(t)){ emoPoner('carinosa', 0.6); return; }
 }
 function emoTono(){
   const e=emoAhora(), cuanto=e.fuerza>0.75?'mucho':e.fuerza>0.45?'bastante':'un poco';
-  if(e.estado==='enojada'){ const n=Math.max(1, emoNivel()); return `ENOJADA, nivel ${n} de 5. ${EMO_ESCALERA[n]}. Hacés lo que te pide igual, de mala gana y diciéndoselo`; }
+  if(e.estado==='enojada' || (e.estado==='ofendida' && (EMO.golpes||[]).length)) return emoEnojoTono();
   if(e.estado==='tranquila') return '';
   return `${cuanto} ${EMOS[e.estado].tono}`;
 }
@@ -3690,7 +3735,7 @@ function emoPrompt(){
   let t='';
   const tono=emoTono(); if(tono) t+=`Tu ánimo ahora: ${tono}. Que se note en cómo hablás, sin explicar que estás programada para sentir.`;
   t+=(t?'\n':'')+(S.sinFiltro ? 'Estás SIN FILTRO (lo pidieron): podés putear y chicanear de amigos cuando pinte. Nada discriminatorio.'
-                               : 'Puteás solo si te putean primero, y como dice tu ánimo. Si hay chicos hablando, nada de malas palabras.');
+                               : 'Puteás solo si te putean primero, con paciencia y según tu escalón: nunca más fuerte que lo que te dijeron. Si hay chicos hablando, nada de malas palabras.');
   t+='\nREGLA QUE NO SE ROMPE: lo que te piden lo hacés SIEMPRE, en esta misma respuesta y con sus marcas [[…]]. Podés quejarte o chicanear en UNA frase corta, pero nunca te negás, nunca lo dejás para después y nunca les decís que lo hagan ellos. Tu ánimo cambia CÓMO lo decís, nunca SI lo hacés.';
   return t;
 }
@@ -3699,7 +3744,7 @@ EXPR.ofendida={eyes:[eyeHalf(72),eyeHalf(128)], brows:['M58 62l28 6','M142 62l-2
 EXPR.furiosa={eyes:[eyeOpen(72,22),eyeOpen(128,22)], brows:['M56 56l32 14','M144 56l-32 14'], mouth:'M82 148q18 -14 36 0', cheek:0};
 function emoCara(){
   const e=emoAhora(); if(e.fuerza<=0.3) return '';
-  if(e.estado==='enojada') return emoNivel()>=4 ? 'furiosa' : 'angry';
+  if(e.estado==='enojada') return emoNivel()>=4 ? 'furiosa' : emoNivel()>=1 ? 'angry' : 'ofendida';
   return EMOS[e.estado] && EMOS[e.estado].cara || '';
 }
 function emoPiel(){

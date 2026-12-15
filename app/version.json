@@ -1,21 +1,21 @@
 {
- "version": "7.0",
- "titulo": "Llamar, tu súper y todo a la vista",
+ "version": "7.1",
+ "titulo": "Con paciencia, y te escucho siempre",
  "items": [
   {
-   "icono": "📞",
-   "titulo": "«Friday, llamá a mamá»",
-   "texto": "FRIDAY ahora llama: le decís a quién y te abre el teléfono con el número puesto (vos tocás el botón verde). Traé tus contactos del celu desde Todo → Llamar, o agregalos a mano. También «mandale un WhatsApp a Juan diciendo que llego tarde» y las emergencias: 911, 107 y 100."
+   "icono": "😤",
+   "titulo": "Se enoja con paciencia",
+   "texto": "Si le decís algo feo, FRIDAY ya no arranca puteando: con un «tonto» suelto te dice «ey, tranqui». Se enoja de a poco, contesta según lo que le dijiste (nunca más fuerte) y le dura según qué tan feo fue: lo leve se le pasa en un minuto, lo fuerte le dura más. «Che boludo» de amigos no cuenta. Y se le ve en la cara."
   },
   {
-   "icono": "🏷️",
-   "titulo": "Tu súper y tus descuentos",
-   "texto": "En Compras, FRIDAY te pregunta a qué súper vas y si sos socio (por ejemplo de MásClub en ChangoMás). Anotás qué días hay descuento y ese día te lo avisa: en Compras, al empezar a comprar y si le preguntás «¿dónde me conviene comprar hoy?»."
+   "icono": "🎤",
+   "titulo": "El micrófono es obligatorio",
+   "texto": "FRIDAY necesita escucharte para ser FRIDAY: te pide el permiso al empezar y, si el celu lo tiene bloqueado, te muestra dónde activarlo."
   },
   {
-   "icono": "🧭",
-   "titulo": "Todo a la vista",
-   "texto": "La pestaña «Más» ahora se llama «Todo»: cada cosa que FRIDAY sabe hacer, con su dibujo y para qué sirve, ordenada y con buscador. Los ajustes quedaron aparte, en su propio botón."
+   "icono": "🤝",
+   "titulo": "Una sola FRIDAY para todos",
+   "texto": "Menos cosas para elegir: la voz, el color, cómo te trata y el modo charla ya vienen puestos, iguales para todos."
   }
  ]
 }
