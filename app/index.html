@@ -771,6 +771,63 @@ body{font-family:var(--font);background:radial-gradient(90% 50% at 50% -8%,rgba(
 .hg-copiar button{flex:none;padding:9px 12px;border-radius:10px;border:1px solid var(--line2);background:rgba(var(--accent-rgb),.12);font-weight:700}
 .hg-chat{display:flex;flex-direction:column;gap:8px;margin:10px 0;max-height:46vh;overflow-y:auto}
 .hg-chat div{padding:9px 12px;border-radius:14px;max-width:85%;line-height:1.4}.hg-chat .yo{align-self:flex-end;background:rgba(var(--accent-rgb),.18)}.hg-chat .fr{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
+
+/* ---------- Móvil 7.0: Todo, Llamar y Tu súper ---------- */
+.td-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.td-top h3{margin-bottom:12px}
+.td-aj{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;background:var(--surf);border:1px solid var(--hair);color:var(--text);font-weight:700;font-size:14.5px}
+.td-q{width:100%;padding:13px 16px;border-radius:16px;border:1px solid var(--hair);background:var(--surf);color:var(--text);font-size:16px;outline:none}
+.td-q:focus{border-color:var(--accent)}
+#tdGrid h4{margin:20px 2px 8px;color:var(--muted);font-size:14px;font-weight:700}
+.td-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.td-it{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:13px 12px 12px;border-radius:20px;background:var(--surf);border:1px solid var(--hair);text-align:left;min-height:118px;color:var(--text)}
+.td-it span{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:23px;margin-bottom:4px;background:color-mix(in srgb,var(--c) 22%,transparent)}
+.td-it b{font-size:15px;line-height:1.15}
+.td-it small{font-size:12.5px;line-height:1.25;color:var(--muted)}
+.td-it:active{transform:scale(.96)}
+.td-pie{margin-top:18px;text-align:center}
+@media (max-width:340px){ .td-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* llamar */
+.ll-add{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:10px}
+.ll-add input{min-width:0;padding:12px 13px;border-radius:13px;border:1px solid var(--hair);background:var(--surf);color:var(--text);font-size:16px;outline:none}
+.ll-add button{padding:0 14px;border-radius:13px;background:rgba(var(--accent-rgb),.2);border:1px solid var(--line2);font-weight:700}
+.ll-fila,.card.llam{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:var(--surf);border:1px solid var(--hair)}
+.ll-fila+.ll-fila{margin-top:8px}
+.llam-av{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;background:linear-gradient(150deg,#34d399,#0e7490);color:#fff}
+.llam-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.llam-tx b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.llam-tx small{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.llam-tel,.llam-wa{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:20px;text-decoration:none;background:#16a34a}
+.llam-wa{background:#128c7e}
+.ll-x{width:36px;height:36px;flex:none;border-radius:50%;color:var(--muted);font-size:14px}
+.ll-x.seguro{width:auto;padding:0 10px;color:var(--bad);font-weight:700}
+.card.llam-elegir{display:flex;flex-direction:column;gap:8px}
+.card.llam-elegir p{margin:0 0 2px;font-weight:700}
+.card.llam-elegir button{padding:12px 14px;border-radius:14px;background:var(--surf);border:1px solid var(--hair);text-align:left;font-weight:700;color:var(--text)}
+.card.llam-elegir small{color:var(--muted);font-weight:500;margin-left:6px}
+.ll-emerg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ll-emerg a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:18px;background:rgba(255,92,108,.1);border:1px solid rgba(255,92,108,.28);color:var(--text);text-decoration:none}
+.ll-emerg span{font-size:26px}.ll-emerg b{font-size:19px}.ll-emerg small{color:var(--muted);font-size:12.5px}
+/* tu súper */
+#cmSuper:empty{display:none}
+#cmSuper{margin:0 0 14px}
+.sp-preg{padding:14px;border-radius:18px;background:linear-gradient(160deg,rgba(245,158,11,.16),rgba(245,158,11,.04));border:1px solid rgba(245,158,11,.3)}
+.sp-preg b{display:block;font-size:17px}.sp-preg small{display:block;color:var(--muted);font-size:13.5px;margin:2px 0 10px}
+.sp-chips,.sp-mis{display:flex;flex-wrap:wrap;gap:8px}
+.sp-chips button,.sp-mi{padding:9px 14px;border-radius:999px;background:var(--surf);border:1px solid var(--hair);color:var(--text);font-weight:700;font-size:14.5px}
+.sp-mi.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.14)}
+.sp-mi i{font-style:normal;font-size:11.5px;padding:2px 7px;border-radius:999px;background:rgba(61,255,168,.16);color:var(--ok);margin-left:4px}
+.sp-mi.mas{color:var(--muted);border-style:dashed}
+.sp-hoy{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-bottom:10px;border-radius:18px;background:rgba(61,255,168,.09);border:1px solid rgba(61,255,168,.28)}
+.sp-hoy span{font-size:24px;line-height:1}.sp-hoy b{display:block;font-size:15.5px}.sp-hoy small{color:var(--muted);font-size:13.5px}
+.sp-ed{margin-top:10px;padding:14px;border-radius:18px;background:var(--surf);border:1px solid var(--hair);display:flex;flex-direction:column;gap:10px}
+.sp-ed>small{color:var(--muted);font-size:13.5px;margin-bottom:-4px}
+.sp-soc{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px;color:var(--text);text-align:left;padding:2px 0}.sp-soc i{width:46px;height:28px;border-radius:999px;background:rgba(255,255,255,.12);position:relative;flex:none;transition:background .2s}.sp-soc i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}.sp-soc[aria-pressed="true"] i{background:var(--ok)}.sp-soc[aria-pressed="true"] i::after{transform:translateX(18px)}
+.sp-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.sp-dias button{aspect-ratio:1;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--hair);font-weight:800;color:var(--muted)}
+.sp-dias button[aria-pressed="true"]{background:var(--accent);color:#04121f;border-color:transparent}
+.sp-ed input[type=text]{padding:12px 13px;border-radius:13px;border:1px solid var(--hair);background:rgba(255,255,255,.04);color:var(--text);font-size:16px;outline:none}
+.sp-ed .row2{margin-top:0}.sp-ed .big{margin-top:0}
 </style>
 <style>
 /* ===== 5.5: hablarle a la tablet (walkie) ===== */
@@ -2204,7 +2261,8 @@ const SIESTA = (() => {
 <main id="chat" aria-live="polite"></main>
 <nav id="quick">
   <button class="chip chip-tab" id="tabChip" data-sheet="tablet">🏠 Tablet</button>
-  <button class="chip" data-sheet="hogar">✨ Casa y familia</button>
+  <button class="chip" data-sheet="llamadas">📞 Llamar</button>
+  <button class="chip" data-sheet="todo">✨ Todo lo que hago</button>
   <button class="chip" id="bdChip">☀️ Buen día</button>
   <button class="chip" data-s="¿Cómo está el clima hoy?">🌤️ Clima</button>
   <button class="chip" id="agChip" data-s="¿Qué tengo en la agenda estos días?" hidden>📅 Agenda</button>
@@ -2228,7 +2286,7 @@ const SIESTA = (() => {
   <button data-tab="rems"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Agenda</span></button>
   <button data-tab="compras"><svg class="ic" viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.4a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span>Compras</span></button>
   <button data-tab="musica" id="musicBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>Música</span></button>
-  <button data-tab="menu" id="menuBtn"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Más</span></button>
+  <button data-tab="todo" id="menuBtn"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span>Todo</span></button>
 </nav>
 
 <div id="shade"></div>
@@ -2266,6 +2324,7 @@ const SIESTA = (() => {
   <div class="cm-top"><h3>Compras</h3>
     <div class="cm-seg" role="tablist" aria-label="Compras"><button type="button" data-cm="lista" role="tab" aria-selected="true">📝 Lista</button><button type="button" data-cm="chango" role="tab" aria-selected="false">🛒 Changuito<span class="cm-b" id="cmBadge"></span></button><button type="button" data-cm="hist" role="tab" aria-selected="false">🧾 Historial</button></div></div>
   <div id="cm-lista">
+    <div id="cmSuper"></div>
     <div class="addrow"><input id="shIn" placeholder="Leche, pan, 2 kg de papa…" autocomplete="off" enterkeyhint="done"><button id="shAdd">Agregar</button></div>
     <div class="cm-frec" id="shFrec"></div>
     <div id="shList"></div>
@@ -2507,7 +2566,22 @@ const SIESTA = (() => {
 </section>
 
 <!-- AJUSTES -->
-<section class="sheet" id="sh-menu"><div class="grab"></div><h3>Más</h3>
+<section class="sheet" id="sh-todo"><div class="grab"></div>
+  <div class="td-top"><h3>¿Qué hacemos?</h3><button class="td-aj" type="button" data-sheet="menu" aria-label="Ajustes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Ajustes</span></button></div>
+  <input class="td-q" id="tdQ" type="search" placeholder="Buscar: llamar, remedios, plata…" autocomplete="off" enterkeyhint="search">
+  <div id="tdGrid"></div>
+  <p class="note td-pie">Todo esto también me lo pedís hablando: «llamá a mamá», «¿qué cocino?», «anotá que gasté 5 mil en el súper».</p>
+</section>
+
+<section class="sheet" id="sh-llamadas"><div class="grab"></div><button class="volver" data-sheet="todo">Todo</button><h3>Llamar</h3>
+  <p class="note">Decime «llamá a mamá» o «mandale un WhatsApp a Juan diciendo que llego tarde». Te abro el teléfono con el número puesto y vos tocás el botón verde.</p>
+  <button class="big" id="llElegir" type="button">📇 Traer contactos del celu</button>
+  <div class="ll-add"><input id="llN" placeholder="Nombre: Mamá, Juan…" autocomplete="off"><input id="llT" placeholder="Número" inputmode="tel" autocomplete="off"><button id="llAdd" type="button">Agregar</button></div>
+  <h4>Tu libreta</h4><div id="llLista"></div>
+  <h4>Emergencias</h4><div class="ll-emerg"><a href="tel:911"><span>🚓</span><b>911</b><small>Emergencias</small></a><a href="tel:107"><span>🚑</span><b>107</b><small>Ambulancia</small></a><a href="tel:100"><span>🚒</span><b>100</b><small>Bomberos</small></a></div>
+</section>
+
+<section class="sheet" id="sh-menu"><div class="grab"></div><button class="volver" data-sheet="todo">Todo</button><h3>Ajustes</h3>
   <div class="perfil"><div class="avatar" id="avatar">F</div><div><b id="perfilN">Vos</b><small id="perfilC"></small></div></div>
 
   <h4>Conexiones</h4>
@@ -2519,14 +2593,6 @@ const SIESTA = (() => {
     <button class="fila" data-sheet="tablet"><span class="fi">🏠</span><span class="ft"><b>La tablet de la casa <span class="etq">Beta</span></b><small>Hablarle, la guardia y la tele</small></span><span class="chev" aria-hidden="true"></span></button>
   </div>
 
-  <h4>Casa, familia y estudio</h4>
-  <div class="grupo">
-    <button class="fila" data-sheet="hogar"><span class="fi">✨</span><span class="ft"><b>Casa, familia y estudio</b><small>Cocina, remedios, cuentos, juegos, la tarea</small></span><span class="chev" aria-hidden="true"></span></button>
-    <button class="fila" data-sheet="plata"><span class="fi">💰</span><span class="ft"><b>La plata</b><small id="plMenuTxt">Lo que entra, lo que se va y cuánto te queda</small></span><span class="chev" aria-hidden="true"></span></button>
-    <button class="fila" data-sheet="familia"><span class="fi">👨‍👩‍👧</span><span class="ft"><b>Familia</b><small>Recados y lista compartida</small></span><span class="chev" aria-hidden="true"></span></button>
-    <button class="fila" data-sheet="siri"><span class="fi">🎙️</span><span class="ft"><b>Siri</b><small>«Oye Siri, Friday» en el auto</small></span><span class="chev" aria-hidden="true"></span></button>
-    <button class="fila" data-sheet="tele"><span class="fi">📺</span><span class="ft"><b>La tele</b><small>FRIDAY Tele para teles LG</small></span><span class="chev" aria-hidden="true"></span></button>
-  </div>
 
   <h4>Vos</h4>
   <div class="grupo pad">
@@ -2690,9 +2756,9 @@ const SIESTA = (() => {
 
 <script>
 'use strict';
-const VERSION='6.9';
+const VERSION='7.0';
 // Lo nuevo de esta versión: lo muestra la mini presentación y, publicado en version.json, el aviso de actualización
-const NOVEDADES_M={"version": "6.9", "titulo": "Que se escuche", "items": [{"icono": "🔊", "titulo": "La voz volvió en la app de Android", "texto": "La app de Android no trae la voz del sistema: FRIDAY le pedía hablar y no pasaba nada, sin ningún error. Ahora se da cuenta sola y usa su propia voz, que sí suena, y repite esa misma respuesta en vez de perderla. Si ninguna de las dos puede, te lo dice en vez de quedarse callada."}]};
+const NOVEDADES_M={"version": "7.0", "titulo": "Llamar, tu súper y todo a la vista", "items": [{"icono": "📞", "titulo": "«Friday, llamá a mamá»", "texto": "FRIDAY ahora llama: le decís a quién y te abre el teléfono con el número puesto (vos tocás el botón verde). Traé tus contactos del celu desde Todo → Llamar, o agregalos a mano. También «mandale un WhatsApp a Juan diciendo que llego tarde» y las emergencias: 911, 107 y 100."}, {"icono": "🏷️", "titulo": "Tu súper y tus descuentos", "texto": "En Compras, FRIDAY te pregunta a qué súper vas y si sos socio (por ejemplo de MásClub en ChangoMás). Anotás qué días hay descuento y ese día te lo avisa: en Compras, al empezar a comprar y si le preguntás «¿dónde me conviene comprar hoy?»."}, {"icono": "🧭", "titulo": "Todo a la vista", "texto": "La pestaña «Más» ahora se llama «Todo»: cada cosa que FRIDAY sabe hacer, con su dibujo y para qué sirve, ordenada y con buscador. Los ajustes quedaron aparte, en su propio botón."}]};
 const PANEL=!!window.__PANEL;   // panel.html: la tablet de la casa (todo por voz)
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fm.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
@@ -2960,6 +3026,260 @@ document.addEventListener('click', e=>{
   const sh=e.target.closest('[data-sheet]'); if(sh){ showSheet(sh.dataset.sheet); }
 });
 
+// ================================================================ LLAMADAS (Móvil 7.0)
+// Pedro: «que en el celu FRIDAY sea un asistente de llamadas: le decís "Friday, llamá a tal" y llama».
+// FRIDAY tiene su propia libreta (nombre, número y cómo le decís: «mamá», «la vieja»). Los contactos
+// se traen del celu con el selector de Android (Chrome deja elegir cuáles; FRIDAY no ve los demás).
+// Una página no puede apretar «llamar» por vos: abre el teléfono con el número puesto y vos tocás el
+// botón verde. Lo de WhatsApp abre el chat con el mensaje escrito.
+const EMERG=[{n:'Emergencias', tel:'911', a:['emergencias','policia','la policia','el 911','911']},
+  {n:'Ambulancia (SAME)', tel:'107', a:['ambulancia','la ambulancia','el 107','107','same','emergencia medica']},
+  {n:'Bomberos', tel:'100', a:['bomberos','los bomberos','el 100']}];
+let contactos=LS.get('contactos',[]);
+function ctGuardar(){ LS.set('contactos', contactos); if(openSheet==='llamadas') renderLlamadas(); }
+const ctTel=t=>String(t||'').replace(/[^\d+]/g,'').replace(/(?!^)\+/g,'');
+// para WhatsApp: número entero con 54 y el 9 de celular (si ya viene con +, se respeta)
+function ctWa(t){ let d=ctTel(t); if(d.startsWith('+')) return d.slice(1); d=d.replace(/^0/,''); if(d.startsWith('54')) return d;
+  d=d.replace(/^(\d{2,4})15(\d{6,8})$/, '$1$2'); return d.length>=10 ? '549'+d : d; }
+function ctAgregar(n, tel, alias){
+  n=String(n||'').trim(); tel=ctTel(tel); if(!n || tel.replace('+','').length<3) return null;
+  let c=contactos.find(x=>ctTel(x.tel)===tel) || contactos.find(x=>norm(x.n)===norm(n));
+  if(c){ c.tel=c.tel||tel; } else { c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5), n, tel, a:[], usos:0}; contactos.push(c); }
+  if(alias){ const al=norm(alias).replace(/[¿?¡!.,]/g,'').replace(/^(a |al |a la |a mi |a mis |mi |mis |la |el )+/,'').trim(); if(al && al!==norm(c.n) && !c.a.includes(al)) c.a.push(al); }
+  ctGuardar(); return c;
+}
+// quién es «mamá», «el tío Juan», «Juancito»: primero exacto (nombre o cómo le decís), después que empiece igual, después que lo contenga
+function ctBuscar(q){
+  const s=norm(q).replace(/^(a |al |a la |a mi |a mis |mi |la |el |los )+/,'').replace(/[¿?¡!.,]/g,'').trim(); if(!s) return [];
+  const todos=[...contactos, ...EMERG.map(e=>({n:e.n, tel:e.tel, a:e.a, emerg:true}))];
+  const nombres=c=>[norm(c.n), ...(c.a||[]).map(norm)];
+  let r=todos.filter(c=>nombres(c).includes(s)); if(r.length) return r;
+  r=todos.filter(c=>nombres(c).some(x=>x.startsWith(s+' ')||x.split(' ')[0]===s)); if(r.length) return r;
+  r=todos.filter(c=>nombres(c).some(x=>x.includes(s)||(s.length>=4 && s.includes(x)))); return r;
+}
+const ctPuedeElegir=()=>!!(navigator.contacts && navigator.contacts.select && window.ContactsManager);
+async function ctElegirDelCelu(alias){
+  if(!ctPuedeElegir()){ toast('Este celu no deja elegir contactos desde FRIDAY. Agregalo a mano: nombre y número.', 5000); showSheet('llamadas'); return []; }
+  try{
+    const l=await navigator.contacts.select(['name','tel'], {multiple:!alias});
+    const out=[]; for(const p of l||[]){ const n=(p.name&&p.name[0])||'', t=(p.tel||[])[0]; const c=ctAgregar(n||alias||'Contacto', t, alias); if(c) out.push(c); }
+    if(out.length) toast(out.length===1?'📇 Guardé a '+out[0].n:`📇 Guardé ${out.length} contactos`); return out;
+  }catch(e){ return []; }
+}
+let llamPend=null;   // esperando el número de alguien que no tenía
+function llamar(c, por){
+  c.usos=(c.usos||0)+1; c.ult=Date.now(); if(!c.emerg) ctGuardar();
+  needTap('📞', 'Tocá para llamar a '+c.n, ()=>{ location.href='tel:'+ctTel(c.tel); });
+  llamCard(c, por);
+  return `Llamando a ${c.n}.`;
+}
+function whatsapp(c, texto){
+  const u='https://wa.me/'+ctWa(c.tel)+(texto?'?text='+encodeURIComponent(texto):'');
+  needTap('💬', 'Tocá para abrir WhatsApp con '+c.n, ()=>window.open(u, '_blank', 'noopener'));
+  return texto ? `Te abro WhatsApp con ${c.n} y el mensaje escrito: mandalo vos.` : `Te abro el chat de WhatsApp con ${c.n}.`;
+}
+function llamCard(c){
+  const b=document.createElement('div'); b.className='card llam';
+  b.innerHTML=`<div class="llam-av">${esc((c.n.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ0-9]/)||['?'])[0].toUpperCase())}</div><div class="llam-tx"><b>${esc(c.n)}</b><small>${esc(c.tel)}</small></div>
+    <a class="llam-tel" href="tel:${esc(ctTel(c.tel))}" aria-label="Llamar a ${esc(c.n)}">📞</a>${c.emerg?'':`<a class="llam-wa" href="https://wa.me/${esc(ctWa(c.tel))}" target="_blank" rel="noopener" aria-label="WhatsApp a ${esc(c.n)}">💬</a>`}`;
+  chat.appendChild(b); scrollDown();
+}
+function llamElegir(lista, que, txt){
+  const b=document.createElement('div'); b.className='card llam-elegir';
+  b.innerHTML=`<p>¿A cuál?</p>`+lista.slice(0,6).map((c,i)=>`<button type="button" data-ll="${i}">${esc(c.n)} <small>${esc(c.tel)}</small></button>`).join('');
+  b.onclick=e=>{ const x=e.target.closest('[data-ll]'); if(!x) return; const c=lista[+x.dataset.ll]; b.remove(); frSay(que==='wa'?whatsapp(c, txt):llamar(c)); };
+  chat.appendChild(b); scrollDown();
+}
+function llamNoEsta(nombre, que, txt){
+  llamPend={nombre, que, txt, at:Date.now()};
+  const b=document.createElement('div'); b.className='card llam-elegir';
+  b.innerHTML=`<p>No tengo a «${esc(nombre)}» en tu libreta.</p>${ctPuedeElegir()?'<button type="button" data-llc="1">📇 Elegirlo de los contactos del celu</button>':''}<button type="button" data-lln="1">✏️ Decime el número</button>`;
+  b.onclick=async e=>{ if(e.target.closest('[data-llc]')){ const l=await ctElegirDelCelu(nombre); if(l[0]){ b.remove(); llamPend=null; frSay(que==='wa'?whatsapp(l[0], txt):llamar(l[0])); } }
+    else if(e.target.closest('[data-lln]')){ txt_focus(); } };
+  chat.appendChild(b); scrollDown();
+  return `No tengo a ${nombre} en tu libreta. ${ctPuedeElegir()?'Elegilo de tus contactos o decime':'Decime'} el número y lo guardo.`;
+}
+function txt_focus(){ try{ txt.focus(); txt.placeholder='El número, por ejemplo 353 412 3456'; }catch(e){} }
+// lo que se dice: «llamá a mamá», «llamame a Juan», «marcale al 107», «mandale un whatsapp a Ana diciendo que llego tarde»
+function llamarDeVoz(nm){
+  const t=nm.replace(/^(che |friday |dale |por favor )+/,'').replace(/ por favor$/,'').trim();
+  // el número de alguien que no estaba
+  if(llamPend && Date.now()-llamPend.at<3*60000){ const d=t.replace(/[^\d+]/g,''); if(d.length>=6 && /^[\d\s+()-]+$/.test(t)){ const p=llamPend; llamPend=null; const c=ctAgregar(p.nombre.replace(/^(a |al |a la |a mi |mi )/,'').replace(/^./,x=>x.toUpperCase()), d, p.nombre); if(!c) return 'Ese número no me cierra. Probá de nuevo.'; return 'Listo, guardé a '+c.n+'. '+(p.que==='wa'?whatsapp(c, p.txt):llamar(c)); } }
+  let m=t.match(/^(?:mand(?:a|ale|alo)|escrib(?:i|ile)|envi(?:a|ale))\s+(?:un |una )?(?:whats ?app|wasap|guasap|wsp|mensaje|msj)\s+(?:a |al |a la )?(.+?)(?:\s+(?:diciendo(?:le)?|que diga|que le diga|dicie?ndole|que)\s+(.+))?$/);
+  if(m){ const l=ctBuscar(m[1]); const tx=(m[2]||'').trim(); if(!l.length) return llamNoEsta(m[1], 'wa', tx); if(l.length>1 && !l.some(c=>norm(c.n)===norm(m[1]))){ llamElegir(l, 'wa', tx); return '¿A cuál de estos?'; } return whatsapp(l[0], tx); }
+  m=t.match(/^(?:llama(?:le|lo|la)?|llamame a|marca(?:le)?|haceme una llamada a|comunicame con|quiero (?:hablar|llamar) (?:con|a)|llamada a)\s+(?:a |al |a la |con )?(.+)$/);
+  if(!m) return '';
+  const q=m[1].trim(); if(!q || q.length>40) return '';
+  const num=q.replace(/^(al |el )/,''); if(/^[\d\s+()-]{3,}$/.test(num)) return llamar({n:num.trim(), tel:num, emerg:true});
+  const l=ctBuscar(q);
+  if(!l.length) return llamNoEsta(q, 'tel');
+  if(l.length>1 && !l.some(c=>norm(c.n)===norm(q) || (c.a||[]).includes(norm(q)))){ llamElegir(l, 'tel'); return '¿A cuál de estos?'; }
+  return llamar(l[0]);
+}
+function llamPrompt(){
+  const l=[...contactos].sort((a,b)=>(b.usos||0)-(a.usos||0)).slice(0,40).map(c=>c.n+((c.a||[]).length?` («${c.a.join('», «')}»)`:''));
+  return `Libreta de llamadas: ${l.length?l.join('; '):'vacía'}. [[LLAMAR|a quién]] abre el teléfono para llamar (también 911, 107 ambulancia, 100 bomberos). [[WHATSAPP|a quién|mensaje]] abre WhatsApp con el mensaje escrito. Si no lo tenés en la libreta, igual usá la marca: le pregunto el número.\n`;
+}
+function renderLlamadas(){
+  const el=$('llLista'); if(!el) return;
+  const l=[...contactos].sort((a,b)=>(b.usos||0)-(a.usos||0) || a.n.localeCompare(b.n));
+  el.innerHTML = (l.length ? l.map(c=>`<div class="ll-fila"><div class="llam-av">${esc((c.n.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ0-9]/)||['?'])[0].toUpperCase())}</div><div class="llam-tx"><b>${esc(c.n)}</b><small>${esc(c.tel)}${(c.a||[]).length?' · le decís «'+esc(c.a[0])+'»':''}</small></div>
+      <a class="llam-tel" href="tel:${esc(ctTel(c.tel))}" aria-label="Llamar a ${esc(c.n)}" data-llu="${c.id}">📞</a><a class="llam-wa" href="https://wa.me/${esc(ctWa(c.tel))}" target="_blank" rel="noopener" aria-label="WhatsApp a ${esc(c.n)}">💬</a><button type="button" class="ll-x" data-llx="${c.id}" aria-label="Sacar a ${esc(c.n)}">✕</button></div>`).join('')
+    : `<p class="note">Tu libreta está vacía. Traé tus contactos del celu o agregalos a mano. Después decime «llamá a mamá» y listo.</p>`);
+  $('llElegir').hidden=!ctPuedeElegir();
+}
+document.addEventListener('click', e=>{
+  const x=e.target.closest('[data-llx]'); if(x){ const c=contactos.find(c=>c.id===x.dataset.llx); if(c && confirmar2(x)){ contactos=contactos.filter(y=>y!==c); ctGuardar(); toast('Saqué a '+c.n); } return; }
+  const u=e.target.closest('[data-llu]'); if(u){ const c=contactos.find(c=>c.id===u.dataset.llu); if(c){ c.usos=(c.usos||0)+1; LS.set('contactos', contactos); } }
+});
+// borrar pide dos toques (la página no puede usar confirm())
+function confirmar2(b){ if(b.dataset.seguro){ return true; } b.dataset.seguro='1'; b.textContent='¿Seguro?'; b.classList.add('seguro'); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.seguro; b.textContent='✕'; b.classList.remove('seguro'); } }, 3000); return false; }
+// ================================================================ TU SÚPER (Móvil 7.0)
+// Pedro: «que el sistema de compras sea más efectivo: algunos súper, como el ChangoMás acá en Villa
+// María, si sos socio tenés descuento; FRIDAY podría preguntar a qué súper vas». FRIDAY pregunta a
+// qué súper vas, si sos socio, y qué días hay descuento. Los días los confirmás vos: las promos
+// cambian seguido, así que no se inventan. Ese día te lo avisa en Compras, al empezar a comprar y
+// si le preguntás «¿dónde me conviene comprar hoy?».
+const DIAS_SEM=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const SUPER_CADENAS=[
+  {id:'changomas', n:'ChangoMás', club:'MásClub', a:['chango mas','changomas','chango','hiper chango','hiper changomas','el chango'], sug:{d:[1], txt:'15% para socios de MásClub'}, nota:'Según lo último que vi, los lunes hay 15% para socios de MásClub. Confirmalo en la app: cambia seguido.'},
+  {id:'dia', n:'Día', club:'ClubDia', a:['dia','el dia','supermercado dia','super dia'], nota:'Con la app de ClubDia hay cupones de descuento.'},
+  {id:'carrefour', n:'Carrefour', club:'', a:['carrefour','carre']},
+  {id:'coto', n:'Coto', club:'', a:['coto']},
+  {id:'anonima', n:'La Anónima', club:'', a:['la anonima','anonima']},
+  {id:'coope', n:'Cooperativa Obrera', club:'', a:['cooperativa obrera','la coope','cooperativa']},
+  {id:'libertad', n:'Libertad', club:'', a:['libertad','hiper libertad']},
+  {id:'vea', n:'Vea', club:'', a:['vea']},
+  {id:'disco', n:'Disco', club:'', a:['disco']},
+  {id:'jumbo', n:'Jumbo', club:'', a:['jumbo']},
+  {id:'chino', n:'El chino del barrio', club:'', a:['el chino','chino','super chino','almacen']}
+];
+let supers=LS.get('supers',[]), superPend=null, superEdit=null;
+function superGuardar(){ LS.set('supers', supers); renderSuper(); }
+function superCadena(q){ const s=norm(q).replace(/^(el |la |al |a la |a el )/,'').trim(); if(!s) return null;
+  return SUPER_CADENAS.find(c=>c.a.includes(s) || norm(c.n)===s) || SUPER_CADENAS.find(c=>c.a.some(x=>s.includes(x) && x.length>=4)) || null; }
+function superAgregar(q){
+  const cad=superCadena(q), n=cad?cad.n:String(q||'').trim().replace(/^./,x=>x.toUpperCase()); if(!n || n.length>40) return null;
+  let s=supers.find(x=>(cad && x.id===cad.id) || norm(x.n)===norm(n)); if(s) return s;
+  s={id:cad?cad.id:'s'+Date.now().toString(36), n, club:cad?cad.club:'', socio:null, ben:null}; supers.push(s); superGuardar(); return s;
+}
+// lo de hoy: los súper con descuento este día (solo lo que vale para vos: si es para socios, que seas socio)
+function superHoyLista(d){ d=d==null?new Date().getDay():d; return supers.filter(s=>s.ben && (s.ben.d||[]).includes(d) && (s.socio!==false || !/socio|club/i.test(s.ben.txt+' '+(s.club||'')))); }
+function superHoyTxt(){
+  if(!supers.length) return 'Todavía no sé a qué súper vas. Decime, por ejemplo, «voy al ChangoMás».';
+  const l=superHoyLista(), dia=DIAS_SEM[new Date().getDay()];
+  if(l.length) return `Hoy ${dia}: `+l.map(s=>`en ${s.n}, ${s.ben.txt}`).join('; ')+'. '+(l.some(s=>s.socio)?'Llevá la tarjeta o la app de socio.':'');
+  const prox=[]; for(let i=1;i<7;i++){ const d=(new Date().getDay()+i)%7; superHoyLista(d).forEach(s=>prox.push(`el ${DIAS_SEM[d]} en ${s.n}`)); if(prox.length) break; }
+  return `Hoy ${dia} no tengo anotado ningún descuento en tus súper.`+(prox.length?' El próximo: '+prox.join(' y ')+'.':' Si sabés qué días hay, decímelo: «los martes hay 20% en Carrefour».');
+}
+function superPrompt(){
+  if(!supers.length) return 'Súper: todavía no sabés a cuál va. Si habla de compras, preguntale a cuál va casi siempre y si es socio (para avisarle los días con descuento).\n';
+  return 'Súper al que va: '+supers.map(s=>s.n+(s.socio?` (socio de ${s.club||'su club'})`:'')+(s.ben&&s.ben.d&&s.ben.d.length?`: ${s.ben.txt}, los ${s.ben.d.map(d=>DIAS_SEM[d]).join(' y ')}`:'')).join('; ')+'. Hoy: '+superHoyTxt()+' [[SUPER|nombre]] anota otro súper, [[SUPER|nombre|socio|si o no]], [[SUPER|nombre|dias|lunes y jueves|qué descuento]].\n';
+}
+function superDiasDe(t){ const n=norm(t), out=[]; ['domingo','lunes','martes','miercoles','jueves','viernes','sabado'].forEach((d,i)=>{ if(new RegExp('\\b'+d+'s?\\b').test(n)) out.push(i); }); if(/fin(es)? de semana|finde/.test(n)) out.push(6,0); return [...new Set(out)]; }
+function superBen(s, dias, txt){ let t=String(txt||'descuento').trim().slice(0,60); if(/^\d{1,2}$/.test(t)) t+='%'; else t=t.replace(/^(\d{1,2})(?!\d|%)( |$)/,'$1%$2'); s.ben={d:dias, txt:t}; superGuardar(); }
+// lo que se dice: «voy al chango más», «soy socio de MásClub», «los martes hay 20% en Carrefour», «¿dónde me conviene comprar hoy?»
+function superDeVoz(nm){
+  const t=nm.replace(/^(che |friday |dale )+/,'').trim();
+  if(superPend && Date.now()-superPend.at<3*60000){ const sp=superPend;
+    if(/^(si|sí|claro|obvio|dale|si soy|soy socio|soy socia|tengo la tarjeta|tengo la app)\b/.test(t)){ superPend=null; const s=supers.find(x=>x.id===sp.id); if(s){ s.socio=true; const cad=SUPER_CADENAS.find(c=>c.id===s.id);
+      if(cad && cad.sug && !s.ben){ s.ben={d:cad.sug.d.slice(), txt:cad.sug.txt}; } superGuardar();
+      return cad && cad.nota ? `Genial. ${cad.nota} Ese día te lo recuerdo.` : `Genial. ¿Qué días hay descuento para socios en ${s.n}? Decime, por ejemplo, «los martes 20%».`; } }
+    if(/^(no|nah|no soy|todavia no)\b/.test(t)){ superPend=null; const s=supers.find(x=>x.id===sp.id); if(s){ s.socio=false; superGuardar(); } return 'Dale. Si algún día te hacés socio, avisame y te recuerdo los descuentos.'; } }
+  let m=t.match(/^(?:yo )?(?:siempre )?(?:voy|compro|hago las compras|suelo ir|suelo comprar|vamos)\s+(?:al |a la |a |en el |en la |en |siempre al |siempre a la )(?:super |supermercado )?(.{2,40}?)(?:\s+(?:casi siempre|siempre|normalmente))?$/);
+  if(m && superCadena(m[1])){ const s=superAgregar(m[1]); if(!s) return '';
+    if(s.club){ superPend={id:s.id, at:Date.now()}; return `Anotado: vas a ${s.n}. ¿Sos socio de ${s.club}?`; }
+    superPend={id:s.id, at:Date.now()}; return `Anotado: vas a ${s.n}. ¿Tenés la tarjeta o la app de socio?`; }
+  m=t.match(/^soy soci[oa] (?:de |del )?(.+)$/);
+  if(m){ const c=superCadena(m[1]) || SUPER_CADENAS.find(c=>c.club && norm(c.club)===norm(m[1])); const s=c?superAgregar(c.n):null; if(s){ s.socio=true; if(c.sug && !s.ben) s.ben={d:c.sug.d.slice(), txt:c.sug.txt}; superGuardar(); return `Anotado: sos socio de ${s.club||s.n}.`+(c.nota?' '+c.nota:''); } }
+  m=t.match(/^(?:los |el )?((?:(?:lunes|martes|miercoles|jueves|viernes|sabados?|domingos?)(?: y | o |, )?)+)\s+(?:hay |tiene |hacen |dan )?(.+?)\s+(?:en|en el|en la|del|de)\s+(.{2,30})$/);
+  if(m){ const c=superCadena(m[3]), s=c?superAgregar(c.n):supers.find(x=>norm(x.n)===norm(m[3])); if(s){ const d=superDiasDe(m[1]); if(d.length){ superBen(s, d, m[2]); return `Anotado: los ${d.map(x=>DIAS_SEM[x]).join(' y ')}, ${m[2]} en ${s.n}. Ese día te aviso.`; } } }
+  if(/\b(donde|en que super|que super)\b.*\b(conviene|compro|comprar)\b|\bhay (algun )?descuento hoy\b|\bque descuento hay hoy\b/.test(t)) return superHoyTxt();
+  return '';
+}
+function renderSuper(){
+  const el=$('cmSuper'); if(!el) return;
+  if(!supers.length){
+    el.innerHTML=`<div class="sp-preg"><b>¿A qué súper vas?</b><small>Así te aviso los días con descuento, y si sos socio, los tuyos.</small>
+      <div class="sp-chips">${SUPER_CADENAS.slice(0,8).map(c=>`<button type="button" data-spadd="${c.id}">${esc(c.n)}</button>`).join('')}<button type="button" data-spotro="1">Otro…</button></div></div>`;
+    return;
+  }
+  const hoy=superHoyLista();
+  let h=hoy.length?`<div class="sp-hoy"><span>🏷️</span><div><b>Hoy ${DIAS_SEM[new Date().getDay()]} conviene ${esc(hoy.map(s=>s.n).join(' o '))}</b><small>${esc(hoy.map(s=>s.ben.txt).join(' · '))}${hoy.some(s=>s.socio)?'. Llevá la app o la tarjeta de socio.':''}</small></div></div>`:'';
+  h+=`<div class="sp-mis">${supers.map(s=>`<button type="button" class="sp-mi${superEdit===s.id?' on':''}" data-spedit="${s.id}">${esc(s.n)}${s.socio?` <i>socio</i>`:''}</button>`).join('')}<button type="button" class="sp-mi mas" data-spotro="1">+ Otro súper</button></div>`;
+  const s=supers.find(x=>x.id===superEdit);
+  if(s){ const b=s.ben||{d:[],txt:''};
+    h+=`<div class="sp-ed"><button type="button" class="sp-soc" data-spsoc="${s.id}" aria-pressed="${!!s.socio}"><i></i>Soy socio${s.club?' de '+esc(s.club):''}</button>
+      <small>¿Qué días hay descuento?</small><div class="sp-dias">${['D','L','M','M','J','V','S'].map((x,i)=>`<button type="button" data-spdia="${i}" aria-pressed="${b.d.includes(i)}" aria-label="${DIAS_SEM[i]}">${x}</button>`).join('')}</div>
+      <input type="text" data-sptxt="${s.id}" value="${esc(b.txt)}" placeholder="Qué descuento: 15% para socios" maxlength="60">
+      ${(SUPER_CADENAS.find(c=>c.id===s.id)||{}).nota?`<p class="note">${esc(SUPER_CADENAS.find(c=>c.id===s.id).nota)}</p>`:''}
+      <div class="row2"><button type="button" class="big sec" data-spquitar="${s.id}">Sacar ${esc(s.n)}</button><button type="button" class="big" data-splisto="1">Listo</button></div></div>`; }
+  el.innerHTML=h;
+}
+document.addEventListener('click', e=>{
+  const t=e.target; if(!t.closest || !t.closest('#cmSuper')) return;
+  const a=t.closest('[data-spadd]'); if(a){ const c=SUPER_CADENAS.find(x=>x.id===a.dataset.spadd); const s=superAgregar(c.n); superEdit=s.id; renderSuper(); return; }
+  if(t.closest('[data-spotro]')){ const n=(window.prompt?prompt('¿Cómo se llama el súper?'):'')||''; if(n.trim()){ const s=superAgregar(n.trim()); if(s){ superEdit=s.id; renderSuper(); } } return; }
+  const ed=t.closest('[data-spedit]'); if(ed){ superEdit = superEdit===ed.dataset.spedit ? null : ed.dataset.spedit; renderSuper(); return; }
+  const d=t.closest('[data-spdia]'); if(d){ const s=supers.find(x=>x.id===superEdit); if(!s) return; s.ben=s.ben||{d:[], txt:''}; const i=+d.dataset.spdia; s.ben.d = s.ben.d.includes(i) ? s.ben.d.filter(x=>x!==i) : [...s.ben.d, i].sort(); if(!s.ben.txt) s.ben.txt=s.socio?'descuento para socios':'descuento'; superGuardar(); return; }
+  const so=t.closest('[data-spsoc]'); if(so){ const s=supers.find(x=>x.id===so.dataset.spsoc); if(s){ s.socio=!s.socio; const c=SUPER_CADENAS.find(x=>x.id===s.id); if(s.socio && c && c.sug && !s.ben) s.ben={d:c.sug.d.slice(), txt:c.sug.txt}; superGuardar(); } return; }
+  const q=t.closest('[data-spquitar]'); if(q){ supers=supers.filter(x=>x.id!==q.dataset.spquitar); superEdit=null; superGuardar(); return; }
+  if(t.closest('[data-splisto]')){ superEdit=null; renderSuper(); return; }
+});
+document.addEventListener('change', e=>{
+  const tx=e.target.closest && e.target.closest('[data-sptxt]'); if(tx){ const s=supers.find(x=>x.id===tx.dataset.sptxt); if(s){ s.ben=s.ben||{d:[], txt:''}; s.ben.txt=tx.value.trim().slice(0,60); LS.set('supers', supers); } }
+});
+// ================================================================ TODO (Móvil 7.0)
+// Pedro: «mejorá el menú porque la gente no sabe dónde tocar las funciones: está todo pegado en Más».
+// «Más» mezclaba lo que FRIDAY hace con los ajustes, y la mitad de las cosas estaba adentro de otra
+// hoja («Casa, familia y estudio»). Ahora la pestaña «Todo» muestra cada cosa que sabe hacer, con su
+// dibujo y para qué sirve, agrupadas, y un buscador. Los ajustes quedan aparte, en su propio botón.
+const TODO_GRUPOS=[
+  ['Todos los días', [
+    ['llamadas','📞','Llamar','A quien quieras, hablando','#34D399','llamar telefono contactos whatsapp mensaje'],
+    ['compras','🛒','Compras','La lista, el changuito y tu súper','#F59E0B','compras lista super supermercado changuito descuento socio'],
+    ['rems','🗓️','Agenda','Recordatorios y turnos','#60A5FA','agenda recordatorios turnos citas calendario avisar'],
+    ['plata','💰','La plata','Lo que entra y lo que se va','#FACC15','plata gastos sueldo jubilacion cuentas'],
+    ['musica','🎵','Música','Lo que quieras escuchar','#F472B6','musica spotify youtube canciones'],
+    ['remedios','💊','Remedios','Con aviso a la familia','#F87171','remedios pastillas medicamentos salud'],
+  ]],
+  ['La casa y la familia', [
+    ['cocina','🍳','¿Qué cocino?','Foto a la heladera','#FB923C','cocina recetas comida heladera'],
+    ['familia','👨‍👩‍👧','Familia','Recados y lista compartida','#A78BFA','familia recados compartir'],
+    ['plantas','🪴','Plantas','¿Qué le pasa?','#4ADE80','plantas regar jardin'],
+    ['tablet','🏠','La tablet','La pantalla de la casa','#38BDF8','tablet casa guardia intercom'],
+    ['tele','📺','La tele','FRIDAY en la tele LG','#818CF8','tele television lg'],
+    ['vinc','💻','Tu compu','Unir el celu con la compu','#22D3EE','compu computadora pc vincular'],
+  ]],
+  ['Chicos y estudio', [
+    ['cuentos','🌙','Cuentos','Para dormir','#C084FC','cuentos dormir chicos'],
+    ['juegos','🎲','Juegos','Trivia, adiviná, mímica','#FB7185','juegos trivia jugar'],
+    ['tarea','📚','La tarea','Foto al ejercicio','#2DD4BF','tarea escuela estudiar deberes'],
+  ]],
+  ['En la calle', [
+    ['@manejo','🚗','Manejando','Botones grandes y por voz','#FBBF24','auto manejo manejar mapa ir'],
+    ['siri','🎙️','Siri','«Oye Siri, Friday»','#94A3B8','siri iphone auriculares'],
+    ['avisos','🔔','Avisos','Con el celu bloqueado','#F97316','avisos notificaciones buen dia'],
+  ]]
+];
+// la plata muestra cuánto te queda (o «Con candado»), como antes en el menú
+function plMenuSub(){ try{ if(Candado.puesto() && !Candado.abierto()) return 'Con candado'; const r=plResumen(0); return r.l.length?`Este mes te queda ${pesos(r.queda)}`:'Lo que entra y lo que se va'; }catch(e){ return 'Lo que entra y lo que se va'; } }
+function renderTodo(q){
+  const el=$('tdGrid'); if(!el) return; const n=norm(q||'').trim();
+  let h='';
+  for(const [g, items] of TODO_GRUPOS){
+    const l=items.filter(it=>!n || norm(it[2]+' '+it[3]+' '+it[5]).includes(n));
+    if(!l.length) continue;
+    h+=`<h4>${esc(g)}</h4><div class="td-grid">`+l.map(it=>`<button type="button" class="td-it" ${it[0][0]==='@'?`data-todo="${it[0].slice(1)}"`:`data-sheet="${it[0]}"`} style="--c:${it[4]}"><span>${it[1]}</span><b>${esc(it[2])}</b><small${it[0]==='plata'?' id="plMenuTxt"':''}>${esc(it[0]==='plata'?plMenuSub():it[3])}</small></button>`).join('')+'</div>';
+  }
+  el.innerHTML = h || `<p class="note">No encontré «${esc(q)}». Pedímelo hablando y te digo si lo sé hacer.</p>`;
+}
+document.addEventListener('click', e=>{ const t=e.target.closest && e.target.closest('[data-todo]'); if(!t) return;
+  if(t.dataset.todo==='manejo'){ closeSheets(); autoPoner(true); } });
+$('llElegir').onclick=()=>ctElegirDelCelu();
+$('llAdd').onclick=()=>{ const n=$('llN').value.trim(), t=$('llT').value.trim(); if(!n || ctTel(t).replace('+','').length<6){ toast('Poné el nombre y el número'); return; } const c=ctAgregar(n, t, n); if(c){ $('llN').value=''; $('llT').value=''; toast('📇 Guardé a '+c.n); } };
+$('tdQ').addEventListener('input', e=>renderTodo(e.target.value));
+setTimeout(()=>renderTodo(''), 0);
 // ================================================================ hojas
 let openSheet=null;
 let volverA=null;
@@ -2967,14 +3287,14 @@ let plListo=false;
 function showSheet(name){ if(name==='tablet') try{ renderTablet(); }catch(e){}
   if(name==='plata') try{ if(!plListo){ plataIniciar(); plListo=true; } plMes=0; renderPlata(); }catch(e){}
   if(name==='compras') try{ cmCandadoIniciar(); cmCandadoUI(); }catch(e){} const antes=openSheet; closeSheets(true); const el=$('sh-'+name); if(!el) return; volverA=(antes && antes!==name)?antes:(['vinc','avisos'].includes(name)?'menu':null); openSheet=name; el.scrollTop=0; marcarTab(); el.classList.add('on'); $('shade').classList.add('on'); buzz();
-  ({rems:renderRems, musica:musAbrir, gif:gifAbrir, menu:fillMenu, avisos:renderAvisos, vinc:renderVinc, compras:()=>cmVer(chango.items.length&&cmVista!=='hist'?'chango':cmVista)})[name]?.(); }
+  ({rems:renderRems, musica:musAbrir, gif:gifAbrir, menu:fillMenu, avisos:renderAvisos, vinc:renderVinc, todo:()=>{ $('tdQ').value=''; renderTodo(''); }, llamadas:renderLlamadas, compras:()=>{ renderSuper(); cmVer(chango.items.length&&cmVista!=='hist'?'chango':cmVista); }})[name]?.(); }
 function closeSheets(keep){ document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on')); if(!keep) $('shade').classList.remove('on'); if(openSheet==='menu') readMenu(); if(openSheet==='vinc') scanStop(); openSheet=null; clearInterval(spState.t); if(!keep){ marcarTab(); try{ renderHoy(); }catch(e){} } }
 $('shade').onclick=()=>closeSheets();
 { const _hgShow=showSheet; showSheet=function(n){ _hgShow(n); try{ HOGAR.render(n); }catch(e){} }; }
-$('menuBtn').onclick=()=>showSheet('menu');
+$('menuBtn').onclick=()=>showSheet('todo');
 $('musicBtn').onclick=()=>showSheet('musica');
 // pestañas de abajo
-function marcarTab(){ const t=openSheet ? ({vinc:'menu', avisos:'menu'}[openSheet]||openSheet) : 'inicio';
+function marcarTab(){ const t=openSheet ? (['rems','compras','musica'].includes(openSheet) ? openSheet : 'todo') : 'inicio';
   document.querySelectorAll('#tabs [data-tab]').forEach(b=>{ const on=b.dataset.tab===t; b.classList.toggle('on', on); b.setAttribute('aria-current', on?'page':'false'); }); }
 document.querySelectorAll('#tabs [data-tab]').forEach(b=>b.addEventListener('click', ()=>{
   const t=b.dataset.tab; buzz(6);
@@ -3406,7 +3726,7 @@ ${(()=>{ const f=LS.get('ficha',null); return f&&f.texto?`Ficha del usuario (lo 
 ${BUFIA.REGLAS}
 ${BUFIA.gustosPrompt()}${BUFIA.diaPrompt()}${BUFIA.profePrompt()}Si te dicen "eso está mal" sin decir por qué, preguntá corto qué estuvo mal.
 ${gastosPrompt()}Lista de compras: ${shopPrompt()}.
-${ecoPromptM()}${syncPrompt()}
+${superPrompt()}${llamPrompt()}${ecoPromptM()}${syncPrompt()}
 Herramientas: agregá la marca al final, en una línea aparte (no se leen):
 [[RECORDATORIO|AAAA-MM-DD HH:MM|qué recordarle]] para una hora concreta (calculala exacta desde ahora). Si se repite, cuarto campo: diario, semanal o habiles.
 [[TEMPORIZADOR|minutos|para qué]] para "avisame en X minutos" o "poné un timer".
@@ -4953,6 +5273,8 @@ async function ask(text){
     if(/^(mira esto|mirá esto|que es esto|saca(me)? una foto|fijate esto|sacale una foto( a esto)?|mira lo que te muestro)$/.test(nm2)){ txt.value=''; bubble('yo', text); pushHistory({role:'user', content:text}); needTap('📷','Tocá para sacar la foto', ()=>$('camIn').click()); return; }
     if(/^(modo auto|modo manejo|modo auto(movil)?|estoy manejando|voy manejando|voy a manejar|modo conducir)$/.test(nm2)){ txt.value=''; bubble('yo', text); pushHistory({role:'user', content:text}); autoPoner(true); frSay('Modo auto: te escucho solita después de cada respuesta. Cuando llegues, decí «salí del modo auto».'); return; }
     if(autoModo && /\b(sali|salir|termina|apaga)( del)? modo (auto|manejo)\b|^(llegue|ya llegue)$/.test(nm2)){ txt.value=''; bubble('yo', text); pushHistory({role:'user', content:text}); autoPoner(false); frSay('Listo, llegaste. Salí del modo auto.'); return; }
+    const lv=llamarDeVoz(nm2); if(lv){ txt.value=''; autoGrow(); bubble('yo', text); pushHistory({role:'user', content:text}); frSay(lv); return; }
+    const sv=superDeVoz(nm2); if(sv){ txt.value=''; autoGrow(); bubble('yo', text); pushHistory({role:'user', content:text}); frSay(sv); return; }
     const cv=changoDeVoz(nm2); if(cv){ txt.value=''; bubble('yo', text); pushHistory({role:'user', content:text}); frSay(cv); return; }
     if(diaDeVoz(text)){ txt.value=''; autoGrow(); bubble('yo', text); return; }
     const gv=gastoDeVoz(text); if(gv){ txt.value=''; bubble('yo', text); pushHistory({role:'user', content:text}); frSay(gv); return; }
@@ -5083,6 +5405,16 @@ async function runTags(full){
           if(m){ toast((m.t==='entra'?'💰 Entró ':'💸 ')+pesos(m.m)+(m.q?' · '+m.q:'')); notes.push(`Quedó anotado: ${m.t==='entra'?'entraron':'se fueron'} ${pesos(m.m)} (${m.q}). Este mes le queda ${pesos(plResumen(0).queda)}.`); } }
       } else if(k==='compras' && p[1]){
         const r=shopDo(p[1], p.slice(2).join(' ')); if(r) toast('🛒 '+r); if(/ver|mostr|list/.test(norm(p[1]))) showSheet('compras');
+        if(/agreg|sum|pon/.test(norm(p[1])) && !supers.length && !LS.get('superPreg',false)){ LS.set('superPreg', true); notes.push('Quedó en la lista. Ahora preguntale, en una frase, a qué súper va casi siempre (así le aviso los días de descuento, y si es socio, los de socios).'); }
+      } else if(k==='llamar' && p[1]){
+        const l=ctBuscar(p[1]); if(!l.length) llamNoEsta(p[1], 'tel'); else if(l.length>1 && !l.some(c=>norm(c.n)===norm(p[1]))) llamElegir(l, 'tel'); else llamar(l[0]);
+      } else if(k==='whatsapp' && p[1]){
+        const l=ctBuscar(p[1]), tx=p.slice(2).join(' | '); if(!l.length) llamNoEsta(p[1], 'wa', tx); else if(l.length>1 && !l.some(c=>norm(c.n)===norm(p[1]))) llamElegir(l, 'wa', tx); else whatsapp(l[0], tx);
+      } else if(k==='super' && p[1]){
+        const sp=superAgregar(p[1]); if(sp){ const q=norm(p[2]||'');
+          if(q==='socio'){ sp.socio=/^s/.test(norm(p[3]||'si')); const c=SUPER_CADENAS.find(x=>x.id===sp.id); if(sp.socio && c && c.sug && !sp.ben) sp.ben={d:c.sug.d.slice(), txt:c.sug.txt}; superGuardar(); }
+          else if(q==='dias' && p[3]){ const d=superDiasDe(p[3]); if(d.length) superBen(sp, d, p[4]||'descuento'); }
+          toast('🛒 '+sp.n+(sp.socio?' · socio':'')); }
       } else if(k==='recordar' && p[1]) addMemory(p.slice(1).join(' '));
       else if(k==='olvidar' && p[1]) forgetMemory(p.slice(1).join(' '));
       else if(k==='clima'){ await getWeather(); wxCard(); }
@@ -6789,7 +7121,7 @@ function cmVer(v){
   cmVista=v; for(const k of ['lista','chango','hist']){ $('cm-'+k).hidden=k!==v; } document.querySelectorAll('.cm-seg [data-cm]').forEach(b=>b.setAttribute('aria-selected', b.dataset.cm===v));
   if(v==='lista') renderCompras(); else if(v==='chango') cmPintar(); else cmHist(); $('sh-compras').scrollTop=0; }
 document.querySelector('.cm-seg').addEventListener('click', e=>{ const b=e.target.closest('[data-cm]'); if(b){ buzz(6); cmVer(b.dataset.cm); } });
-$('cmIr').onclick=()=>{ if(!chango.desde){ chango.desde=Date.now(); cmGuardar(); } cmVer('chango'); };
+$('cmIr').onclick=()=>{ if(!chango.desde){ chango.desde=Date.now(); cmGuardar(); const hoy=superHoyLista(); if(hoy.length) toast('🏷️ '+superHoyTxt(), 6000); } cmVer('chango'); };
 // lo que cuesta una línea, con la promo según cuántos lleves
 function cmSub(it){ const q=Math.max(0, +it.q||0), p=Math.max(0, +it.p||0), pr=it.pr||{};
   if(pr.t==='nxm' && pr.n>pr.m && pr.m>0){ const g=Math.floor(q/pr.n); return (g*pr.m + q%pr.n)*p; }

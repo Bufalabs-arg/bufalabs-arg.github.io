@@ -1,11 +1,21 @@
 {
- "version": "6.9",
- "titulo": "Que se escuche",
+ "version": "7.0",
+ "titulo": "Llamar, tu súper y todo a la vista",
  "items": [
   {
-   "icono": "🔊",
-   "titulo": "La voz volvió en la app de Android",
-   "texto": "La app de Android no trae la voz del sistema: FRIDAY le pedía hablar y no pasaba nada, sin ningún error. Ahora se da cuenta sola y usa su propia voz, que sí suena, y repite esa misma respuesta en vez de perderla. Si ninguna de las dos puede, te lo dice en vez de quedarse callada."
+   "icono": "📞",
+   "titulo": "«Friday, llamá a mamá»",
+   "texto": "FRIDAY ahora llama: le decís a quién y te abre el teléfono con el número puesto (vos tocás el botón verde). Traé tus contactos del celu desde Todo → Llamar, o agregalos a mano. También «mandale un WhatsApp a Juan diciendo que llego tarde» y las emergencias: 911, 107 y 100."
+  },
+  {
+   "icono": "🏷️",
+   "titulo": "Tu súper y tus descuentos",
+   "texto": "En Compras, FRIDAY te pregunta a qué súper vas y si sos socio (por ejemplo de MásClub en ChangoMás). Anotás qué días hay descuento y ese día te lo avisa: en Compras, al empezar a comprar y si le preguntás «¿dónde me conviene comprar hoy?»."
+  },
+  {
+   "icono": "🧭",
+   "titulo": "Todo a la vista",
+   "texto": "La pestaña «Más» ahora se llama «Todo»: cada cosa que FRIDAY sabe hacer, con su dibujo y para qué sirve, ordenada y con buscador. Los ajustes quedaron aparte, en su propio botón."
   }
  ]
 }
