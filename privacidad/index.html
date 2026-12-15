@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidad · FRIDAY · BufaLabs</title>
+<meta name="description" content="Qué hace FRIDAY con lo que le decís, qué sale de tu compu y qué no. Sin vueltas.">
+<link rel="canonical" href="https://bufalabs-arg.github.io/privacidad/">
+<link rel="icon" type="image/svg+xml" href="/img/bufalabs-icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<style>
+  :root{ --fondo:#eef3fd; --tinta:#0f1b3d; --suave:#4a5a80; --linea:#c9d5ef; --acento:#1f5fe0 }
+  *{ box-sizing:border-box }
+  body{ margin:0; background:var(--fondo); color:var(--tinta); font:17px/1.65 "Atkinson Hyperlegible", system-ui, sans-serif }
+  main{ max-width:46rem; margin:0 auto; padding:56px max(20px, env(safe-area-inset-left)) 80px }
+  a{ color:var(--acento) }
+  .volver{ font-size:15px; text-decoration:none }
+  h1{ font:800 clamp(34px,6vw,52px)/1.05 "Bricolage Grotesque", sans-serif; letter-spacing:-.02em; margin:18px 0 8px }
+  .bajada{ color:var(--suave); font-size:19px; margin:0 0 36px }
+  h2{ font:700 23px/1.25 "Bricolage Grotesque", sans-serif; margin:40px 0 8px }
+  p, li{ max-width:65ch }
+  ul{ padding-left:1.2em }
+  li{ margin:.35em 0 }
+  .fecha{ color:var(--suave); font-size:14px; border-top:1px solid var(--linea); margin-top:48px; padding-top:16px }
+</style>
+</head>
+<body>
+<main>
+  <a class="volver" href="/">← BufaLabs</a>
+  <h1>Privacidad</h1>
+  <p class="bajada">Qué hace FRIDAY con lo que le decís, qué sale de tu compu o tu celu y qué no. Vale para FRIDAY en la compu (también la de la Microsoft Store), en el celu, en la tablet y en la tele.</p>
+
+  <h2>Lo corto</h2>
+  <ul>
+    <li>FRIDAY no tiene publicidad y no vendemos ni compartimos tus datos con nadie para venderte cosas.</li>
+    <li>Lo que FRIDAY sabe de vos (tus listas, recordatorios, ajustes y lo que le pediste que recuerde) queda guardado en tu aparato.</li>
+    <li>Para entenderte y contestarte, lo que le decís viaja a servicios de inteligencia artificial, como se explica abajo. BufaLabs no guarda lo que hablaste.</li>
+  </ul>
+
+  <h2>Cuando le hablás</h2>
+  <p>Si usás el micrófono, el audio de lo que decís se manda al servidor de BufaLabs, que lo pasa a un servicio que lo convierte en texto (Groq o la inteligencia artificial de Cloudflare). Para contestarte, el texto de la charla se manda a un servicio de inteligencia artificial (Groq, Google Gemini o Cloudflare). Si pusiste tu propia llave de Gemini, eso va directo de tu aparato a Google.</p>
+  <p>Esos servicios tienen sus propias políticas: <a href="https://groq.com/privacy-policy/">Groq</a>, <a href="https://policies.google.com/privacy">Google</a> y <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.</p>
+
+  <h2>Qué guarda el servidor de BufaLabs</h2>
+  <ul>
+    <li>Cuántas veces se usó cada cosa por día, con un número que identifica al aparato y no a la persona, para repartir el cupo gratis.</li>
+    <li>Errores técnicos (qué servicio falló y con qué código), sin el contenido de lo que dijiste.</li>
+    <li>Los informes de errores, solo si los mandás vos o dejás prendido que se manden: dicen la versión, el navegador y los errores de la app.</li>
+  </ul>
+
+  <h2>Tu cuenta de BufaLabs (si la creás)</h2>
+  <p>Es opcional y sirve para que la compu, el celu y la tablet compartan tus cosas. Todo se cifra en tu aparato antes de salir: el servidor guarda datos que no puede leer, y tu mail no le llega (llega una huella que no se puede volver atrás). Si borrás la cuenta, se borra todo lo del servidor en el momento. Lo que se sincroniza entre tus aparatos también viaja cifrado.</p>
+
+  <h2>Tu pantalla, la cámara y los avisos</h2>
+  <ul>
+    <li><b>La pantalla</b>: FRIDAY la mira cuando se lo pedís (o cada tanto, si lo prendiste en Ajustes). La imagen se manda al servicio de inteligencia artificial para que la describa; BufaLabs no la guarda.</li>
+    <li><b>La cámara</b>: solo si la prendés en Ajustes. Lo mismo que la pantalla.</li>
+    <li><b>Los mensajes de las apps</b> (WhatsApp, Discord…) que muestra la barra de arriba: se leen en tu compu para mostrártelos y no se mandan ni se guardan en ningún lado. Se pueden apagar.</li>
+  </ul>
+
+  <h2>Google, la música y la casa</h2>
+  <p>Si conectás tu agenda, tu Gmail, las luces o la tele, FRIDAY usa esa conexión solo para lo que le pedís, y la podés desconectar cuando quieras.</p>
+
+  <h2>Cambios y dudas</h2>
+  <p>Si esto cambia, lo actualizamos en esta misma página con la fecha de abajo. Si tenés dudas, entrá a <a href="/ayuda/">Ayuda</a> o pedíselo a FRIDAY directamente.</p>
+
+  <p class="fecha">Última actualización: 15 de diciembre de 2026 · BufaLabs, Argentina.</p>
+</main>
+</body>
+</html>
