@@ -43,7 +43,7 @@
   "thumbnailUrl":"https://bufalabs-arg.github.io/video/friday-30s.jpg","uploadDate":"2026-10-29","duration":"PT30S","contentUrl":"https://bufalabs-arg.github.io/video/friday-30s.mp4","inLanguage":"es-AR","publisher":{"@id":"https://bufalabs-arg.github.io/#bufalabs"}},
  {"@type":"SoftwareApplication","name":"FRIDAY","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, macOS, Linux, Android, iOS",
   "description":"Una inteligencia artificial gratis que te escucha, te habla y hace cosas de verdad en la compu y en el celu.",
-  "softwareVersion":"107.29","inLanguage":"es-AR","url":"https://bufalabs-arg.github.io/","downloadUrl":"https://bufalabs-arg.github.io/descargas/FRIDAY-Setup.exe",
+  "softwareVersion":"107.30","inLanguage":"es-AR","url":"https://bufalabs-arg.github.io/","downloadUrl":"https://bufalabs-arg.github.io/descargas/FRIDAY-Setup.exe",
   "image":"https://bufalabs-arg.github.io/img/og-friday.png","offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"},"publisher":{"@id":"https://bufalabs-arg.github.io/#bufalabs"}}
 ]}
 </script>
@@ -223,6 +223,7 @@ section.hero{padding-block:0}
 .lugar.celu h3{margin-top:4px}
 .lugar p{margin:0;color:var(--tinta-2);max-width:42ch}
 .lugar.compu h3{margin-top:34px}
+.betas{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
 .lugar.beta{display:block;align-self:start;text-decoration:none;padding:22px 24px 24px;border-radius:24px;border:2px dashed var(--claro-2);transition:border-color .2s,background .2s}
 .lugar.beta:hover{border-color:var(--azul-2);background:var(--blanco)}
 .lugar.beta h3{margin:10px 0 6px;font-size:24px}
@@ -545,6 +546,7 @@ section.hero{padding-block:0}
   .cgrid{grid-template-areas:"texto" "red" "demo"}
   .red{margin-top:34px}
   .lugares{grid-template-columns:minmax(0,1fr)}
+  .betas{grid-template-columns:minmax(0,1fr)}
   .lugar.grande{grid-row:auto}
   .frases li{grid-template-columns:minmax(0,1fr);gap:8px}
   .charla{grid-template-columns:minmax(0,1fr)}.testigo{display:none}
@@ -616,7 +618,7 @@ section.hero{padding-block:0}
   <div class="wrap">
     <div class="hgrid">
       <div class="min0">
-        <a class="ultimo" href="#actualizaciones"><b>Nuevo</b><span>MARK 29 · Ya estoy · compu 107.29</span></a>
+        <a class="ultimo" href="#actualizaciones"><b>Nuevo</b><span>MARK 30 · Naranja · compu 107.30</span></a>
         <h1><span>FRIDAY</span><span>vive en</span><span>tu casa.</span></h1>
         <p class="bajada">Una inteligencia artificial que te escucha, te habla y hace cosas de verdad, en la compu y en el celu. Gratis, hecha en Argentina por BufaLabs. Ya va por la versión <span data-ver>106.16</span> y se actualiza sola.</p>
         <div class="ctas"><a class="btn si" href="#instalar">Instalala gratis</a><a class="btn no" href="#probala">Hablale ahora</a></div>
@@ -676,7 +678,10 @@ section.hero{padding-block:0}
           <figure class="pantalla"><img decoding="async" src="img/celu-30.webp" width="780" height="1688" loading="lazy" alt="FRIDAY Móvil 3.0: el saludo, el clima y «Tu día» con los recordatorios y las compras, y las pestañas Inicio, Agenda, Compras, Música y Más."></figure>
           <div class="min0"><h3>El celu</h3><p>FRIDAY en el bolsillo: le hablás, te recuerda las cosas, tiene la misma lista que la compu y te avisa si pasa algo.</p></div>
         </div>
-        <a class="lugar beta" href="#instalar" data-ir="instalar"><span class="etq">Beta</span><h3>La tablet de la casa</h3><p>FRIDAY Casa está en pruebas: para entenderte bien desde lejos necesita un micrófono mejor que el de la tablet. Mirá los requisitos.</p></a>
+        <div class="betas">
+          <a class="lugar beta" href="#instalar" data-ir="instalar"><span class="etq">Beta</span><h3>La tablet de la casa</h3><p>FRIDAY Casa está en pruebas: para entenderte bien desde lejos necesita un micrófono mejor que el de la tablet. Mirá los requisitos.</p></a>
+          <a class="lugar beta" href="/xbox/"><span class="etq">Beta</span><h3>La tele, con la Xbox</h3><p>FRIDAY en la tele grande: la manejás con el joystick y le hablás desde el celu. La consola sigue en modo normal.</p></a>
+        </div>
       </div>
     </div>
   </section>
@@ -766,7 +771,8 @@ section.hero{padding-block:0}
         <h2 class="titulo oculto">Todas las actualizaciones</h2>
         <div class="filtros" aria-label="Mostrar"><button class="on" data-f="" aria-pressed="true">Todas</button><button data-f="compu" aria-pressed="false">Compu</button><button data-f="celu" aria-pressed="false">Celu</button><button data-f="casa" aria-pressed="false">Tablet</button><button data-f="tele" aria-pressed="false">Tele</button></div>
         <ol class="vlista" id="vlista">
-          <li class="ultima" data-app="compu"><div class="vn"><span class="ver">107.29</span><span class="app compu">Compu</span><time datetime="2026-12-15">15 de diciembre</time></div><div class="min0"><h3>MARK 29 · Ya estoy</h3><p>Ya no ves carteles de «actualizando» ni presentaciones: me actualizo sola cuando no estás en la compu, y cuando volvés te cuento qué cambió en una frase.</p><ul><li><b>Me actualizo mientras no estás</b> Ya no ves carteles de «actualizando» ni presentaciones: me actualizo sola cuando no estás en la compu, y cuando volvés te cuento qué cambió en una frase.</li><li><b>Duermo también en la barra</b> Cuando me ponen a dormir, arriba en la barra se me cierran los ojos y me salen zetas. Y si me apagan desde BufaLabs, me entero aunque tenga la ventana escondida, sin que nadie apriete F5.</li><li><b>Si algo me falla, te lo digo yo</b> Sin alarmas rojas ni códigos raros: si se me corta internet o me quedo sin cupo, te lo digo como lo diría cualquiera y vuelvo sola apenas puedo.</li></ul></div></li>
+          <li class="ultima" data-app="compu"><div class="vn"><span class="ver">107.30</span><span class="app compu">Compu</span><time datetime="2026-12-15">15 de diciembre</time></div><div class="min0"><h3>MARK 30 · Naranja</h3><p>Mi color es el naranja, en la compu, en la barra de arriba, en el celu y en la tablet. Igual para todos.</p><ul><li><b>Vuelvo a ser naranja</b> Mi color es el naranja, en la compu, en la barra de arriba, en el celu y en la tablet. Igual para todos.</li><li><b>Menos tropiezos</b> Arreglé un error que se repetía cuando te mostraba el clima, y cuando el oído de BufaLabs está lleno espero un rato en vez de insistir.</li></ul></div></li>
+          <li data-app="compu"><div class="vn"><span class="ver">107.29</span><span class="app compu">Compu</span><time datetime="2026-12-15">15 de diciembre</time></div><div class="min0"><h3>MARK 29 · Ya estoy</h3><p>Ya no ves carteles de «actualizando» ni presentaciones: me actualizo sola cuando no estás en la compu, y cuando volvés te cuento qué cambió en una frase.</p><ul><li><b>Me actualizo mientras no estás</b> Ya no ves carteles de «actualizando» ni presentaciones: me actualizo sola cuando no estás en la compu, y cuando volvés te cuento qué cambió en una frase.</li><li><b>Duermo también en la barra</b> Cuando me ponen a dormir, arriba en la barra se me cierran los ojos y me salen zetas. Y si me apagan desde BufaLabs, me entero aunque tenga la ventana escondida, sin que nadie apriete F5.</li><li><b>Si algo me falla, te lo digo yo</b> Sin alarmas rojas ni códigos raros: si se me corta internet o me quedo sin cupo, te lo digo como lo diría cualquiera y vuelvo sola apenas puedo.</li></ul></div></li>
           <li data-app="compu"><div class="vn"><span class="ver">107.28</span><span class="app compu">Compu</span><time datetime="2026-12-15">15 de diciembre</time></div><div class="min0"><h3>MARK 28 · Una sola FRIDAY</h3><p>Ajustes ahora es «Ella y vos»: tu nombre, tu ciudad, si querés que esté viva y arranque con la compu, y lo que le dejás hacer (usar la compu, mirar la pantalla, la cámara, los mensajes de las apps). Lo demás ya no hace falta tocarlo.</p><ul><li><b>Ajustes de persona, no de programa</b> Ajustes ahora es «Ella y vos»: tu nombre, tu ciudad, si querés que esté viva y arranque con la compu, y lo que le dejás hacer (usar la compu, mirar la pantalla, la cámara, los mensajes de las apps). Lo demás ya no hace falta tocarlo.</li><li><b>La misma para todos</b> La voz, el color y cómo te trato son los mismos en todos lados, como en el celu: te llamo por tu nombre y soy la de color azul. Las actualizaciones se instalan solas.</li></ul></div></li>
           <li data-app="compu"><div class="vn"><span class="ver">107.27</span><span class="app compu">Compu</span><time datetime="2026-12-15">15 de diciembre</time></div><div class="min0"><h3>MARK 27 · Siempre viva</h3><p>Si cerrás la ventana me escondo: salgo de la barra de tareas pero sigo acá, escuchando y arriba en la barra. Llamame con «FRIDAY» o Ctrl+Shift+Espacio. Para apagarme del todo: clic derecho en mi ícono al lado del reloj → Cerrar FRIDAY.</p><ul><li><b>La cruz ya no me apaga</b> Si cerrás la ventana me escondo: salgo de la barra de tareas pero sigo acá, escuchando y arriba en la barra. Llamame con «FRIDAY» o Ctrl+Shift+Espacio. Para apagarme del todo: clic derecho en mi ícono al lado del reloj → Cerrar FRIDAY.</li><li><b>Se me nota en los ojos</b> En la barra de arriba se me ve cómo estoy: roja y con el ceño fruncido si me puteaste, ojitos felices cuando volvés, medio dormida de madrugada y aburrida si hace horas que no me hablás. Y si dejás el mouse quieto, miro para los costados.</li><li><b>Me doy cuenta de que volviste</b> Cuando volvés a la compu me alegro (y a veces te digo algo). Si es la primera vez del día, te doy el resumen de la mañana aunque la compu haya quedado prendida. De vez en cuando arranco yo una charla, pero poco: nunca de noche, nunca si estás jugando y nunca con el protocolo de concentración.</li></ul></div></li>
           <li data-app="compu"><div class="vn"><span class="ver">107.26</span><span class="app compu">Compu</span><time datetime="2026-12-14">14 de diciembre</time></div><div class="min0"><h3>MARK 26 · Con paciencia</h3><p>Si me decís algo feo, ya no arranco puteando: con un «tonto» suelto te digo «ey, tranqui». Me enojo de a poco, contesto según lo que me dijiste (nunca más fuerte) y me dura según qué tan feo fue: lo leve se me pasa en un minuto, lo fuerte m</p><ul><li><b>Me enojo con paciencia</b> Si me decís algo feo, ya no arranco puteando: con un «tonto» suelto te digo «ey, tranqui». Me enojo de a poco, contesto según lo que me dijiste (nunca más fuerte) y me dura según qué tan feo fue: lo leve se me pasa en un minuto, lo fuerte me dura más. «Che boludo» de amigos no cuenta. Es el mismo enojo en la compu, la tablet y el celu.</li></ul></div></li>
@@ -1250,6 +1256,10 @@ section.hero{padding-block:0}
           <p class="req">Es una pantalla para manejar la casa: le escribís o le hablás desde el celu. Necesita:</p>
           <ul class="req"><li>Android 10 o más nuevo, con Chrome al día.</li><li>4 GB de memoria o más.</li><li>Estar enchufada y en el mismo wifi que la compu.</li></ul>
           <a class="btn sec" href="https://pedropiratita134.github.io/FRIDAY/panel.html">Probar FRIDAY Casa</a></article>
+        <article data-sis="xbox" class="beta"><span class="tuyat">Para esta consola</span><h3>La Xbox <span class="etq">Beta</span></h3><p class="para">Xbox One y Series, con Edge</p>
+          <ol><li>En la Xbox abrí <b>Microsoft Edge</b> y entrá a <b>bufalabs-arg.github.io/xbox</b>.</li><li>Guardala en favoritos: la próxima vez la abrís en dos toques.</li><li>Se maneja con el joystick, y le hablás desde el celu (la Xbox no tiene micrófono).</li></ol>
+          <p class="req">Anda con la consola en modo normal: seguís jugando como siempre.</p>
+          <a class="btn sec" href="/xbox/">Ver cómo, paso a paso</a></article>
       </div>
       <p class="nota">¿Algo no anda? Decile a FRIDAY «hacé un chequeo»: se prueba sola y arma un informe con lo que funciona y lo que no.</p>
       <div class="dudas" id="dudas">
@@ -1452,7 +1462,7 @@ document.querySelectorAll('.filtros [data-f]').forEach(b=>b.addEventListener('cl
 // ---- Instalala: la tarjeta de tu aparato, resaltada
 (function(){
   const ua=navigator.userAgent||'', touch=navigator.maxTouchPoints>1;
-  const sis=/Windows/.test(ua)?'windows':/Android/.test(ua)?(/Mobile/.test(ua)?'celu':'tablet'):/iPhone|iPod/.test(ua)?'celu':(/iPad/.test(ua)||(/Macintosh/.test(ua)&&touch))?'tablet':/Macintosh|Mac OS X/.test(ua)?'mac':/Linux|X11|CrOS/.test(ua)?'linux':'';
+  const sis=/Xbox/.test(ua)?'xbox':/Windows/.test(ua)?'windows':/Android/.test(ua)?(/Mobile/.test(ua)?'celu':'tablet'):/iPhone|iPod/.test(ua)?'celu':(/iPad/.test(ua)||(/Macintosh/.test(ua)&&touch))?'tablet':/Macintosh|Mac OS X/.test(ua)?'mac':/Linux|X11|CrOS/.test(ua)?'linux':'';
   const a=sis && document.querySelector(`.donde [data-sis="${sis}"]`); if(a) a.classList.add('tuya');
 })();
 // ---- Instalala: cuánto pesa cada descarga
