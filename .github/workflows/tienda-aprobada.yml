@@ -1,0 +1,68 @@
+name: ¿Ya está FRIDAY en la Microsoft Store?
+
+# Mira el catálogo público de la Microsoft Store. Cuando FRIDAY (9NJ58WXZDZJG) aparece, pone
+# actualizaciones/tienda.json en {"publicada": true} y la portada muestra sola el botón
+# «Bajarla de Microsoft Store». Antes de eso el botón no se ve, para que nadie caiga en una
+# página de «esta app no está disponible» mientras Microsoft la revisa.
+
+on:
+  schedule:
+    - cron: '41 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tienda-aprobada
+  cancel-in-progress: false
+
+jobs:
+  mirar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preguntarle al catálogo
+        id: cat
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+          actual = json.load(open('actualizaciones/tienda.json'))
+          if actual.get('publicada'):
+              print('Ya estaba publicada: no hay nada que hacer.')
+              raise SystemExit(0)
+          url = ('https://displaycatalog.mp.microsoft.com/v7.0/products'
+                 '?bigIds=9NJ58WXZDZJG&market=AR&languages=es-AR')
+          try:
+              with urllib.request.urlopen(url, timeout=30) as r:
+                  d = json.load(r)
+          except Exception as e:
+              print('El catálogo no contestó bien:', e)
+              raise SystemExit(0)
+          productos = d.get('Products') or []
+          print('Productos en el catálogo:', len(productos))
+          if productos:
+              t = (productos[0].get('LocalizedProperties') or [{}])[0].get('ProductTitle', '')
+              print('Título:', t)
+              actual['publicada'] = True
+              open('actualizaciones/tienda.json', 'w').write(json.dumps(actual) + '\n')
+          EOF
+
+      - name: Guardar si cambió
+        run: |
+          git config user.name 'BufaLabs'
+          git config user.email 'bufalabs@users.noreply.github.com'
+          git add actualizaciones/tienda.json
+          if git diff --cached --quiet; then
+            echo 'Todavía no está en la Store (o ya estaba marcada).'
+          else
+            git commit -m 'FRIDAY ya está en la Microsoft Store: aparece el botón'
+            for i in 1 2 3; do
+              git push && exit 0
+              git pull --rebase origin main
+              sleep 5
+            done
+            exit 1
+          fi

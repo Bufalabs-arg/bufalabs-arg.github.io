@@ -40,7 +40,7 @@
   "thumbnailUrl":"https://bufalabs-arg.github.io/video/friday-30s.jpg","uploadDate":"2026-10-29","duration":"PT30S","contentUrl":"https://bufalabs-arg.github.io/video/friday-30s.mp4","inLanguage":"es-AR","publisher":{"@id":"https://bufalabs-arg.github.io/#bufalabs"}},
  {"@type":"SoftwareApplication","name":"FRIDAY","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, macOS, Linux, Android, iOS",
   "description":"Una inteligencia artificial gratis que te escucha, te habla y hace cosas de verdad en la compu y en el celu.",
-  "softwareVersion":"106.16","inLanguage":"es-AR","url":"https://bufalabs-arg.github.io/","downloadUrl":"https://bufalabs-arg.github.io/descargas/FRIDAY-Setup.exe",
+  "softwareVersion":"106.16","inLanguage":"es-AR","url":"https://bufalabs-arg.github.io/","downloadUrl":"https://bufalabs-arg.github.io/descargas/FRIDAY-nueva.exe",
   "image":"https://bufalabs-arg.github.io/img/og-friday.png","offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"},"publisher":{"@id":"https://bufalabs-arg.github.io/#bufalabs"}}
 ]}
 </script>
@@ -475,6 +475,8 @@ section.hero{padding-block:0}
 .donde li::before{content:counter(p);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--papel-2);color:var(--azul-3);font:800 17px var(--disp)}
 .donde li b{color:var(--tinta);overflow-wrap:anywhere}
 .donde .btn{margin-top:8px;min-height:52px;font-size:17px;background:var(--azul);color:var(--blanco)}
+.donde .botones{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.donde [hidden]{display:none!important}
 .donde .otra{margin:14px 0 0;color:var(--tinta-3);font-size:15px}
 .donde .otra a{color:var(--azul-3);text-underline-offset:3px}
 .nota{margin:30px 0 0;color:var(--tinta-2);font-size:17px;max-width:70ch}
@@ -613,12 +615,12 @@ section.hero{padding-block:0}
       <div class="min0">
         <a class="ultimo" href="#actualizaciones"><b>Nuevo</b><span>La barra se actualiza sola de verdad · compu 106.45</span></a>
         <h1><span>FRIDAY</span><span>vive en</span><span>tu casa.</span></h1>
-        <p class="bajada">Una inteligencia artificial que te escucha, te habla y hace cosas de verdad, en la compu y en el celu. Gratis, hecha en Argentina por BufaLabs. Ya va por la versión <span data-ver>106.16</span> y se actualiza sola.</p>
+        <p class="bajada">Una inteligencia artificial que te escucha, te habla y hace cosas de verdad, en la compu y en el celu. Gratis, hecha en Argentina por BufaLabs. Ya va por la versión <span data-ver>107.34</span> y se actualiza sola.</p>
         <div class="ctas"><a class="btn si" href="#instalar">Instalala gratis</a><a class="btn no" href="#probala">Hablale ahora</a></div>
         <p class="regalo" id="regalo" hidden>Te la pasó alguien que ya la usa. Es gratis: probala acá mismo o instalala.</p>
       </div>
       <div class="ella">
-        <div class="ellabar"><p class="estado"><i aria-hidden="true"></i>En línea, versión <span data-ver>106.16</span></p><p class="toca" aria-hidden="true">Tocale la cara: <b id="expN">contenta</b></p></div>
+        <div class="ellabar"><p class="estado"><i aria-hidden="true"></i>En línea, versión <span data-ver>107.34</span></p><p class="toca" aria-hidden="true">Tocale la cara: <b id="expN">contenta</b></p></div>
         <button id="cara" class="cara" type="button" aria-label="La cara de FRIDAY. Tocala para cambiarle la expresión."></button>
         <div class="globo" id="globo" aria-live="polite"><q id="gQ">Friday, mirá mi pantalla</q><p id="gR">Veo que el Word se trabó. ¿Lo cierro y lo abro de nuevo?</p></div>
       </div>
@@ -1141,10 +1143,10 @@ section.hero{padding-block:0}
       <p class="intro">Empezá por la compu, con Windows, Mac o Linux. Después entrá con la misma cuenta de BufaLabs en el celu: se conectan solos.</p>
       <div class="donde">
         <article data-sis="windows"><span class="tuyat">Para esta compu</span><h3>La compu, con Windows</h3><p class="para">Windows 10 u 11</p>
-          <ol><li><b>Descargá FRIDAY-Setup</b> y abrilo. Si Windows dice que «protegió su PC», tocá <b>Más información</b> y <b>Ejecutar de todas formas</b>.</li><li>Tocá <b>Instalar</b>. No pide administrador: crea los íconos y queda en <b>Aplicaciones instaladas</b>, como cualquier programa.</li><li>Seguí el tutorial y empezá a hablarle. <b>No hace falta ninguna llave</b>.</li><li>Listo: de ahí en adelante <b>se actualiza sola</b>.</li></ol>
-          <a class="btn" href="descargas/FRIDAY-Setup.exe" download>Descargar para Windows</a>
-          <p class="peso" data-peso="descargas/FRIDAY-Setup.exe"></p>
-          <p class="otra">¿Sin instalar nada? Bajá la <a href="descargas/FRIDAY.zip" download>versión portátil (.zip)</a>, descomprimila y abrí FRIDAY.exe.</p></article>
+          <ol><li><b>Descargá FRIDAY</b> y abrila. Si Windows dice que «protegió su PC», tocá <b>Más información</b> y <b>Ejecutar de todas formas</b>.</li><li>Te ofrece <b>instalarse</b>: decile que sí. No pide administrador y queda en el menú Inicio, como cualquier programa.</li><li>Empezá a hablarle. <b>No hace falta ninguna llave</b>.</li><li>Listo: de ahí en adelante <b>se actualiza sola</b>.</li></ol>
+          <div class="botones"><a class="btn" href="descargas/FRIDAY-nueva.exe" download>Descargar FRIDAY</a> <a class="btn sec tienda" href="https://apps.microsoft.com/detail/9NJ58WXZDZJG?mode=direct" target="_blank" rel="noopener" hidden>Bajarla de Microsoft Store</a></div>
+          <p class="peso" data-peso="descargas/FRIDAY-nueva.exe"></p>
+          <p class="otra tienda" hidden>Desde la <b>Microsoft Store</b> se instala sin el cartel de «protegió su PC», y también se actualiza sola.</p></article>
         <article data-sis="linux"><span class="tuyat">Para esta compu</span><h3>La compu, con Linux</h3><p class="para">Ubuntu, Mint, Debian, Fedora, Arch y parecidas (64 bits)</p>
           <ol><li>Abrí la <b>terminal</b> (Ctrl + Alt + T).</li><li>Pegá esta línea y apretá Enter: <code class="cmd">curl -fsSL https://bufalabs-arg.github.io/linux/instalar.sh | sh</code> No pide contraseña.</li><li>Queda en el <b>menú de aplicaciones</b> y arranca sola. Se abre en Chrome, Chromium, Edge o Brave.</li><li>Hace lo mismo que en Windows y <b>se actualiza sola</b>.</li></ol>
           <a class="btn" href="/linux/">Ver cómo, paso a paso</a>
@@ -1186,7 +1188,7 @@ section.hero{padding-block:0}
 <footer>
   <div class="pie"><div class="wrap pgrid">
     <a class="logo" href="#inicio" data-ir="inicio" aria-label="BufaLabs, inicio"><img decoding="async" src="img/bufalabs-logo.svg" width="1623" height="512" loading="lazy" alt="BufaLabs: tecnología, inteligencia artificial"></a>
-    <div class="min0"><p>Un laboratorio chico en Argentina. Hacemos a FRIDAY, una inteligencia artificial para la casa y para vos.</p><p class="opina"><a href="https://g.page/r/CTKDgQ2Ny99xEBM/review" target="_blank" rel="noopener">Contanos qué te pareció en Google</a></p><p class="vers">FRIDAY v<span data-ver>106.16</span>, Móvil 6.0, Casa 6.8 (beta) y Tele 1.1. © 2026 BufaLabs</p><p class="redes"><a href="https://www.youtube.com/@Bufalabs-arg" rel="me noopener" target="_blank">YouTube</a><a href="https://www.instagram.com/bufalabs/" rel="me noopener" target="_blank">Instagram</a><a href="https://x.com/Bufalabs" rel="me noopener" target="_blank">X</a></p><p class="vers"><a href="/novedades/" style="color:inherit">Novedades</a> · <a href="/tutoriales/" style="color:inherit">Tutoriales</a> · <a href="/diferencias/" style="color:inherit">¿En qué se diferencia?</a> · <a href="/jugar/" style="color:inherit">Jugá con FRIDAY</a> · <a href="/en/" hreflang="en" lang="en" style="color:inherit">English</a></p></div>
+    <div class="min0"><p>Un laboratorio chico en Argentina. Hacemos a FRIDAY, una inteligencia artificial para la casa y para vos.</p><p class="opina"><a href="https://g.page/r/CTKDgQ2Ny99xEBM/review" target="_blank" rel="noopener">Contanos qué te pareció en Google</a></p><p class="vers">FRIDAY v<span data-ver>107.34</span>, Móvil 6.0, Casa 6.8 (beta) y Tele 1.1. © 2026 BufaLabs</p><p class="redes"><a href="https://www.youtube.com/@Bufalabs-arg" rel="me noopener" target="_blank">YouTube</a><a href="https://www.instagram.com/bufalabs/" rel="me noopener" target="_blank">Instagram</a><a href="https://x.com/Bufalabs" rel="me noopener" target="_blank">X</a></p><p class="vers"><a href="/novedades/" style="color:inherit">Novedades</a> · <a href="/tutoriales/" style="color:inherit">Tutoriales</a> · <a href="/diferencias/" style="color:inherit">¿En qué se diferencia?</a> · <a href="/jugar/" style="color:inherit">Jugá con FRIDAY</a> · <a href="/en/" hreflang="en" lang="en" style="color:inherit">English</a></p></div>
   </div></div>
 </footer>
 
@@ -1333,6 +1335,7 @@ fetch('actualizaciones/friday.json',{cache:'no-store'}).then(r=>r.ok?r.json():nu
   const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m.datos), c=>c.charCodeAt(0))));
   const v=parseInt(d.version,10), full=d.completa||d.version; if(!(v>0)) return;
   document.querySelectorAll('[data-ver]').forEach(e=>e.textContent=full);
+  document.querySelectorAll('[data-peso]').forEach(e=>{ e.textContent=e.textContent.replace(/^Versión [^·]+·/, 'Versión '+full+' ·'); });   // si el peso llegó antes que el número
   if(v!==VER){ VER=v; document.querySelectorAll('[data-vergrande]').forEach(e=>e.textContent=String(v)); pintarPuntos(); }
 }).catch(()=>{});
 
@@ -1349,6 +1352,11 @@ document.querySelectorAll('.filtros [data-f]').forEach(b=>b.addEventListener('cl
   const sis=/Windows/.test(ua)?'windows':/Android/.test(ua)?(/Mobile/.test(ua)?'celu':'tablet'):/iPhone|iPod/.test(ua)?'celu':(/iPad/.test(ua)||(/Macintosh/.test(ua)&&touch))?'tablet':/Macintosh|Mac OS X/.test(ua)?'mac':/Linux|X11|CrOS/.test(ua)?'linux':'';
   const a=sis && document.querySelector(`.donde [data-sis="${sis}"]`); if(a) a.classList.add('tuya');
 })();
+// ---- Instalala: el botón de la Microsoft Store aparece solo cuando Microsoft ya la aprobó
+// (actualizaciones/tienda.json lo pone en true un workflow que mira el catálogo de la Store).
+fetch('actualizaciones/tienda.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+  if(j && j.publicada) document.querySelectorAll('.tienda[hidden]').forEach(e=>e.hidden=false);
+}).catch(()=>{});
 // ---- Instalala: cuánto pesa cada descarga
 document.querySelectorAll('[data-peso]').forEach(e=>{
   fetch(e.dataset.peso,{method:'HEAD',cache:'no-store'}).then(r=>{ const b=+r.headers.get('content-length'); if(r.ok && b>0){ const m=b/1048576; e.textContent=`Versión ${document.querySelector('[data-ver]').textContent} · ${(m<10?m.toFixed(1):Math.round(m)).toString().replace('.',',')} MB`; } }).catch(()=>{});
