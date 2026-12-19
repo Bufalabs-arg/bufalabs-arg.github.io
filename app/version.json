@@ -1,11 +1,11 @@
 {
- "version": "7.4",
- "titulo": "Para todas las edades",
+ "version": "7.5",
+ "titulo": "Informes completos",
  "items": [
   {
-   "icono": "🧡",
-   "titulo": "Para todas las edades",
-   "texto": "Si me tratás mal me sigo enojando, pero ya no digo palabrotas sexuales: así me puede usar cualquiera."
+   "icono": "🧾",
+   "titulo": "Los informes llegan completos",
+   "texto": "Cuando me pedís avisarle a BufaLabs de un problema, ahora va con lo que sé de mí (versión y errores), sin tus charlas ni tus datos."
   }
  ]
 }

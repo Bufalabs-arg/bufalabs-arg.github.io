@@ -2778,9 +2778,9 @@ const SIESTA = (() => {
 
 <script>
 'use strict';
-const VERSION='7.4';
+const VERSION='7.5';
 // Lo nuevo de esta versión: lo muestra la mini presentación y, publicado en version.json, el aviso de actualización
-const NOVEDADES_M={"version": "7.4", "titulo": "Para todas las edades", "items": [{"icono": "🧡", "titulo": "Para todas las edades", "texto": "Si me tratás mal me sigo enojando, pero ya no digo palabrotas sexuales: así me puede usar cualquiera."}]};
+const NOVEDADES_M={"version": "7.5", "titulo": "Informes completos", "items": [{"icono": "🧾", "titulo": "Los informes llegan completos", "texto": "Cuando me pedís avisarle a BufaLabs de un problema, ahora va con lo que sé de mí (versión y errores), sin tus charlas ni tus datos."}]};
 const PANEL=!!window.__PANEL;   // panel.html: la tablet de la casa (todo por voz)
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fm.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
@@ -5033,7 +5033,13 @@ var BLMSJ=(()=>{
     if(cuantasHoy()>=8) return {ok:false, por:'cupo'};
     tipo=TIPOS[tipo] ? tipo : tipoDe(texto);
     let ok=false;
-    try{ const r=await A.servidor('/informe', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({app:A.app, version:A.version(), texto:TIPOS[tipo]+' (de un usuario): '+texto})}); ok=!!(r && r.ok); }catch(e){}
+    // 19/12: si es un problema, va con lo que FRIDAY sabe de sí misma (versión, errores, cerebros, oído),
+    // sin charlas ni datos. Antes llegaba solo la frase («Informe de error de FRIDAY 107.38») y en
+    // el mando no había nada para arreglar.
+    let diag='';
+    if(tipo==='problema'){ try{ const I=(typeof BUFIA!=='undefined' && BUFIA.informe) || null;
+      if(I) diag='\n\n— Lo que FRIDAY sabe de sí misma (sin charlas ni datos) —\n'+I(A.app, A.version(), (typeof informeExtra==='function' ? informeExtra() : '')).slice(0, 2300); }catch(e){} }
+    try{ const r=await A.servidor('/informe', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({app:A.app, version:A.version(), texto:TIPOS[tipo]+' (de un usuario): '+texto+diag})}); ok=!!(r && r.ok); }catch(e){}
     if(CORREO){ try{ await fetch(CORREO, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({friday:'bufalabs-1', tipo, texto, app:A.app, version:A.version(), quien:A.id()})}); ok=true; }catch(e){} }
     if(ok){ A.set('blMsjCuenta', {d:hoy(), n:cuantasHoy()+1}); const l=A.get('blMsjMios',[]) || []; l.push({at:Date.now(), tipo, texto}); A.set('blMsjMios', l.slice(-30)); }
     return {ok, tipo, por:ok?'':'red'};
