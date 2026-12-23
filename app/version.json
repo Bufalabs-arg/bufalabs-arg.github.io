@@ -1,11 +1,11 @@
 {
- "version": "7.5",
- "titulo": "Informes completos",
+ "version": "7.6",
+ "titulo": "Hablo más como persona",
  "items": [
   {
-   "icono": "🧾",
-   "titulo": "Los informes llegan completos",
-   "texto": "Cuando me pedís avisarle a BufaLabs de un problema, ahora va con lo que sé de mí (versión y errores), sin tus charlas ni tus datos."
+   "icono": "💬",
+   "titulo": "Menos bot",
+   "texto": "Se terminaron los «todos los sistemas funcionando» y los «¿en qué te ayudo?» de siempre. Te saludo y te contesto como cualquiera."
   }
  ]
 }

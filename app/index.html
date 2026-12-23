@@ -1999,7 +1999,7 @@ html.fx-mark42 body{background-image:radial-gradient(ellipse at 50% 120%,rgba(18
     const fin = (cancelada) => { clearInterval(F.ad); F.ad = null; d.remove(); document.body.classList.remove('fx-tiembla');
       if (cancelada) { logro('cancelar'); F.decir('Autodestrucción cancelada. Por esta vez.'); return; }
       const fl = document.createElement('div'); fl.className = 'fx-flash'; document.body.appendChild(fl); setTimeout(() => fl.remove(), 1200);
-      setTimeout(() => { confeti(220); logro('autodestruccion'); F.decir('Era joda, jefe. Acá sigo, con todos los sistemas en línea.'); }, 500); };
+      setTimeout(() => { confeti(220); logro('autodestruccion'); F.decir('Era joda, jefe. Acá sigo, no te vas a librar tan fácil.'); }, 500); };
     d.querySelector('button').onclick = () => fin(true); F.cancelarAd = () => fin(true);
     F.ad = setInterval(() => { n--; bip(n <= 3 ? 1320 : 880, n <= 3 ? .25 : .12); vibra(n <= 3 ? 120 : 40);
       if (n <= 0) { fin(false); return; } if (n === 3) document.body.classList.add('fx-tiembla'); const e = d.querySelector('.n'); e.textContent = n; e.classList.remove('fx-pum'); void e.offsetWidth; e.classList.add('fx-pum'); }, 1000);
@@ -2778,9 +2778,9 @@ const SIESTA = (() => {
 
 <script>
 'use strict';
-const VERSION='7.5';
+const VERSION='7.6';
 // Lo nuevo de esta versión: lo muestra la mini presentación y, publicado en version.json, el aviso de actualización
-const NOVEDADES_M={"version": "7.5", "titulo": "Informes completos", "items": [{"icono": "🧾", "titulo": "Los informes llegan completos", "texto": "Cuando me pedís avisarle a BufaLabs de un problema, ahora va con lo que sé de mí (versión y errores), sin tus charlas ni tus datos."}]};
+const NOVEDADES_M={"version": "7.6", "titulo": "Hablo más como persona", "items": [{"icono": "💬", "titulo": "Menos bot", "texto": "Se terminaron los «todos los sistemas funcionando» y los «¿en qué te ayudo?» de siempre. Te saludo y te contesto como cualquiera."}]};
 const PANEL=!!window.__PANEL;   // panel.html: la tablet de la casa (todo por voz)
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fm.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
@@ -3952,7 +3952,7 @@ async function bufiaDespues(pregunta, respuesta, conHerramientas){
   try{ const tipo=BUFIA.tipo(pregunta);
     if(S.bufiaRevisar!==false && tipo==='pensar' && Date.now()-bufiaRevAt>60000){
       bufiaRevAt=Date.now(); const c=await BUFIA.consejo(pregunta, respuesta, claves);
-      if(c && !busy){ const t='Lo consulté con otro cerebro y agrego: '+c; bubble('fr', t); say(t); pushHistory({role:'assistant', content:t}); }
+      if(c && !busy){ const t='Pensándolo un poco más: '+c; bubble('fr', t); say(t); pushHistory({role:'assistant', content:t}); }
     }
     else if(S.bufiaRevisar!==false && !conHerramientas && (tipo==='dificil'||tipo==='pensar') && Date.now()-bufiaRevAt>60000){
       bufiaRevAt=Date.now(); const c=await BUFIA.revisar(pregunta, respuesta, claves);
@@ -5793,7 +5793,7 @@ $('su3').onclick=async()=>{ $('setup').classList.remove('on'); unlockAudio(); aw
 function greet(){
   const h=new Date().getHours(), sal=h<6?'Buenas noches':h<13?'Buen día':h<20?'Buenas tardes':'Buenas noches';
   const w=weather?` Afuera hay ${weather.temp} grados.`:'';
-  const t=`${sal}${trato()?', '+trato():''}.${w} ¿En qué te ayudo?`;
+  const t=`${sal}${trato()?', '+trato():''}.${w} ${['¿Cómo venís?','¿Qué contás?','¿En qué andás?','¿Todo bien?'][Math.floor(Math.random()*4)]}`;
   bubble('fr', t); say(t);
 }
 

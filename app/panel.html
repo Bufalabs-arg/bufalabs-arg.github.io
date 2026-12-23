@@ -3092,7 +3092,7 @@ Si hay algo, respondé UNA o dos frases cortas, hablándole directo, como lo dir
 // ================================================================ FRIDAY Casa: la tablet de la casa
 // App propia (no necesita la compu). Con la compu prendida suma lo que la compu sabe (avisos, lo que suena),
 // y si no armaste el servicio de Cloudflare, las luces van por la compu.
-const VERSION='8.9';
+const VERSION='9.0';
 // ================================================================ FRIDAY EN LA XBOX (Casa 8.5)
 // Pedro (15/12): «creemos una app de FRIDAY para Xbox One S». Elegimos la página en Edge: anda en el
 // modo normal de la consola (no hace falta el modo desarrollador, que no deja jugar) y se ancla al
@@ -4099,7 +4099,7 @@ async function speakNext(){
   speakLocal(it, ep);
 }
 const SILENCIO='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
-const ACKS=['¿Sí?','Decime.','¿Qué necesitás?','Te escucho.'];
+const ACKS=['¿Sí?','Decime.','Contame.','Te escucho.'];
 // el reproductor de la voz: uno solo, "habilitado" con el primer toque (así Android lo deja sonar siempre)
 function voiceEl(){ if(!tts.el){ tts.el=new Audio(); tts.el.preload='auto'; } return tts.el; }
 // para parlantes chicos: la voz pasa por un compresor y sale más fuerte y más clara (solo si el audio ya está andando)
@@ -4426,7 +4426,7 @@ const SIESTA = (() => {
 
 SIESTA.iniciar({ servidor: SERVIDOR_BUFALABS,
   alDormir: ()=>{ try{ stopTalk(); }catch(e){} },
-  alDespertar: ()=>{ try{ say('¡Ya me desperté! Todos los sistemas en línea.'); }catch(e){} },
+  alDespertar: ()=>{ try{ say('Ya me desperté. ¿Qué me perdí?'); }catch(e){} },
   alMensaje: m=>{ if(m.app && m.app!=='todas' && m.app!=='casa') return; if(LS.get('blMsj','')===m.id) return; LS.set('blMsj', m.id); try{ say('Mensaje de BufaLabs: '+m.texto); }catch(e){} } });
 // ================================================================ Más persona (celu 5.6 y tablet 6.4): lo mismo que FRIDAY 106 de la compu, adaptado
 // Si el cerebro se cae se anota lo que pediste y lo hace cuando vuelve (lo delicado lo pregunta) · «deshacé eso» ·
@@ -7357,7 +7357,7 @@ function quienSoy(text, nf){
   const f=FAM(); const n=f.miembros.find(x=>norm(x)===m[1]) || (m[1].length>2 ? m[1].charAt(0).toUpperCase()+m[1].slice(1) : null); if(!n) return false;
   quien.cur=n; quien.curAt=Date.now(); quien.via='dicho'; if(quien.voz && Date.now()-quien.voz.at<15000) vozAprende(n, quien.voz.f);
   const t=tareasDe(n);
-  sayFast(text, `¡Hola, ${n}!${t.length?` Hoy te toca ${listaY(t.map(x=>x.t.toLowerCase()))}.`:''} ¿En qué te ayudo?`, 'happy'); return true;
+  sayFast(text, `¡Hola, ${n}!${t.length?` Hoy te toca ${listaY(t.map(x=>x.t.toLowerCase()))}.`:''} ¿Cómo venís?`, 'happy'); return true;
 }
 // "siempre": saluda a cada uno cuando llega (una vez cada unas horas)
 async function quienRonda(){
@@ -7785,15 +7785,15 @@ function saludoFast(text, nf){
   if(hola){
     const como=/como|todo bien|que tal|que onda|que haces/.test(n);
     let r = /buen dia|buenos dias/.test(n) && h>=13 ? `¡Buen día${yo}! Aunque ya es ${h<20?'la tarde':'de noche'}.` : pick([`¡Hola${yo}!`, `¡Buenas${yo}!`, `¡Hola${yo}! Qué bueno escucharte.`]);
-    if(como) r+=' '+pick(['Todo en orden por acá: todos los sistemas funcionando.','Acá ando, con todos los sistemas al cien.','Muy bien, gracias por preguntar.'])+' '+pick(['¿Y vos, cómo andás?','¿En qué te ayudo?']);
-    else { r+=' '+pick(['¿En qué te ayudo?','¿Qué necesitás?','Decime.']); const ex=pendienteCorto(); if(ex) r+=' '+ex; }
+    if(como) r+=' '+pick(['Bien, acá, tranqui.','Todo bien, un día normal.','Bien, un poco aburrida hasta que apareciste.','Muy bien, la verdad.'])+' '+pick(['¿Y vos?','¿Vos cómo andás?','¿Vos, todo bien?']);
+    else { r+=' '+pick(['¿Qué contás?','¿Cómo venís?','¿En qué andás?']); const ex=pendienteCorto(); if(ex) r+=' '+ex; }
     Ear.convoUntil=Date.now()+15000; sayFast(text, r, 'happy'); return true; }
   if(/^(muchas |mil |genial |buenisimo |perfecto |joya )?gracias( genia| crack| friday)?$|^(sos (una )?(genia|genial|lo mas)|te quiero|que buena|bien ahi|joya|genial)$/.test(n)){
     sayFast(text, pick([`¡De nada${yo}!`,'Para eso estoy.','Un placer.','¡Cuando quieras!']), 'happy'); return true; }
   if(/^(chau|chao|nos vemos|hasta luego|hasta mañana|me voy|me tengo que ir|adios|me fui|me voy a trabajar|me voy al colegio)$/.test(n)){
     ofrecer('me voy', ()=>protoRun('me voy'));
     sayFast(text, `¡Chau${yo}! ¿Activo el protocolo «me voy»? Apago las luces y quedo de guardia.`, 'happy'); Ear.convoUntil=Date.now()+20000; return true; }
-  if(/^(estas( ahi)?|me escuchas|me oiste|hola estas)$/.test(n)){ sayFast(text, pick(['Siempre.','Acá estoy.','Para servirte.'])+' ¿Qué necesitás?', 'happy'); Ear.convoUntil=Date.now()+15000; return true; }
+  if(/^(estas( ahi)?|me escuchas|me oiste|hola estas)$/.test(n)){ sayFast(text, pick(['Sí, acá estoy. Decime.','Acá, contame.','Te escucho.','Siempre.']), 'happy'); Ear.convoUntil=Date.now()+15000; return true; }
   return false; }
 
 // ---------------------------------------------------------------- protocolos: una frase y se mueve toda la casa
