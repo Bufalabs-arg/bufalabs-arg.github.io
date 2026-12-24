@@ -40,7 +40,8 @@
   </ul>
 
   <h2>Cuando le hablás</h2>
-  <p>Si usás el micrófono, el audio de lo que decís se manda al servidor de BufaLabs, que lo pasa a un servicio que lo convierte en texto (Groq o la inteligencia artificial de Cloudflare). Para contestarte, el texto de la charla se manda a un servicio de inteligencia artificial (Groq, Google Gemini o Cloudflare). Si pusiste tu propia llave de Gemini, eso va directo de tu aparato a Google.</p>
+  <p>En la compu, y en el celu con manos libres, FRIDAY reconoce su nombre en tu propio aparato: buena parte de lo que se dice cerca y no la nombra se descarta ahí mismo. Cuando duda, y cada tanto para revisar que no se haya equivocado, manda ese pedacito a transcribir. En la compu lo podés apagar en Ajustes.</p>
+  <p>Cuando la llamás, el audio de lo que decís se manda al servidor de BufaLabs, que lo pasa a un servicio que lo convierte en texto (Groq o la inteligencia artificial de Cloudflare). Para contestarte, el texto de la charla se manda a un servicio de inteligencia artificial (Groq, Google Gemini o Cloudflare). Si pusiste tu propia llave de Gemini, eso va directo de tu aparato a Google.</p>
   <p>Esos servicios tienen sus propias políticas: <a href="https://groq.com/privacy-policy/">Groq</a>, <a href="https://policies.google.com/privacy">Google</a> y <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.</p>
 
   <h2>Qué guarda el servidor de BufaLabs</h2>
@@ -60,13 +61,25 @@
     <li><b>Los mensajes de las apps</b> (WhatsApp, Discord…) que muestra la barra de arriba: se leen en tu compu para mostrártelos y no se mandan ni se guardan en ningún lado. Se pueden apagar.</li>
   </ul>
 
-  <h2>Google, la música y la casa</h2>
-  <p>Si conectás tu agenda, tu Gmail, las luces o la tele, FRIDAY usa esa conexión solo para lo que le pedís, y la podés desconectar cuando quieras.</p>
+  <h2>Tu agenda y tu mail de Google</h2>
+  <ul>
+    <li>Es opcional. Si conectás la <b>agenda</b>, FRIDAY puede ver, anotar, mover y borrar eventos. Si además conectás el <b>Gmail</b>, solo puede leer: nunca manda ni borra mails.</li>
+    <li>El permiso queda guardado en tu compu. A BufaLabs no le llega ni tu clave de Google ni ese permiso.</li>
+    <li>Cuando le preguntás por tu día, o para avisarte de algo, el texto de esos eventos (o de ese mail) se manda al servicio de inteligencia artificial que arma la respuesta: Groq, Cloudflare o Google Gemini. En su versión gratis, Google puede usar lo que recibe Gemini para mejorar sus productos.</li>
+    <li>No lo usamos para publicidad, no lo vendemos y no lo guardamos en nuestro servidor.</li>
+    <li>Lo desconectás cuando quieras desde <a href="https://myaccount.google.com/connections">tu cuenta de Google</a>.</li>
+  </ul>
+
+  <h2>La música y la casa</h2>
+  <p>Si conectás la música, las luces o la tele, FRIDAY usa esa conexión solo para lo que le pedís, y la podés desconectar cuando quieras.</p>
+
+  <h2>Con qué reconoce «Friday»</h2>
+  <p>Para reconocer su nombre en tu aparato, FRIDAY usa el modelo <i>speech_embedding</i> de Google, preparado por el proyecto openWakeWord, bajo la <a href="https://www.apache.org/licenses/LICENSE-2.0">licencia Apache 2.0</a>. Está adaptado y lleva encima una red propia de BufaLabs.</p>
 
   <h2>Cambios y dudas</h2>
   <p>Si esto cambia, lo actualizamos en esta misma página con la fecha de abajo. Si tenés dudas, entrá a <a href="/ayuda/">Ayuda</a> o pedíselo a FRIDAY directamente.</p>
 
-  <p class="fecha">Última actualización: 15 de diciembre de 2026 · BufaLabs, Argentina.</p>
+  <p class="fecha">Última actualización: 24 de diciembre de 2026 · BufaLabs, Argentina.</p>
 </main>
 </body>
 </html>
