@@ -607,7 +607,7 @@ async function versiones(){
   if(Date.now()-versYa<120000) return; versYa=Date.now();
   $('vers').innerHTML='<p class="vacio">Mirando…</p>';
   const dec=t=>{ try{ return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0)))); }catch(e){ return null; } };
-  const [pc, celu]=await Promise.all([ fetch('/actualizaciones/friday.json',{cache:'no-store'}).then(r=>r.json()).then(j=>dec(j.datos)).catch(()=>null),
+  const [pc, celu]=await Promise.all([ fetch('/actualizaciones/friday-nueva.json',{cache:'no-store'}).then(r=>r.json()).then(j=>dec(j.datos)).catch(()=>null),
     fetch('https://pedropiratita134.github.io/FRIDAY/version.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null) ]);
   const casa=Array.isArray(novs)?novs.find(x=>x.app==='casa'):null;
   $('vers').innerHTML=[['Compu', pc&&(pc.completa||pc.version), pc&&pc.titulo, pc&&pc.fecha],['Celu', celu&&celu.version, celu&&celu.titulo, ''],['Tablet (beta)', casa&&casa.version.replace('Casa ',''), casa&&casa.titulo, casa&&casa.fecha]]
