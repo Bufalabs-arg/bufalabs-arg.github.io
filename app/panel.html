@@ -1564,6 +1564,23 @@ var PENSAR=(()=>{
 
 <script>
 // Gemini: la llave va en el encabezado x-goog-api-key (las nuevas «AQ.» no andan en la dirección; las viejas «AIza» andan igual)
+// LO DE TU AGENDA NO VA A GEMINI (compu 107.55 · celu 8.0 · tablet 9.2)
+// Si conectaste la agenda con el botón de FRIDAY, lo que dicen tus eventos solo lo ven Groq o Cloudflare,
+// que no entrenan con eso. A Gemini gratis (y a los cerebros extra) les llega tapado.
+window.SIN_GEMINI=(function(){ const K='friday:sinGemini'; let L=[], re=null; try{ L=JSON.parse(localStorage.getItem(K)||'[]')||[]; }catch(e){}
+  const esc=t=>JSON.stringify(t).slice(1,-1).replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');
+  const arma=()=>{ const l=L.slice().sort((a,b)=>b.length-a.length).map(esc); re=null; if(l.length) try{ re=new RegExp('(?<=\\\\[nrt]|[^\\p{L}\\p{N}+/=\\\\]|^)(?:'+l.join('|')+')(?![\\p{L}\\p{N}+/=])','gu'); }catch(e){ re=new RegExp('(?:'+l.join('|')+')','gu'); } };
+  arma();
+  return {
+    suma(a){ let n=0; for(let t of a||[]){ t=String(t||'').trim(); if(t.length<4 || L.includes(t)) continue; L.push(t); n++; } if(!n) return; L=L.slice(-240); arma(); try{ localStorage.setItem(K, JSON.stringify(L)); }catch(e){} },
+    hay(s){ if(!re) return false; re.lastIndex=0; return re.test(s); },
+    tapa(s){ if(re) re.lastIndex=0; return re ? s.replace(re,'(algo de su agenda, que acá no se puede ver)') : s; },
+    olvida(){ L=[]; re=null; try{ localStorage.removeItem(K); }catch(e){} },
+    // qué hacer con un pedido que sale: devuelve [dirección, cuerpo]
+    mira(s,b){ if(!re || typeof b!=='string') return [s,b];
+      if(/generativelanguage\.googleapis\.com|api\.mistral\.ai|openrouter\.ai|\/api\/ia(\b|$)/.test(s)) return [s,this.tapa(b)];
+      if(/workers\.dev\/openai\/v1\/chat/.test(s) && this.hay(b)) return /"image_url"/.test(b) ? [s,this.tapa(b)] : [s+(s.includes('?')?'&':'?')+'sg=1', b];   // las fotos las mira Gemini
+      return [s,b]; } }; })();
 (function(){ if(window.__gemHdr) return; window.__gemHdr=1; const f0=window.fetch.bind(window);
   window.fetch=function(u, o){
     try{ const s=typeof u==='string' ? u : (u && u.url) || '';
@@ -1572,7 +1589,9 @@ var PENSAR=(()=>{
         o=Object.assign({}, o||{}); const h=new Headers(o.headers||(u&&u.headers)||{}); h.set('x-goog-api-key', k); o.headers=h;
         if(typeof u!=='string' && u && u.method && !o.method) o.method=u.method;
         u=url.toString();
-      } }catch(e){}
+      }
+      if(o && typeof o.body==='string'){ const q=SIN_GEMINI.mira(typeof u==='string'?u:s, o.body); if(q[1]!==o.body) o=Object.assign({}, o, {body:q[1]}); if(typeof u==='string') u=q[0]; }
+    }catch(e){}
     return f0(u, o);
   }; })();
 </script>
@@ -3114,7 +3133,7 @@ Si hay algo, respondé UNA o dos frases cortas, hablándole directo, como lo dir
 // ================================================================ FRIDAY Casa: la tablet de la casa
 // App propia (no necesita la compu). Con la compu prendida suma lo que la compu sabe (avisos, lo que suena),
 // y si no armaste el servicio de Cloudflare, las luces van por la compu.
-const VERSION='9.1';
+const VERSION='9.2';
 // ================================================================ FRIDAY EN LA XBOX (Casa 8.5)
 // Pedro (15/12): «creemos una app de FRIDAY para Xbox One S». Elegimos la página en Edge: anda en el
 // modo normal de la consola (no hace falta el modo desarrollador, que no deja jugar) y se ancla al
@@ -6750,7 +6769,7 @@ function syncApply(changes){
     else if(c.id==='c:cfg' || c.id==='c:cfgM'){ const was=S.city; for(const f of ['name','city','lat','lon']) if(v[f] && !S['own_'+f]) S[f]=v[f]; saveS(); if(was!==S.city) getWeather(true); ch=true; }
     else if(c.id==='c:np'){ pcInfo.np=v; ch=true; }
     else if(c.id==='c:pc'){ pcInfo.casa=v.casa||null; if(!workerOn()) casaLoad(); ch=true; }
-    else if(c.id==='a:agenda'){ pcInfo.agenda=v; if(!googleOn()) agendaLoad(); ch=true; }
+    else if(c.id==='a:agenda'){ pcInfo.agenda=v; if(v && v.sg) SIN_GEMINI.suma([].concat(...(v.ev||[]).map(e=>[e.t,e.l]))); if(!googleOn()) agendaLoad(); ch=true; }
     else if(c.id==='k:cumples'){ pcInfo.cumples=v.l||[]; ch=true; }
   }
   LS.set('pcInfo',pcInfo);

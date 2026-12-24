@@ -1,7 +1,12 @@
 {
- "version": "7.9",
- "titulo": "Mejor oído, y nos conocemos distinto",
+ "version": "8.0",
+ "titulo": "La agenda, más cerca",
  "items": [
+  {
+   "icono": "📅",
+   "titulo": "Tu agenda en un toque",
+   "texto": "En la compu ahora se conecta con un botón, y si están vinculadas la ves también acá."
+  },
   {
    "icono": "👂",
    "titulo": "Te reconozco acá mismo",
@@ -11,11 +16,6 @@
    "icono": "👋",
    "titulo": "Empezar es más fácil",
    "texto": "Si es tu primera vez, te pregunto el nombre y arrancamos. La cuenta la podés crear después."
-  },
-  {
-   "icono": "🎄",
-   "titulo": "Me puse el gorrito",
-   "texto": "Hoy a las 12, y el 31 también, hacemos la cuenta regresiva con fuegos. Preguntame «¿qué me falta para esta noche?» o pedime un mensaje para la familia. Si no va con vos, decime «sacá lo de Navidad»."
   }
  ]
 }

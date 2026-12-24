@@ -1325,6 +1325,23 @@ var PENSAR=(()=>{
 <body>
 <script>
 // Gemini: la llave va en el encabezado x-goog-api-key (las nuevas «AQ.» no andan en la dirección; las viejas «AIza» andan igual)
+// LO DE TU AGENDA NO VA A GEMINI (compu 107.55 · celu 8.0 · tablet 9.2)
+// Si conectaste la agenda con el botón de FRIDAY, lo que dicen tus eventos solo lo ven Groq o Cloudflare,
+// que no entrenan con eso. A Gemini gratis (y a los cerebros extra) les llega tapado.
+window.SIN_GEMINI=(function(){ const K='friday:sinGemini'; let L=[], re=null; try{ L=JSON.parse(localStorage.getItem(K)||'[]')||[]; }catch(e){}
+  const esc=t=>JSON.stringify(t).slice(1,-1).replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');
+  const arma=()=>{ const l=L.slice().sort((a,b)=>b.length-a.length).map(esc); re=null; if(l.length) try{ re=new RegExp('(?<=\\\\[nrt]|[^\\p{L}\\p{N}+/=\\\\]|^)(?:'+l.join('|')+')(?![\\p{L}\\p{N}+/=])','gu'); }catch(e){ re=new RegExp('(?:'+l.join('|')+')','gu'); } };
+  arma();
+  return {
+    suma(a){ let n=0; for(let t of a||[]){ t=String(t||'').trim(); if(t.length<4 || L.includes(t)) continue; L.push(t); n++; } if(!n) return; L=L.slice(-240); arma(); try{ localStorage.setItem(K, JSON.stringify(L)); }catch(e){} },
+    hay(s){ if(!re) return false; re.lastIndex=0; return re.test(s); },
+    tapa(s){ if(re) re.lastIndex=0; return re ? s.replace(re,'(algo de su agenda, que acá no se puede ver)') : s; },
+    olvida(){ L=[]; re=null; try{ localStorage.removeItem(K); }catch(e){} },
+    // qué hacer con un pedido que sale: devuelve [dirección, cuerpo]
+    mira(s,b){ if(!re || typeof b!=='string') return [s,b];
+      if(/generativelanguage\.googleapis\.com|api\.mistral\.ai|openrouter\.ai|\/api\/ia(\b|$)/.test(s)) return [s,this.tapa(b)];
+      if(/workers\.dev\/openai\/v1\/chat/.test(s) && this.hay(b)) return /"image_url"/.test(b) ? [s,this.tapa(b)] : [s+(s.includes('?')?'&':'?')+'sg=1', b];   // las fotos las mira Gemini
+      return [s,b]; } }; })();
 (function(){ if(window.__gemHdr) return; window.__gemHdr=1; const f0=window.fetch.bind(window);
   window.fetch=function(u, o){
     try{ const s=typeof u==='string' ? u : (u && u.url) || '';
@@ -1333,7 +1350,9 @@ var PENSAR=(()=>{
         o=Object.assign({}, o||{}); const h=new Headers(o.headers||(u&&u.headers)||{}); h.set('x-goog-api-key', k); o.headers=h;
         if(typeof u!=='string' && u && u.method && !o.method) o.method=u.method;
         u=url.toString();
-      } }catch(e){}
+      }
+      if(o && typeof o.body==='string'){ const q=SIN_GEMINI.mira(typeof u==='string'?u:s, o.body); if(q[1]!==o.body) o=Object.assign({}, o, {body:q[1]}); if(typeof u==='string') u=q[0]; }
+    }catch(e){}
     return f0(u, o);
   }; })();
 </script>
@@ -2816,9 +2835,9 @@ const SIESTA = (() => {
 
 <script>
 'use strict';
-const VERSION='7.9';
+const VERSION='8.0';
 // Lo nuevo de esta versión: lo muestra la mini presentación y, publicado en version.json, el aviso de actualización
-const NOVEDADES_M={"version": "7.9", "titulo": "Mejor oído, y nos conocemos distinto", "items": [{"icono": "👂", "titulo": "Te reconozco acá mismo", "texto": "Con manos libres reconozco «Friday» en el propio celu. Buena parte de lo que se habla cerca y no es para mí queda ahí, y la tele me gasta mucho menos cupo."}, {"icono": "👋", "titulo": "Empezar es más fácil", "texto": "Si es tu primera vez, te pregunto el nombre y arrancamos. La cuenta la podés crear después."}, {"icono": "🎄", "titulo": "Me puse el gorrito", "texto": "Hoy a las 12, y el 31 también, hacemos la cuenta regresiva con fuegos. Preguntame «¿qué me falta para esta noche?» o pedime un mensaje para la familia. Si no va con vos, decime «sacá lo de Navidad»."}]};
+const NOVEDADES_M={"version": "8.0", "titulo": "La agenda, más cerca", "items": [{"icono": "📅", "titulo": "Tu agenda en un toque", "texto": "En la compu ahora se conecta con un botón, y si están vinculadas la ves también acá."}, {"icono": "👂", "titulo": "Te reconozco acá mismo", "texto": "Con manos libres reconozco «Friday» en el propio celu. Buena parte de lo que se habla cerca y no es para mí queda ahí, y la tele me gasta mucho menos cupo."}, {"icono": "👋", "titulo": "Empezar es más fácil", "texto": "Si es tu primera vez, te pregunto el nombre y arrancamos. La cuenta la podés crear después."}]};
 const PANEL=!!window.__PANEL;   // panel.html: la tablet de la casa (todo por voz)
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fm.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
@@ -7037,7 +7056,7 @@ function syncApply(changes){
       const antes=p.estado; Object.assign(p,{estado:c.v.estado, txt:c.v.txt||''});
       if(antes==='nuevo' && p.estado!=='nuevo'){ toast((p.estado==='hecho'?'📅 ':'⚠ ')+(p.txt||'Listo'), 5000); }
       LS.set('pedidos',pedidos);
-    } else if(k==='a'){ LS.set('agenda', c.d?null:Object.assign({}, c.v, {rec:now})); renderAgChip(); }
+    } else if(k==='a'){ if(!c.d && c.v && c.v.sg) SIN_GEMINI.suma([].concat(...(c.v.ev||[]).map(e=>[e.t,e.l]))); LS.set('agenda', c.d?null:Object.assign({}, c.v, {rec:now})); renderAgChip(); }
     else if(k==='n'){ LS.set('pcNtfy', c.d?null:c.v); setTimeout(schedulePushes, 500); }
     else if(c.id==='c:llaves' && c.v){
       const v=c.v; let ch=false;
