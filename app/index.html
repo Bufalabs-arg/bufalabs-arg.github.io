@@ -840,6 +840,24 @@ body{font-family:var(--font);background:radial-gradient(90% 50% at 50% -8%,rgba(
 #mgAyuda{margin-top:14px;text-align:left}
 #mgAyuda ol{margin:0 0 10px;padding-left:22px;color:var(--text);font-size:16px;line-height:1.6}
 @media (prefers-reduced-motion:reduce){ .mg-ic{animation:none} }
+
+/* ================================================================ 7.7: prolijidad */
+body.verInicio #chat{display:none}                       /* la charla de antes se asomaba por abajo de «Tu día» */
+#stage{-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent)}
+.grupo .hf{border-radius:0}
+#face{-webkit-mask-image:linear-gradient(transparent,#000 11%,#000 89%,transparent);mask-image:linear-gradient(transparent,#000 11%,#000 89%,transparent)}
+.td-top{margin-bottom:12px}.td-top h3{margin-bottom:0}
+input[type=time],input[type=date]{color-scheme:dark}
+.volver{min-height:40px}
+.upn .num .a{text-shadow:none!important}
+.ll-add{flex-wrap:wrap}
+.tab5 .frases button,.seg button{min-height:40px}
+.pte-mas{margin-top:18px}.pte-mas summary{padding:12px 4px;color:var(--muted);font-weight:600;cursor:pointer}
+.pte-c{position:relative;padding:12px;margin-bottom:14px;border-radius:20px;background:var(--surf);border:1px solid var(--hair);text-align:center}
+.pte-c img{display:block;width:100%;max-height:46vh;object-fit:contain;border-radius:12px;margin-bottom:10px}
+.pte-i{font-size:54px;padding:18px 0 8px}.pte-c b{display:block;overflow-wrap:anywhere}.pte-c small{color:var(--muted)}
+.pte-b{display:flex;gap:8px;margin-top:12px}.pte-b button{flex:1;min-height:46px;padding:0 12px;border:0;border-radius:14px;background:var(--accent);color:var(--ink);font:700 15px var(--font)}
+.pte-b .sec{background:var(--surf2);color:var(--text)}.pte-b [data-pte=sacar]{flex:0 0 46px}
 </style>
 <style>
 /* ===== 5.5: hablarle a la tablet (walkie) ===== */
@@ -2283,6 +2301,7 @@ const SIESTA = (() => {
 <main id="chat" aria-live="polite"></main>
 <nav id="quick">
   <button class="chip chip-tab" id="tabChip" data-sheet="tablet">🏠 Tablet</button>
+  <button class="chip" id="pcChip" hidden>💻 Seguir en la compu</button>
   <button class="chip" data-sheet="llamadas">📞 Llamar</button>
   <button class="chip" data-sheet="todo">✨ Todo lo que hago</button>
   <button class="chip" id="bdChip">☀️ Buen día</button>
@@ -2332,7 +2351,7 @@ const SIESTA = (() => {
 </section>
 
 <!-- LA TABLET DE LA CASA -->
-<section class="sheet" id="sh-tablet"><div class="grab"></div><h3>La tablet de la casa</h3><div id="tabBox"></div><a class="fila" href="tablet.html" style="margin-top:14px"><span class="fi">⚙️</span><span class="ft"><b>Configurar FRIDAY Casa</b><small>La tablet, el servicio de la casa, la tele y las luces</small></span><span class="chev" aria-hidden="true"></span></a></section>
+<section class="sheet" id="sh-tablet"><div class="grab"></div><button class="volver" data-volver>Volver</button><h3>La tablet de la casa</h3><div id="tabBox"></div><a class="fila" href="tablet.html" style="margin-top:14px"><span class="fi">⚙️</span><span class="ft"><b>Configurar FRIDAY Casa</b><small>La tablet, el servicio de la casa, la tele y las luces</small></span><span class="chev" aria-hidden="true"></span></a></section>
 
 <!-- LISTA DE COMPRAS -->
 <section class="sheet" id="sh-compras"><div class="grab"></div>
@@ -2373,17 +2392,17 @@ const SIESTA = (() => {
 
 <!-- AVISOS -->
 <section class="sheet" id="sh-avisos"><div class="grab"></div><button class="volver" data-volver>Volver</button><h3>Avisos</h3>
-  <div class="switch"><div><b>Avisarme con el celu bloqueado</b><div class="note" style="margin:2px 0 0" id="wpNota">Los recordatorios te llegan aunque FRIDAY esté cerrada. Sin instalar nada más.</div></div><input type="checkbox" id="wpOn"></div>
+  <div class="switch"><div><b>Avisarme con el celu bloqueado</b><div class="note" style="margin:2px 0 0" id="wpNota">Los recordatorios te llegan aunque FRIDAY esté cerrada. Sin instalar nada más.</div></div><input type="checkbox" id="wpOn" aria-label="Avisarme con el celu bloqueado"></div>
   <button class="big sec" id="wpTest" type="button">Probar un aviso</button>
   <p class="note">El servidor de BufaLabs solo sabe <b>a qué hora</b> avisarte. Lo que dice cada recordatorio queda en tu celu.</p>
   <h4>☀️ Buen día</h4>
-  <div class="switch"><div><b>Resumen del día al abrir FRIDAY a la mañana</b><div class="note" style="margin:2px 0 0">Clima, tu agenda, recordatorios y titulares.</div></div><input type="checkbox" id="bdAuto"></div>
+  <div class="switch"><div><b>Resumen del día al abrir FRIDAY a la mañana</b><div class="note" style="margin:2px 0 0">Clima, tu agenda, recordatorios y titulares.</div></div><input type="checkbox" id="bdAuto" aria-label="Resumen del día a la mañana"></div>
   <div class="field"><label for="bdHora">Avisarme todos los días a esta hora (vacío = no)</label><input type="time" id="bdHora"></div>
   <details class="otra"><summary>Otra forma: con la app ntfy</summary>
   <p class="note" style="margin-top:0">Si preferís, la app gratis <b>ntfy</b> también te los avisa. Con esta forma, el texto del recordatorio pasa por el servidor de ntfy.</p>
   <div id="avPc" class="okline" hidden></div>
   <div id="avOwn">
-    <div class="switch"><div><b>Usar avisos con ntfy</b></div><input type="checkbox" id="avOn"></div>
+    <div class="switch"><div><b>Usar avisos con ntfy</b></div><input type="checkbox" id="avOn" aria-label="Usar avisos con ntfy"></div>
     <ol class="steps">
       <li>Instalá <b>ntfy</b>: <a id="avStore" target="_blank" rel="noopener"></a>.</li>
       <li>Abrí ntfy → <b>＋</b> (Suscribirse a un tema) → pegá este tema: <span class="topic" id="avTopic"></span> <button class="item" style="display:inline;padding:3px 8px;margin:0" id="avCopy">Copiar</button> → <b>Suscribirse</b>.</li>
@@ -2408,12 +2427,26 @@ const SIESTA = (() => {
   </div>
   <div id="vOn" hidden>
     <div class="okline" id="vSt"></div>
+    <h4>Seguí donde estabas</h4>
+    <div class="grupo">
+      <button class="hf" type="button" id="pteSeguir"><span class="hi">💻</span><span class="ht"><b>Seguir allá esta charla</b><small>«Seguimos en la compu»</small></span><span class="chev" aria-hidden="true"></span></button>
+      <button class="hf" type="button" id="pteTraer"><span class="hi">📱</span><span class="ht"><b>Traer la charla de allá</b><small>«Traé lo de la compu»</small></span><span class="chev" aria-hidden="true"></span></button>
+    </div>
+    <h4>Mandarle algo</h4>
+    <button class="big" type="button" id="pteFoto">📎 Mandar fotos o archivos</button>
+    <input type="file" id="pteIn" multiple hidden>
+    <p class="note" id="pteEst" role="status">Te quedan arriba, en la barra de la compu. Viajan cifrados.</p>
+    <button class="big sec" type="button" data-sheet="llego">Lo que me mandé desde la compu</button>
+    <details class="pte-mas"><summary>Opciones de la conexión</summary>
     <h4>📟 Vincular otro aparato</h4>
     <p class="note" style="margin-top:0">¿La tablet de FRIDAY (o otro celu) te muestra un código de 8 letras? Escribilo acá y queda vinculada sola.</p>
     <div class="addrow"><input id="vInv" placeholder="XXXX-XXXX" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="9" style="text-transform:uppercase;letter-spacing:.15em;font-weight:700"><button id="vInvGo">Vincular</button></div>
     <button class="big sec" id="vNow">🔄 Sincronizar ahora</button>
-    <button class="big sec red" id="vOffBtn">Desvincular</button>
+    <button class="big sec red" id="vOffBtn">Desvincular</button></details>
   </div>
+</section>
+<section class="sheet" id="sh-llego"><div class="grab"></div><button class="volver" data-volver>Volver</button><h3>De la compu</h3>
+  <div id="pteLista"></div>
 </section>
 
 <!-- MÚSICA -->
@@ -2475,7 +2508,7 @@ const SIESTA = (() => {
 
 
 <!-- ===== CASA, FAMILIA Y ESTUDIO (5.3) ===== -->
-<section class="sheet" id="sh-hogar"><div class="grab"></div><h3>Casa, familia y estudio</h3>
+<section class="sheet" id="sh-hogar"><div class="grab"></div><button class="volver" data-volver>Volver</button><h3>Casa, familia y estudio</h3>
   <p class="note">Tocá una o pedíselo hablando: «¿qué cocino?», «contame un cuento», «juguemos», «ayudame con la tarea».</p>
   <div class="hg-mosaico">
     <button data-sheet="cocina"><span>🍳</span><b>¿Qué cocino?</b><small>Foto a la heladera</small></button>
@@ -2490,14 +2523,14 @@ const SIESTA = (() => {
   </div>
 </section>
 
-<section class="sheet" id="sh-cocina"><div class="grab"></div><h3>¿Qué cocino?</h3>
+<section class="sheet" id="sh-cocina"><div class="grab"></div><button class="volver" data-volver>Volver</button><h3>¿Qué cocino?</h3>
   <p class="note">Sacale una foto a la heladera (o a la alacena) y te digo tres cosas ricas para hacer con lo que hay.</p>
   <button class="big" id="hgCocFoto">📷 Foto a la heladera</button>
-  <div class="addrow"><input id="hgCocTxt" placeholder="O escribí: tengo pollo, papas y crema" enterkeyhint="go" autocomplete="off"><button id="hgCocIr">Ver</button></div>
+  <div class="addrow"><input id="hgCocTxt" placeholder="Tengo pollo, papas…" enterkeyhint="go" autocomplete="off"><button id="hgCocIr">Ver</button></div>
   <div id="hgCocRes"></div>
 </section>
 
-<section class="sheet" id="sh-plantas"><div class="grab"></div><h3>Plantas</h3>
+<section class="sheet" id="sh-plantas"><div class="grab"></div><button class="volver" data-volver>Volver</button><h3>Plantas</h3>
   <p class="note">Sacale una foto a la planta: te digo qué es, cómo está y qué hacer. Y te recuerdo regarla.</p>
   <button class="big" id="hgPlFoto">📷 Foto a la planta</button>
   <div id="hgPlRes"></div>
@@ -2505,7 +2538,7 @@ const SIESTA = (() => {
   <div id="hgPlLista"></div>
 </section>
 
-<section class="sheet" id="sh-remedios"><div class="grab"></div><h3>Remedios</h3>
+<section class="sheet" id="sh-remedios"><div class="grab"></div><button class="volver" data-volver>Volver</button><h3>Remedios</h3>
   <div id="hgRmPend"></div>
   <form class="hg-form" id="hgRmForm" autocomplete="off">
     <input id="hgRmNom" placeholder="¿Qué remedio? (ej: Enalapril)" maxlength="40" required>
@@ -2519,7 +2552,7 @@ const SIESTA = (() => {
   <div class="hg-caja" id="hgRmFam"></div>
 </section>
 
-<section class="sheet" id="sh-plata"><div class="grab"></div>
+<section class="sheet" id="sh-plata"><div class="grab"></div><button class="volver" data-volver>Volver</button>
   <div class="cand" id="plCandado" hidden>
     <div class="ic">🔒</div>
     <h4>La plata está con candado</h4>
@@ -2546,20 +2579,20 @@ const SIESTA = (() => {
   <div class="addrow"><input id="plFijoIn" placeholder="Jubilación 280 mil el 10" autocomplete="off" enterkeyhint="done"><button id="plFijoAdd" type="button">Agregar</button></div>
   <p class="note">Lo que entra o se paga siempre: la jubilación, el sueldo, la luz, el alquiler. El día que toca, FRIDAY te lo recuerda y lo anotás con un toque.</p>
   <div class="row2"><button class="big sec" id="plShare" type="button">📤 Pasar el resumen</button><button class="big sec" id="plTope" type="button">🎯 Poner un tope</button></div>
-  <div class="switch" style="margin-top:14px"><div><b>🔒 Pedir el desbloqueo del celu</b><div class="note" id="plCandNota">Para abrir La plata y lo que gastaste en el súper. Usa el mismo desbloqueo de tu celu (huella, cara, PIN o patrón).</div></div><input type="checkbox" id="plCandSw"></div>
+  <div class="switch" style="margin-top:14px"><div><b>🔒 Pedir el desbloqueo del celu</b><div class="note" id="plCandNota">Para abrir La plata y lo que gastaste en el súper. Usa el mismo desbloqueo de tu celu (huella, cara, PIN o patrón).</div></div><input type="checkbox" id="plCandSw" aria-label="Pedir el desbloqueo del celu"></div>
   <div class="reps" id="plCandQue" role="radiogroup" aria-label="Qué tapa el candado" hidden><button type="button" data-que="plata">Solo la plata</button><button type="button" data-que="todo">La plata y las compras</button></div>
   <p class="note">Todo esto queda en tu celu y en tu cuenta de BufaLabs, cifrado: nadie de BufaLabs lo puede leer.</p>
   </div>
 </section>
 
-<section class="sheet" id="sh-familia"><div class="grab"></div><h3>Familia</h3>
+<section class="sheet" id="sh-familia"><div class="grab"></div><button class="volver" data-volver>Volver</button><h3>Familia</h3>
   <div id="hgFamBox"></div>
 </section>
 
-<section class="sheet" id="sh-cuentos"><div class="grab"></div><h3>Cuentos para dormir</h3>
+<section class="sheet" id="sh-cuentos"><div class="grab"></div><button class="volver" data-volver>Volver</button><h3>Cuentos para dormir</h3>
   <form class="hg-form" id="hgCuForm" autocomplete="off">
     <input id="hgCuNom" placeholder="¿Para quién? (ej: Juli)" maxlength="30">
-    <input id="hgCuGusta" placeholder="¿Qué le gusta? (ej: dinosaurios, su perro Toto)" maxlength="80">
+    <input id="hgCuGusta" placeholder="¿Qué le gusta? (ej: dinosaurios)" maxlength="80">
     <div class="reps" id="hgCuLargo" role="radiogroup" aria-label="Largo"><button type="button" data-l="corto" class="on">Cortito</button><button type="button" data-l="mediano">Mediano</button><button type="button" data-l="largo">Largo</button></div>
     <button class="big" type="submit">🌙 Inventar un cuento</button>
   </form>
@@ -2568,22 +2601,22 @@ const SIESTA = (() => {
   <div id="hgCuLista"></div>
 </section>
 
-<section class="sheet" id="sh-juegos"><div class="grab"></div><h3>Juegos</h3>
+<section class="sheet" id="sh-juegos"><div class="grab"></div><button class="volver" data-volver>Volver</button><h3>Juegos</h3>
   <div id="hgJgBox"></div>
 </section>
 
-<section class="sheet" id="sh-tarea"><div class="grab"></div><h3>Ayuda con la tarea</h3>
+<section class="sheet" id="sh-tarea"><div class="grab"></div><button class="volver" data-volver>Volver</button><h3>Ayuda con la tarea</h3>
   <p class="note">Sacale una foto al ejercicio. Te lo explico paso a paso, sin darte la respuesta de una: primero lo pensás vos.</p>
   <div class="addrow"><input id="hgTaGrado" placeholder="¿Qué grado o año? (ej: 5to grado)" maxlength="30" autocomplete="off"></div>
   <button class="big" id="hgTaFoto" style="margin-top:10px">📷 Foto al ejercicio</button>
   <div id="hgTaRes"></div>
 </section>
 
-<section class="sheet" id="sh-siri"><div class="grab"></div><h3>Siri: FRIDAY en el auto</h3>
+<section class="sheet" id="sh-siri"><div class="grab"></div><button class="volver" data-volver>Volver</button><h3>Siri: FRIDAY en el auto</h3>
   <div id="hgSiriBox"></div>
 </section>
 
-<section class="sheet" id="sh-tele"><div class="grab"></div><h3>La tele</h3>
+<section class="sheet" id="sh-tele"><div class="grab"></div><button class="volver" data-volver>Volver</button><h3>La tele</h3>
   <div id="hgTeleBox"></div>
 </section>
 
@@ -2598,7 +2631,7 @@ const SIESTA = (() => {
 <section class="sheet" id="sh-llamadas"><div class="grab"></div><button class="volver" data-sheet="todo">Todo</button><h3>Llamar</h3>
   <p class="note">Decime «llamá a mamá» o «mandale un WhatsApp a Juan diciendo que llego tarde». Te abro el teléfono con el número puesto y vos tocás el botón verde.</p>
   <button class="big" id="llElegir" type="button">📇 Traer contactos del celu</button>
-  <div class="ll-add"><input id="llN" placeholder="Nombre: Mamá, Juan…" autocomplete="off"><input id="llT" placeholder="Número" inputmode="tel" autocomplete="off"><button id="llAdd" type="button">Agregar</button></div>
+  <div class="ll-add"><input id="llN" placeholder="Nombre" autocomplete="off"><input id="llT" placeholder="Número" inputmode="tel" autocomplete="off"><button id="llAdd" type="button">Agregar</button></div>
   <h4>Tu libreta</h4><div id="llLista"></div>
   <h4>Emergencias</h4><div class="ll-emerg"><a href="tel:911"><span>🚓</span><b>911</b><small>Emergencias</small></a><a href="tel:107"><span>🚑</span><b>107</b><small>Ambulancia</small></a><a href="tel:100"><span>🚒</span><b>100</b><small>Bomberos</small></a></div>
 </section>
@@ -2626,7 +2659,7 @@ const SIESTA = (() => {
 
   <h4>Voz y escucha</h4>
   <div class="grupo">
-    <div class="switch"><div><b>Manos libres</b><div class="note">Decí <b>«Friday»</b> y lo que necesites, sin tocar nada. Con FRIDAY abierta: la pantalla queda prendida (ideal con el celu cargando).</div></div><input type="checkbox" id="cfHf"></div>
+    <div class="switch"><div><b>Manos libres</b><div class="note">Decí <b>«Friday»</b> y lo que necesites, sin tocar nada. Con FRIDAY abierta: la pantalla queda prendida (ideal con el celu cargando).</div></div><input type="checkbox" id="cfHf" aria-label="Manos libres"></div>
     <div class="field pad" id="cfHfMotorBox" hidden><label for="cfHfMotor">Cómo escucha «Friday»</label><select id="cfHfMotor"><option value="whisper">Whisper (el más preciso, usa tu llave de Groq)</option><option value="celu">El reconocimiento del celu (gratis, sin límite)</option></select></div>
     <div class="switch" hidden><div><b>Modo charla</b><div class="note">Cuando FRIDAY termina de hablar, te escucha de nuevo sola.</div></div><input type="checkbox" id="cfConvo"></div>
     <div class="field pad" hidden><label for="cfVoice">Voz</label><select id="cfVoice"></select></div>
@@ -2651,7 +2684,7 @@ const SIESTA = (() => {
   <div class="grupo" style="margin-top:10px">
     <p class="note" id="cupoHoy"></p>
     <p class="note" id="saludCelu"></p>
-    <div class="switch"><div><b>Me reviso</b><div class="note">En las preguntas difíciles, otro cerebro controla mi respuesta y te aviso si me equivoqué.</div></div><input type="checkbox" id="cfRevisar"></div>
+    <div class="switch"><div><b>Me reviso</b><div class="note">En las preguntas difíciles, otro cerebro controla mi respuesta y te aviso si me equivoqué.</div></div><input type="checkbox" id="cfRevisar" aria-label="Me reviso"></div>
   </div>
 
   <h4 hidden>Apariencia</h4>
@@ -2778,9 +2811,9 @@ const SIESTA = (() => {
 
 <script>
 'use strict';
-const VERSION='7.6';
+const VERSION='7.7';
 // Lo nuevo de esta versión: lo muestra la mini presentación y, publicado en version.json, el aviso de actualización
-const NOVEDADES_M={"version": "7.6", "titulo": "Hablo más como persona", "items": [{"icono": "💬", "titulo": "Menos bot", "texto": "Se terminaron los «todos los sistemas funcionando» y los «¿en qué te ayudo?» de siempre. Te saludo y te contesto como cualquiera."}]};
+const NOVEDADES_M={"version": "7.7", "titulo": "Seguí donde estabas", "items": [{"icono": "🔁", "titulo": "Lo que empezás acá, lo seguís en la compu", "texto": "Decime «seguimos en la compu» y la charla te espera ahí. Al revés también: «traé lo de la compu»."}, {"icono": "📎", "titulo": "Fotos y archivos, de un lado al otro", "texto": "Desde «Tu compu» mandás una foto o un archivo y te queda arriba, en la barra. Y desde la barra me los mandás al celu."}, {"icono": "✨", "titulo": "Más prolija", "texto": "Todas las pantallas tienen para volver, «Tu día» se ve entero y los botones chicos son más fáciles de tocar."}]};
 const PANEL=!!window.__PANEL;   // panel.html: la tablet de la casa (todo por voz)
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fm.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
@@ -3299,7 +3332,7 @@ const TODO_GRUPOS=[
     ['plantas','🪴','Plantas','¿Qué le pasa?','#4ADE80','plantas regar jardin'],
     ['tablet','🏠','La tablet','La pantalla de la casa','#38BDF8','tablet casa guardia intercom'],
     ['tele','📺','La tele','FRIDAY en la tele LG','#818CF8','tele television lg'],
-    ['vinc','💻','Tu compu','Unir el celu con la compu','#22D3EE','compu computadora pc vincular'],
+    ['vinc','💻','Tu compu','Seguir allá y mandarle cosas','#22D3EE','compu computadora pc vincular unir mandar archivo foto seguir charla'],
   ]],
   ['Chicos y estudio', [
     ['cuentos','🌙','Cuentos','Para dormir','#C084FC','cuentos dormir chicos'],
@@ -3457,8 +3490,8 @@ let volverA=null;
 let plListo=false;
 function showSheet(name){ if(name==='tablet') try{ renderTablet(); }catch(e){}
   if(name==='plata') try{ if(!plListo){ plataIniciar(); plListo=true; } plMes=0; renderPlata(); }catch(e){}
-  if(name==='compras') try{ cmCandadoIniciar(); cmCandadoUI(); }catch(e){} const antes=openSheet; closeSheets(true); const el=$('sh-'+name); if(!el) return; volverA=(antes && antes!==name)?antes:(['vinc','avisos'].includes(name)?'menu':null); openSheet=name; el.scrollTop=0; marcarTab(); el.classList.add('on'); $('shade').classList.add('on'); buzz();
-  ({rems:renderRems, musica:musAbrir, gif:gifAbrir, menu:fillMenu, avisos:renderAvisos, vinc:renderVinc, todo:()=>{ $('tdQ').value=''; renderTodo(''); }, llamadas:renderLlamadas, compras:()=>{ renderSuper(); cmVer(chango.items.length&&cmVista!=='hist'?'chango':cmVista); }})[name]?.(); }
+  if(name==='compras') try{ cmCandadoIniciar(); cmCandadoUI(); }catch(e){} const antes=openSheet; closeSheets(true); const el=$('sh-'+name); if(!el) return; volverA=(antes && antes!==name)?antes:(['vinc','avisos'].includes(name)?'menu':['llego'].includes(name)?'vinc':['tablet','hogar','cocina','plantas','remedios','plata','familia','cuentos','juegos','tarea','siri','tele'].includes(name)?'todo':null); openSheet=name; el.scrollTop=0; marcarTab(); el.classList.add('on'); $('shade').classList.add('on'); buzz();
+  ({llego:renderLlego, rems:renderRems, musica:musAbrir, gif:gifAbrir, menu:fillMenu, avisos:renderAvisos, vinc:renderVinc, todo:()=>{ $('tdQ').value=''; renderTodo(''); }, llamadas:renderLlamadas, compras:()=>{ renderSuper(); cmVer(chango.items.length&&cmVista!=='hist'?'chango':cmVista); }})[name]?.(); }
 function closeSheets(keep){ document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on')); if(!keep) $('shade').classList.remove('on'); if(openSheet==='menu') readMenu(); if(openSheet==='vinc') scanStop(); openSheet=null; clearInterval(spState.t); if(!keep){ marcarTab(); try{ renderHoy(); }catch(e){} } }
 $('shade').onclick=()=>closeSheets();
 { const _hgShow=showSheet; showSheet=function(n){ _hgShow(n); try{ HOGAR.render(n); }catch(e){} }; }
@@ -5937,7 +5970,7 @@ const FSync={
       const all=new Uint8Array(12+ct.length); all.set(iv); all.set(ct,12);
       const msg=await this.seal(Object.assign({f:this.cfg.dev, n:this.hooks.name||'', dk:this.hooks.kind||'', vr:this.hooks.ver||''}, head));
       const r=await fetch(this.cfg.server+'/'+this.topic, {method:'PUT', body:all, headers:{'X-Filename':name||'f.bin', 'X-Message':msg, 'X-Firebase':'no'}});
-      if(r.ok){ this.okAt=Date.now(); this.lastErr=''; } return r.ok; }catch(e){ this.lastErr='sin conexión'; return false; } },
+      if(r.ok){ this.okAt=Date.now(); this.lastErr=''; } else this.lastErr='ntfy '+r.status; return r.ok; }catch(e){ this.lastErr='sin conexión'; return false; } },
   async openFile(url){
     const r=await fetch(url); if(!r.ok) throw new Error('ya no está (los adjuntos duran unas horas)');
     const u=new Uint8Array(await r.arrayBuffer());
@@ -6067,7 +6100,7 @@ const FSync={
     }
     if(o.k && !['d','h','q'].includes(o.k) && this.hooks.onMsg){
       // pedidos y avisos viejos (de cuando este aparato estaba apagado) no se hacen
-      if(!(o.to && o.to!==this.cfg.dev) && Math.abs(Date.now()-(o._t||Date.now()))<(o.k==='aviso'?600000:o.k==='guardia'?3*3600000:120000)){
+      if(!(o.to && o.to!==this.cfg.dev) && Math.abs(Date.now()-(o._t||Date.now()))<(o.k==='aviso'?600000:['guardia','archivo','seguir'].includes(o.k)?3*3600000:120000)){
         // sin esperar: un pedido que tarda (por ejemplo, uno que espera tu "sí") no traba los mensajes que siguen
         Promise.resolve().then(()=>this.hooks.onMsg(o)).catch(e=>console.warn(e));
       }
@@ -6656,7 +6689,7 @@ Si no es una planta, {"es_planta":false}.`;
   function renderFamilia(){
     const el=$('hgFamBox'), f=fam(); if(!el) return;
     if(!f){ el.innerHTML=`<p class="note">Uní a tu familia: cada uno con su FRIDAY y su cuenta. Comparten una lista, se mandan recados («avisale a mamá que llego tarde») y les avisa si alguien se olvida el remedio.</p>
-      <div class="hg-caja"><h5>Armar mi familia</h5><div class="hg-form"><input id="hgFamNom" placeholder="Nombre de la familia (ej: Los Bufager)" maxlength="40"><input id="hgFamYo" placeholder="¿Cómo te dicen en casa? (ej: Papá, Pedro)" maxlength="30" value="${esc(S.name||'')}"><button class="big" id="hgFamCrear">Crear la familia</button></div></div>
+      <div class="hg-caja"><h5>Armar mi familia</h5><div class="hg-form"><input id="hgFamNom" placeholder="Nombre de la familia (ej: Los García)" maxlength="40"><input id="hgFamYo" placeholder="¿Cómo te dicen en casa? (ej: Papá, Pedro)" maxlength="30" value="${esc(S.name||'')}"><button class="big" id="hgFamCrear">Crear la familia</button></div></div>
       <div class="hg-caja"><h5>Me invitaron</h5><div class="hg-form"><input id="hgFamCod" placeholder="Código de 8 letras (ej: K7QM-2XHA)" maxlength="12" autocapitalize="characters" autocomplete="off"><input id="hgFamYo2" placeholder="¿Cómo te dicen en casa?" maxlength="30" value="${esc(S.name||'')}"><button class="big sec" id="hgFamUnir">Unirme</button></div></div>`;
       $('hgFamCrear').onclick=async()=>{ const n=$('hgFamNom').value.trim()||'Mi familia', y=$('hgFamYo').value.trim(); if(!y){ toast('Poné cómo te dicen'); return; } $('hgFamCrear').disabled=true; if(await famCrear(n, y)){ toast('👨‍👩‍👧 Familia creada'); renderFamilia(); } else $('hgFamCrear').disabled=false; };
       $('hgFamUnir').onclick=async()=>{ const c=limpiarCod($('hgFamCod').value), y=$('hgFamYo2').value.trim(); if(c.length!==8){ toast('El código tiene 8 letras'); return; } if(!y){ toast('Poné cómo te dicen'); return; } $('hgFamUnir').disabled=true; if(await famUnirme(c, y)){ toast('👨‍👩‍👧 ¡Ya estás en la familia!'); renderFamilia(); } else $('hgFamUnir').disabled=false; };
@@ -7264,7 +7297,7 @@ function renderCompras(){
   const top=Object.entries(f).filter(([k,v])=>v>=2 && !ya.has(k)).sort((a,b)=>b[1]-a[1]).slice(0,10);
   const base=['leche','pan','huevos','yerba','fideos','tomates','papas','queso','yogur','arroz'].filter(k=>!ya.has(k));
   const sug=(top.length>=4?top.map(x=>x[0]):[...top.map(x=>x[0]), ...base.filter(k=>!top.some(t=>t[0]===k))]).slice(0,10);
-  $('shFrec').innerHTML=sug.length?'<small>'+(top.length?'Lo de siempre':'Para empezar')+'</small>'+sug.map(k=>`<button type="button" data-frec="${esc(k)}">${shopSecc(k)[1]} ${esc(k.charAt(0).toUpperCase()+k.slice(1))}</button>`).join(''):'';
+  $('shFrec').innerHTML=sug.length?'<small>'+(top.length?'Lo de siempre':'Para empezar')+'</small>'+sug.map(k=>`<button type="button" data-frec="${esc(k)}">${/^huevos?$/.test(k)?'🥚':shopSecc(k)[1]} ${esc(k.charAt(0).toUpperCase()+k.slice(1))}</button>`).join(''):'';
   $('shClear').hidden=!hechas.length;
   $('cmIr').textContent=chango.items.length?`🛒 Seguir comprando · ${pesos(cmTotal())}`:'🛒 Empezar a comprar';
   $('shNote').textContent=(FSync.on()?'Se comparte con la compu. ':'')+'Tocá algo para tacharlo. También decile: «agregá yerba a la lista» o «¿qué tengo que comprar?».';
@@ -7814,7 +7847,7 @@ document.addEventListener('submit', e=>{ if(e.target.id!=='t5Tele') return; e.pr
 // el timbre de la guardia: la llave que le paso a la tablet (cifrada) para que me despierte el celu aunque FRIDAY esté cerrada
 function timbreTok(){ let t=LS.get('timbre',''); if(!/^[A-Za-z0-9_-]{24,64}$/.test(t)){ const a=new Uint8Array(24); crypto.getRandomValues(a); t=btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); LS.set('timbre', t); } return t; }
 async function timbreCompartir(forzar){
-  try{ if(!FSync.on()) return; const tbs=FSync.peersOf('tablet'); if(!tbs.length) return;
+  try{ if(!FSync.on()) return; const tbs=[...FSync.peersOf('tablet'), ...FSync.peersOf('pc')]; if(!tbs.length) return;
     const on=WP.on(), id=BUFIA.quien(), tok=timbreTok(), k=(on?'1':'0')+'|'+tbs.map(t=>t.dev).sort().join(',');
     if(!forzar && LS.get('timbreK','')===k) return;
     for(const t of tbs) await FSync.send(on?{k:'timbre', to:t.dev, id, tok}:{k:'timbre', to:t.dev, id, tok, off:1});
@@ -7825,6 +7858,7 @@ async function timbreCompartir(forzar){
 setTimeout(()=>timbreCompartir(), 15000); setInterval(()=>timbreCompartir(), 10*60000);
 function celuJarvis(text){
   const n=String(text).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]/g,' ').replace(/\b(friday|viernes)\b/g,' ').replace(/\s+/g,' ').trim();
+  { const q=PUENTE.pide(text); if(q){ txt.value=''; bubble('yo', text); if(q==='archivo') pushHistory({role:'user', content:text}); puenteHacer(q); return true; } }
   try{ if(typeof HOGAR!=='undefined' && HOGAR.voz(text, n)) return true; }catch(e){ console.warn(e); }
   // 5.5: de una, sin abrir nada: «decile a la tablet que…», «… en la tablet»
   { let m1=String(text).trim().match(/^(?:decile|dec[ií]|pedile|preguntale|avisale|contale)\s+a\s+la\s+tablet\s+(?:que\s+)?(.+?)[.!]*$/i), m2=!m1 && !/\b(unir|uni|conectar|guardia)\b/.test(n) && String(text).trim().match(/^(.{3,}?)\s+(?:en|a)\s+la\s+tablet[.!?]*$/i);
@@ -7848,7 +7882,150 @@ async function guardiaFoto(o){
   $('gX').onclick=()=>d.remove(); $('gOff').onclick=()=>{ const t=tabPeer(); if(t) FSync.send({k:'guardia', on:false, est:1, to:t.dev}); toast('Listo: desactivé la guardia'); d.remove(); };
   if(o._att){ try{ const b=await FSync.openFile(o._att); const u=URL.createObjectURL(new Blob([b], {type:'image/jpeg'})); $('gImg').innerHTML=`<img src="${u}" alt="Foto de la guardia" style="width:100%;border-radius:14px">`; }catch(e){ $('gImg').textContent='No pude abrir la foto ('+(e.message||e)+').'; } }
 }
+// ================================================================ EL PUENTE (compu 107.52 · celu 7.7)
+// Lo que empezás en un aparato, lo seguís en el otro: la charla, una foto, un archivo.
+// Viaja cifrado por el mismo camino que la memoria (FSync): el que lo lleva no puede abrirlo.
+// Un archivo espera unas 3 horas; si en ese rato no abrís el otro aparato, hay que mandarlo de nuevo.
+// Es el mismo módulo en las dos apps: lo que cambia (dónde se ve, cómo se dice) lo pone cada una en init().
+var PUENTE=(()=>{
+  const P={ ult:null }; let A=null, lim={at:0, n:0};
+  P.init=a=>{ A=a; };
+  const otro=()=>{ try{ return A && FSync.on() ? FSync.peersOf(A.otro)[0]||null : null; }catch(e){ return null; } };
+  P.otro=otro;
+  const TE=new TextEncoder(), TD=new TextDecoder();
+  P.peso=n=>n<1e3?n+' bytes':n<1e6?Math.round(n/1e3)+' KB':(n/1e6).toFixed(1).replace('.',',')+' MB';
+  // cuánto deja mandar el servicio de mensajes (lo dice él; si no contesta, lo decide al recibirlo)
+  P.limite=async()=>{
+    if(Date.now()-lim.at<3600000) return lim.n;
+    try{ const c=new AbortController(), t=setTimeout(()=>c.abort(), 5000); const r=await fetch(FSync.cfg.server+'/v1/account', {signal:c.signal, cache:'no-store'}); clearTimeout(t);
+      const j=await r.json(), l=(j&&j.limits)||{}, s=(j&&j.stats)||{}; let n=+l.attachment_file_size||0;
+      if(n && s.attachment_total_size_remaining>=0) n=Math.min(n, +s.attachment_total_size_remaining||0);
+      lim={at:Date.now(), n}; }catch(e){ lim={at:Date.now()-3300000, n:0}; }
+    return lim.n; };
+  const esFoto=(nb,mm)=>/^image\/(jpe?g|png|webp|bmp)$/i.test(mm||'')||/\.(jpe?g|png|webp|bmp)$/i.test(nb||'');
+  async function achicar(blob, lado, q){
+    const bm=await createImageBitmap(blob, {imageOrientation:'from-image'}), k=Math.min(1, lado/Math.max(bm.width,bm.height)), cv=document.createElement('canvas');
+    cv.width=Math.max(1,Math.round(bm.width*k)); cv.height=Math.max(1,Math.round(bm.height*k)); const x=cv.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height); x.drawImage(bm,0,0,cv.width,cv.height); try{ bm.close(); }catch(e){}
+    return new Promise(r=>cv.toBlob(r,'image/jpeg',q)); }
+  // manda un archivo. Devuelve {ok} o {error:'sin_otro'|'grande'|'red'|'vacio', max}
+  P.archivo=async(blob, nombre)=>{
+    const p=otro(); if(!p) return {ok:false, error:'sin_otro'};
+    if(!blob || !blob.size) return {ok:false, error:'vacio'};
+    nombre=String(nombre||'archivo').replace(/[\\/]/g,'-').slice(-90); let mm=blob.type||'', b=blob, achicada=false;
+    const max=(await P.limite())||0, tope=max?max-2000:15e6;
+    if(b.size>tope && esFoto(nombre,mm)){
+      for(const [l,q] of [[2560,.86],[1920,.82],[1440,.78],[1080,.7]]){ let c=null; try{ c=await achicar(blob,l,q); }catch(e){ break; } if(c && c.size<=tope){ b=c; mm='image/jpeg'; nombre=nombre.replace(/\.[^.]+$/,'')+'.jpg'; achicada=true; break; } } }
+    if(b.size>tope) return {ok:false, error:'grande', max:tope, peso:blob.size};
+    const ok=await FSync.sendFile({k:'archivo', to:p.dev, nb:nombre, mm, tm:b.size}, new Uint8Array(await b.arrayBuffer()), 'a.bin');
+    if(!ok) return {ok:false, error:/413/.test(FSync.lastErr||'')?'grande':'red', peso:b.size};
+    tocarTimbre(); return {ok:true, achicada, peso:b.size}; };
+  P.porque=(r,que)=>r.error==='sin_otro'?A.sinOtro:r.error==='grande'?`${que||'Eso'} pesa ${P.peso(r.peso||0)} y por acá no pasa${r.max?` (hasta ${P.peso(r.max)})`:''}.`:r.error==='vacio'?`${que||'Eso'} está vacío.`:'No pude mandarlo: se cortó la conexión. Probá de nuevo.';
+  // ---- la charla
+  const limpia=t=>String(t||'').replace(/\[\[[^\]]*\]\]/g,'').replace(/^\(Aviso del sistema\)[\s\S]*/,'').trim();
+  P.juntar=()=>{ const l=[]; for(const m of (A.historia()||[]).slice(-14)){ if(!m || (m.role!=='user' && m.role!=='assistant') || typeof m.content!=='string') continue; const c=limpia(m.content).slice(0,1800); if(c) l.push([m.role==='user'?1:0, c]); } return l.slice(-12); };
+  P.tema=l=>{ const us=l.filter(x=>x[0]===1).map(x=>x[1].replace(/\s+/g,' ').replace(/^(che|friday|viernes)[,\s]+/i,'').trim()), u=us.slice().reverse().find(x=>x.split(' ').length>=5) || us.slice(-4).sort((a,b)=>b.length-a.length)[0]; if(!u) return ''; return u.length>70 ? u.slice(0,70).replace(/\s+\S*$/,'')+'…' : u.replace(/[.\s]+$/,''); };
+  P.charla=async(resp)=>{
+    const p=otro(); if(!p) return {ok:false, error:'sin_otro'};
+    const h=P.juntar(); if(!h.length){ if(resp) FSync.send({k:'seguir', to:p.dev, id:resp, nada:1}); return {ok:false, error:'nada'}; }
+    const cuerpo={h, at:Date.now()}, s=JSON.stringify(cuerpo), head={k:'seguir', to:p.dev, id:resp||''};
+    const ok = TE.encode(s).length<1900 ? await FSync.send(Object.assign(head, {d:cuerpo})) : await FSync.sendFile(head, TE.encode(s), 'c.bin');
+    if(ok && !resp) tocarTimbre();
+    return ok ? {ok:true, tema:P.tema(h)} : {ok:false, error:'red'}; };
+  // «traé lo que estaba hablando en la compu»
+  let espera=null;
+  P.traer=async()=>{ const p=otro(); if(!p) return {ok:false, error:'sin_otro'};
+    const id=Math.random().toString(36).slice(2,9);
+    return new Promise(async res=>{ const fin=r=>{ if(espera && espera.id===id){ clearTimeout(espera.t); espera=null; } res(r); };
+      espera={id, fin, t:setTimeout(()=>fin({ok:false, error:'dormida'}), 14000)};
+      if(!(await FSync.send({k:'dame', to:p.dev, id}))) fin({ok:false, error:'red'}); }); };
+  P.sumar=(hist, l)=>{ // suma lo que falta, sin repetir lo que ya estaba (si va y vuelve, no se duplica)
+    const ya=new Set(hist.slice(-40).map(m=>m.role+'|'+limpia(m.content).slice(0,1800))), out=hist.slice();
+    for(const x of l){ if(!Array.isArray(x) || typeof x[1]!=='string') continue; const m={role:x[0]===1?'user':'assistant', content:x[1].slice(0,1800)}; if(!m.content || ya.has(m.role+'|'+m.content)) continue; out.push(m); }
+    return out; };
+  // ---- lo que llega. Devuelve true si era para el puente
+  P.llego=async o=>{
+    if(!A || !['archivo','seguir','dame'].includes(o.k)) return false;
+    if(!o.to || o.to!==FSync.cfg.dev) return true;
+    if(o.k==='dame'){ await P.charla(String(o.id||'x').slice(0,12)); return true; }
+    if(o.k==='seguir'){
+      const e=o.id && espera && espera.id===o.id ? espera : null;
+      if(o.id && !e) return true;                       // lo pedí, me cansé de esperar y llegó tarde
+      if(o.nada){ if(e) e.fin({ok:false, error:'nada'}); return true; }
+      let d=o.d; if(!d && o._att){ try{ d=JSON.parse(TD.decode(await FSync.openFile(o._att))); }catch(x){ d=null; } }
+      const l=d && Array.isArray(d.h) ? d.h.slice(-12) : [];
+      if(!l.length){ if(e) e.fin({ok:false, error:'red'}); return true; }
+      P.ult={l, at:Date.now()}; await A.charla(l, P.tema(l), !!e); if(e) e.fin({ok:true, tema:P.tema(l)}); return true; }
+    if(!o._att) return true;
+    let u; try{ u=await FSync.openFile(o._att); }catch(x){ A.perdido(String(o.nb||'un archivo').slice(0,90)); return true; }
+    await A.archivo({nombre:String(o.nb||'archivo').replace(/[\\/]/g,'-').slice(-90), mime:String(o.mm||'').slice(0,80), bytes:u}); return true; };
+  // ---- que el celu suene aunque FRIDAY esté cerrada. Al servidor no le va nada de lo que mandás: solo que toque.
+  async function tocarTimbre(){ try{ const t=A.timbre && A.timbre(); if(!t || !t.id || !t.tok) return; const r=await fetch(BUFIA.SERVIDOR+'/push/timbre', {method:'POST', headers:{'Content-Type':'application/json','X-Friday':A.quien()}, body:JSON.stringify({para:t.id, tok:t.tok, titulo:'Seguimos en el celu', texto:'Te mandaste algo desde la compu. Tocá para verlo.', url:'./#puente'})}); if(r.status===403) A.timbreNo(); }catch(e){} }
+  // ---- pedirlo hablando: 'charla' | 'traer' | 'archivo' | ''
+  P.pide=(text)=>{
+    const n=' '+String(text||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]/g,' ').replace(/\b(friday|che|dale|bueno|por favor|porfa)\b/g,' ').replace(/\s+/g,' ').trim()+' ';
+    const alla=A.otro==='celu'?'(?:celu|celular|telefono|cel)':'(?:compu|computadora|pc|notebook)', aca=A.otro==='celu'?'(?:compu|computadora|pc)':'(?:celu|celular|telefono)';
+    if(n.length>90) return '';
+    const S='(?:segui(?:mos|lo|la|r|rlo|rla)?|sigamos(?:lo|la)?|sigo|continuemos|continuamos|continua(?:r|lo|la)?)';
+    if(new RegExp(`^ (?:trae(?:me|te)?|pasa(?:me)?|segui|seguimos|sigamos|continua|quiero seguir|mostrame) (?:con )?(?:lo|la charla|eso)(?: que)?(?: (?:estaba(?:mos)?|venia(?:mos)?|veniamos) (?:hablando|charlando|viendo|haciendo))?(?: con vos)? (?:de|en|del) (?:la |el |mi )?${alla} $`).test(n)) return 'traer';
+    if(new RegExp(`^ (?:quiero |vamos a |podemos )?${S}(?: (?:con )?(?:esto|eso|la charla|hablando|charlando))? (?:en|por|desde|a) (?:la |el |mi )?${alla} $`).test(n)) return 'charla';
+    if(new RegExp(`^ (?:pasa|pasame|pasala|manda|mandame|mandala|lleva|llevate|llevala) (?:esta |la )?(?:charla|conversacion) (?:a |al |en )(?:la |el |mi )?${alla} $`).test(n)) return 'charla';
+    if(new RegExp(`^ (?:me voy|sigo|estoy) (?:al|en el|a la|en la|con el|con la) ${alla} (?:segui|seguimos|sigamos)(?: ahi| alla| por ahi)? $`).test(n)) return 'charla';
+    if(new RegExp(`^ (?:pasa|manda|envia)(?:me|melo|mela|melos|melas|lo|la|los|las)?(?: (?:esto|eso|este archivo|esta foto|la foto|las fotos|el archivo|los archivos|el pdf|el documento))? (?:a |al )(?:la |el |mi )?${alla} $`).test(n)) return 'archivo';
+    return ''; };
+  return P;
+})();
+
+// ---- en el celu
+const PTE='friday-llego';
+if(!PANEL) PUENTE.init({ otro:'pc', sinOtro:'No veo tu compu. Entrá ahí con la misma cuenta de BufaLabs y se conectan solas.',
+  historia:()=>hist, quien:()=>BUFIA.quien(), timbre:()=>null, timbreNo:()=>{},
+  charla:async(l, tema, pedida)=>{
+    hist=PUENTE.sumar(hist, l).slice(-30); LS.set('history',hist);
+    chat.innerHTML=''; hist.slice(-8).forEach(m=>{ const v=String(m.content||'').replace(/\[\[[^\]]*\]\]/g,'').trim(); if(v) bubble(m.role==='user'?'yo':'fr', v); });
+    closeSheets(); syncChatting(); scrollDown(); buzz([30,40,30]);
+    if(!pedida) puenteDi(puenteSeguimos(tema)); },
+  archivo:async f=>{ const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    try{ const c=await caches.open(PTE); await c.put('/llego/'+id, new Response(f.bytes, {headers:{'Content-Type':f.mime||'application/octet-stream','X-Nombre':encodeURIComponent(f.nombre),'X-At':String(Date.now())}})); }catch(e){ pteMem.unshift({id, nombre:f.nombre, mime:f.mime, at:Date.now(), blob:new Blob([f.bytes],{type:f.mime})}); }
+    buzz([60,40,60]); showSheet('llego'); toast('📎 Llegó «'+f.nombre+'» de la compu', 3500); },
+  perdido:n=>{ toast('«'+n+'» ya venció: mandalo de nuevo desde la compu', 6000); } });
+const pteMem=[];
+function puenteDi(t){ frSay(t); pushHistory({role:'assistant', content:t}); }
+function puenteSeguimos(tema){ return tema ? BUFIA.alAzar([`Dale, seguimos por acá. Estábamos con «${tema}».`,`Acá estoy. Veníamos con «${tema}». ¿Cómo seguimos?`]) : BUFIA.alAzar(['Dale, seguimos por acá.','Listo, lo agarro desde acá.']); }
+async function pteLista(){ const l=pteMem.slice(); try{ const c=await caches.open(PTE); for(const k of await c.keys()){ const r=await c.match(k); const at=+r.headers.get('X-At')||0; if(Date.now()-at>7*86400000){ await c.delete(k); continue; } l.push({id:new URL(k.url).pathname.split('/').pop(), nombre:decodeURIComponent(r.headers.get('X-Nombre')||'archivo'), mime:r.headers.get('Content-Type')||'', at, blob:await r.blob()}); } }catch(e){} return l.sort((a,b)=>b.at-a.at).slice(0,12); }
+let pteUrls=[], pteCosas=[];
+async function renderLlego(){
+  const el=$('pteLista'); if(!el) return; pteCosas=await pteLista(); pteUrls.forEach(u=>URL.revokeObjectURL(u)); pteUrls=[];
+  el.innerHTML=pteCosas.length?pteCosas.map(x=>{ const foto=/^image\//.test(x.mime)||/\.(jpe?g|png|webp|gif)$/i.test(x.nombre); let u=''; if(foto){ u=URL.createObjectURL(x.blob); pteUrls.push(u); }
+    return `<div class="pte-c">${foto?`<img src="${u}" alt="">`:`<div class="pte-i" aria-hidden="true">${/\.pdf$/i.test(x.nombre)?'📄':/\.zip$/i.test(x.nombre)?'🗜️':'📎'}</div>`}<b>${esc(x.nombre)}</b><small>${PUENTE.peso(x.blob.size)}</small><div class="pte-b"><button type="button" data-pte="guardar" data-id="${x.id}">Guardar</button>${foto||/\.pdf$/i.test(x.nombre)?`<button type="button" class="sec" data-pte="ver" data-id="${x.id}">Preguntarme</button>`:''}<button type="button" class="sec" data-pte="sacar" data-id="${x.id}" aria-label="Sacar ${esc(x.nombre)}">✕</button></div></div>`; }).join('')
+   :'<div class="vacio">Todavía no te mandaste nada desde la compu. Soltale una foto o un archivo a la barra de arriba y elegí «Al celu».</div>'; }
+document.addEventListener('click', async e=>{ const b=e.target.closest&&e.target.closest('[data-pte]'); if(!b) return;
+  const x=pteCosas.find(c=>c.id===b.dataset.id); if(!x) return; const f=new File([x.blob], x.nombre, {type:x.mime||'application/octet-stream'});
+  if(b.dataset.pte==='sacar'){ try{ const c=await caches.open(PTE); await c.delete('/llego/'+x.id); }catch(q){} const i=pteMem.findIndex(m=>m.id===x.id); if(i>=0) pteMem.splice(i,1); renderLlego(); return; }
+  if(b.dataset.pte==='ver'){ closeSheets(); recibirArchivos([f]); return; }
+  try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; } }catch(q){ if(q && q.name==='AbortError') return; }
+  const u=URL.createObjectURL(x.blob), a=document.createElement('a'); a.href=u; a.download=x.nombre; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 60000); toast('Lo guardé en Descargas'); });
+// «seguimos en la compu», «traé lo de la compu», «mandale una foto a la compu»
+async function puenteHacer(q){
+  if(!PUENTE.otro()) return puenteDi('No veo tu compu. Entrá ahí con la misma cuenta de BufaLabs y se conectan solas.');
+  if(q==='archivo'){ frSay('Dale. Elegí qué le mando.'); showSheet('vinc'); return; }
+  if(q==='charla'){ const x=await PUENTE.charla(); return puenteDi(x.ok?BUFIA.alAzar(['Listo, te espero en la compu.','Dale, seguimos en la compu.']):x.error==='nada'?'Todavía no charlamos de nada. Arrancá vos.':PUENTE.porque(x)); }
+  toast('Buscando lo que hablaban en la compu…'); const x=await PUENTE.traer();
+  puenteDi(x.ok?puenteSeguimos(x.tema):x.error==='nada'?'En la compu no había nada empezado.':x.error==='dormida'?'La compu no me contesta. Fijate que esté prendida con FRIDAY abierta.':PUENTE.porque(x)); }
+async function pteMandar(files){
+  files=[...(files||[])].slice(0,8); if(!files.length) return; const st=$('pteEst');
+  if(!PUENTE.otro()){ toast('No veo tu compu'); return; }
+  let bien=0, mal=''; for(let i=0;i<files.length;i++){ st.textContent=files.length>1?`Mandando ${i+1} de ${files.length}…`:'Mandando…'; const x=await PUENTE.archivo(files[i], files[i].name); if(x.ok) bien++; else { mal=PUENTE.porque(x, '«'+files[i].name+'»'); if(x.error!=='grande') break; } }
+  st.textContent=[bien?(bien>1?`Listo, mandé ${bien}. Te quedan arriba, en la barra de la compu.`:'Listo. Te queda arriba, en la barra de la compu.'):'', mal].filter(Boolean).join(' '); buzz(bien?[30,40,30]:20); }
+$('pteFoto').onclick=()=>$('pteIn').click();
+$('pteIn').onchange=()=>{ const fs=[...$('pteIn').files]; $('pteIn').value=''; pteMandar(fs); };
+$('pteSeguir').onclick=()=>{ closeSheets(); puenteHacer('charla'); };
+$('pteTraer').onclick=()=>{ closeSheets(); puenteHacer('traer'); };
+$('pcChip').onclick=()=>puenteHacer('charla');
+function pcChipPintar(){ const c=$('pcChip'); if(c) c.hidden=!(PUENTE.otro() && hist.length>1); }
+setInterval(pcChipPintar, 4000); setTimeout(pcChipPintar, 1600);
+if(!PANEL && location.hash==='#puente'){ window.history.replaceState(null,'',location.pathname); setTimeout(()=>{ toast('Buscando lo que te mandaste…'); try{ FSync.poll(); }catch(e){} }, 1500); }
 function celuMsg(o){
+  if(['archivo','seguir','dame'].includes(o.k)){ PUENTE.llego(o); return; }
   if(o.k==='dijo' && o.t){ WK.dijo(o.t, o.n); return; }
   if(o.k==='guardia' && o.est){ LS.set('tabGuardia', {on:!!o.on, at:Date.now()}); if(openSheet==='tablet') renderTablet(); try{ renderHoy(); }catch(e){} return; }
   if(o.k==='guardia' && !o.est){ LS.set('tabGuardia', {on:true, at:Date.now()}); guardiaFoto(o); return; }

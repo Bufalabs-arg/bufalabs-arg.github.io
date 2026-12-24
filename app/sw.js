@@ -1,9 +1,9 @@
 // FRIDAY Móvil: abre aunque no haya internet y se actualiza sola cuando sí hay.
-const CACHE='friday-movil-73';
+const CACHE='friday-movil-77';
 const DATOS='friday-datos';   // lo que el celu le deja al service worker (qué avisar y a qué hora): no se borra al actualizar
 const SHELL=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install', e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())); });
-self.addEventListener('activate', e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE && k!==DATOS).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
+self.addEventListener('activate', e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE && k!==DATOS && k!=='friday-llego').map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
 self.addEventListener('fetch', e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET' || u.origin!==location.origin) return;   // las llamadas a Groq, Spotify, etc. van directo

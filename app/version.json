@@ -1,11 +1,21 @@
 {
- "version": "7.6",
- "titulo": "Hablo más como persona",
+ "version": "7.7",
+ "titulo": "Seguí donde estabas",
  "items": [
   {
-   "icono": "💬",
-   "titulo": "Menos bot",
-   "texto": "Se terminaron los «todos los sistemas funcionando» y los «¿en qué te ayudo?» de siempre. Te saludo y te contesto como cualquiera."
+   "icono": "🔁",
+   "titulo": "Lo que empezás acá, lo seguís en la compu",
+   "texto": "Decime «seguimos en la compu» y la charla te espera ahí. Al revés también: «traé lo de la compu»."
+  },
+  {
+   "icono": "📎",
+   "titulo": "Fotos y archivos, de un lado al otro",
+   "texto": "Desde «Tu compu» mandás una foto o un archivo y te queda arriba, en la barra. Y desde la barra me los mandás al celu."
+  },
+  {
+   "icono": "✨",
+   "titulo": "Más prolija",
+   "texto": "Todas las pantallas tienen para volver, «Tu día» se ve entero y los botones chicos son más fáciles de tocar."
   }
  ]
 }
