@@ -1569,7 +1569,7 @@ var PENSAR=(()=>{
 // que no entrenan con eso. A Gemini gratis (y a los cerebros extra) les llega tapado.
 window.SIN_GEMINI=(function(){ const K='friday:sinGemini'; let L=[], re=null; try{ L=JSON.parse(localStorage.getItem(K)||'[]')||[]; }catch(e){}
   const esc=t=>JSON.stringify(t).slice(1,-1).replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');
-  const arma=()=>{ const l=L.slice().sort((a,b)=>b.length-a.length).map(esc); re=null; if(l.length) try{ re=new RegExp('(?<=\\\\[nrt]|[^\\p{L}\\p{N}+/=\\\\]|^)(?:'+l.join('|')+')(?![\\p{L}\\p{N}+/=])','gu'); }catch(e){ re=new RegExp('(?:'+l.join('|')+')','gu'); } };
+  const arma=()=>{ const l=L.slice().sort((a,b)=>b.length-a.length).map(esc); re=null; if(l.length) try{ re=new RegExp('(?<=\\\\[nrt]|[^\\p{L}\\p{N}+/=\\\\]|^)(?:'+l.join('|')+')(?![\\p{L}\\p{N}+/=])','giu'); }catch(e){ re=new RegExp('(?:'+l.join('|')+')','giu'); } };
   arma();
   return {
     suma(a){ let n=0; for(let t of a||[]){ t=String(t||'').trim(); if(t.length<4 || L.includes(t)) continue; L.push(t); n++; } if(!n) return; L=L.slice(-240); arma(); try{ localStorage.setItem(K, JSON.stringify(L)); }catch(e){} },
@@ -3133,7 +3133,7 @@ Si hay algo, respondé UNA o dos frases cortas, hablándole directo, como lo dir
 // ================================================================ FRIDAY Casa: la tablet de la casa
 // App propia (no necesita la compu). Con la compu prendida suma lo que la compu sabe (avisos, lo que suena),
 // y si no armaste el servicio de Cloudflare, las luces van por la compu.
-const VERSION='9.2';
+const VERSION='9.3';
 // ================================================================ FRIDAY EN LA XBOX (Casa 8.5)
 // Pedro (15/12): «creemos una app de FRIDAY para Xbox One S». Elegimos la página en Edge: anda en el
 // modo normal de la consola (no hace falta el modo desarrollador, que no deja jugar) y se ancla al

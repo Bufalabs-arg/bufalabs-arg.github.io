@@ -1330,7 +1330,7 @@ var PENSAR=(()=>{
 // que no entrenan con eso. A Gemini gratis (y a los cerebros extra) les llega tapado.
 window.SIN_GEMINI=(function(){ const K='friday:sinGemini'; let L=[], re=null; try{ L=JSON.parse(localStorage.getItem(K)||'[]')||[]; }catch(e){}
   const esc=t=>JSON.stringify(t).slice(1,-1).replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');
-  const arma=()=>{ const l=L.slice().sort((a,b)=>b.length-a.length).map(esc); re=null; if(l.length) try{ re=new RegExp('(?<=\\\\[nrt]|[^\\p{L}\\p{N}+/=\\\\]|^)(?:'+l.join('|')+')(?![\\p{L}\\p{N}+/=])','gu'); }catch(e){ re=new RegExp('(?:'+l.join('|')+')','gu'); } };
+  const arma=()=>{ const l=L.slice().sort((a,b)=>b.length-a.length).map(esc); re=null; if(l.length) try{ re=new RegExp('(?<=\\\\[nrt]|[^\\p{L}\\p{N}+/=\\\\]|^)(?:'+l.join('|')+')(?![\\p{L}\\p{N}+/=])','giu'); }catch(e){ re=new RegExp('(?:'+l.join('|')+')','giu'); } };
   arma();
   return {
     suma(a){ let n=0; for(let t of a||[]){ t=String(t||'').trim(); if(t.length<4 || L.includes(t)) continue; L.push(t); n++; } if(!n) return; L=L.slice(-240); arma(); try{ localStorage.setItem(K, JSON.stringify(L)); }catch(e){} },
@@ -2835,9 +2835,9 @@ const SIESTA = (() => {
 
 <script>
 'use strict';
-const VERSION='8.0';
+const VERSION='8.1';
 // Lo nuevo de esta versión: lo muestra la mini presentación y, publicado en version.json, el aviso de actualización
-const NOVEDADES_M={"version": "8.0", "titulo": "La agenda, más cerca", "items": [{"icono": "📅", "titulo": "Tu agenda en un toque", "texto": "En la compu ahora se conecta con un botón, y si están vinculadas la ves también acá."}, {"icono": "👂", "titulo": "Te reconozco acá mismo", "texto": "Con manos libres reconozco «Friday» en el propio celu. Buena parte de lo que se habla cerca y no es para mí queda ahí, y la tele me gasta mucho menos cupo."}, {"icono": "👋", "titulo": "Empezar es más fácil", "texto": "Si es tu primera vez, te pregunto el nombre y arrancamos. La cuenta la podés crear después."}]};
+const NOVEDADES_M={"version": "8.1", "titulo": "La agenda, más cerca", "items": [{"icono": "📅", "titulo": "Tu agenda en un toque", "texto": "En la compu ahora se conecta con un botón, y si están vinculadas la ves también acá."}, {"icono": "👂", "titulo": "Te reconozco acá mismo", "texto": "Con manos libres reconozco «Friday» en el propio celu. Buena parte de lo que se habla cerca y no es para mí queda ahí, y la tele me gasta mucho menos cupo."}, {"icono": "👋", "titulo": "Empezar es más fácil", "texto": "Si es tu primera vez, te pregunto el nombre y arrancamos. La cuenta la podés crear después."}]};
 const PANEL=!!window.__PANEL;   // panel.html: la tablet de la casa (todo por voz)
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fm.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
