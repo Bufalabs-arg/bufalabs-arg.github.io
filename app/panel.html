@@ -911,7 +911,7 @@ body.ambvid #ytbox iframe{transform:none}
   .coc{grid-template-columns:1fr}
   .tips{display:none}
   .talk{grid-template-columns:1fr;justify-items:center;text-align:center;gap:20px;height:min(66vh,760px);padding:30px 36px 40px}
-  .cols{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr;align-content:start}
   .music{grid-template-columns:1fr}
   .devs{grid-template-columns:repeat(2,1fr)}
   .setup{grid-template-columns:1fr;text-align:center;justify-items:center;gap:3vh}
@@ -988,6 +988,23 @@ body.chica .celuChip{display:none}
 @media (max-width:1000px){ .tl-cols,.gd-cols{grid-template-columns:1fr} }
 
 /* 6.5: GIFs */
+.app-ic.chico small,.ctl .dev small,.wfc small,.wfc em,.gcard small,.phud small,.cring small,.yo .dijo .q{font-size:14.5px}
+.gcard small,.phud small{letter-spacing:.02em;text-transform:none}
+#icForm{margin:22px 0 0}#icForm .go,.addrow .go{min-height:54px;padding:0 24px;border:0;border-radius:27px;background:var(--friday);color:#04121f;font:600 18px var(--text)}
+.icw .talkcap{text-align:left;margin:12px 2px 18px}
+#pteOv{position:fixed;inset:0;z-index:88;display:none;grid-template-rows:minmax(0,1fr) auto;background:#04070e}
+#pteOv.on{display:grid}
+#pteOvC{display:grid;place-items:center;min-height:0;padding:18px 18px 0}
+#pteOvC img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:18px}
+.ptdoc{text-align:center;font-size:110px;color:#fff}.ptdoc b{display:block;font:600 28px var(--text,system-ui);overflow-wrap:anywhere}.ptdoc small{font-size:18px;opacity:.65}
+#pteOvB{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+#pteOvB button{min-height:56px;min-width:56px;padding:0 22px;border-radius:18px;border:1px solid var(--edge);background:var(--card-2);color:var(--ink);font:600 18px var(--text,system-ui)}
+#pteOvB .pri{background:var(--accent,#FFB547);border-color:transparent;color:#1b1206}#pteOvB span{color:#fff;opacity:.75;font-size:18px}
+.ptgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.ptgrid button{aspect-ratio:1;padding:0;border:1px solid var(--edge);border-radius:22px;overflow:hidden;background:var(--card-2);color:var(--ink);display:grid;place-content:center;gap:8px}
+.ptgrid img{width:100%;height:100%;object-fit:cover}.ptgrid button:has(img){display:block}.ptgrid i{font:normal 56px/1 system-ui}.ptgrid b{padding:0 12px;font:600 15px var(--text,system-ui);overflow-wrap:anywhere}
+.ptvacio{max-width:560px;margin:8vh auto 0;text-align:center;font-size:20px;line-height:1.5}.ptvacio i{font:normal 72px/1.2 system-ui;display:block}.ptvacio>b{font-size:26px}.ptvacio p{opacity:.75}
+.fface svg{overflow:visible}
 #gifOv{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(2,6,14,.82);backdrop-filter:blur(6px)}
 #gifOv.on{display:grid}
 #gifOv figure{margin:0;text-align:center}
@@ -1059,7 +1076,7 @@ body.home .brand b{opacity:.55}
 .app-ic .tile svg{filter:none;width:48%;height:48%}
 .app-ic.live .tile{box-shadow:0 0 0 2px var(--t);border-color:transparent}
 .app-ic b{font:600 14px/1.1 var(--text);color:var(--ink-2)}
-.app-ic small{font-size:12px;margin-top:-4px}
+.app-ic small{font-size:14px;margin-top:-4px}
 .app-ic.chico{display:none}
 .app-ic .badge{min-width:22px;height:22px;font-size:13px;line-height:22px;top:-5px;right:-5px}
 .app-ic.mas .tile{background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.18)}
@@ -1542,6 +1559,7 @@ var PENSAR=(()=>{
 </script>
 </head>
 <body class="home">
+<div id="pteOv" role="dialog" aria-label="Lo que llegó"><div id="pteOvC"></div><div id="pteOvB"></div></div>
 <div id="gifOv" role="dialog" aria-label="GIF"><figure><img id="gifOvImg" alt=""><figcaption id="gifOvT"></figcaption><small id="gifOvPie">GIFs de KLIPY</small></figure></div>
 
 <script>
@@ -1595,6 +1613,7 @@ var PENSAR=(()=>{
   <section class="win" id="win" aria-hidden="true">
     <header class="whead"><button class="back" id="winBack" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Inicio</button><div class="wic" id="winIc"></div><h2 id="winT"></h2><small id="winS"></small></header>
     <div class="wbody">
+      <div class="pane" data-app="llego"><div id="pteBox"></div></div>
       <div class="pane" data-app="casa"><article class="card" id="cCasa" data-k="casa"></article></div>
       <div class="pane" data-app="mus"><article class="card" id="cMus" data-k="mus"><h2>Música<small id="mSt"></small></h2>
         <div id="mEmpty"><p class="empty">No está sonando nada. Pedime algo: <q>Poné Soda Stereo</q>.</p><div class="chips sugs" id="mSugs"></div></div>
@@ -1616,7 +1635,7 @@ var PENSAR=(()=>{
       <div class="pane" data-app="tareas" id="pTar"></div>
     </div>
   </section>
-  <footer class="dock" id="dock"><div class="dface fface" id="dFace"></div><div class="status" id="status"><i></i><span>Lista</span></div><button type="button" class="celuChip" id="celuChip" aria-label="Cómo hablarme desde el celu">📱 Hablame desde el celu</button><form class="escr" id="escr" autocomplete="off"><button type="button" class="escrFoto" id="escrFoto" aria-label="Mandarle fotos, GIFs o un video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></button><input type="file" id="escrFotoIn" accept="image/*,video/*" multiple hidden><input id="escrIn" type="text" enterkeyhint="send" maxlength="400" placeholder="Escribile a FRIDAY…" aria-label="Escribile a FRIDAY"><button type="submit" aria-label="Mandar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form><div class="dline" id="dline"></div></footer>
+  <footer class="dock" id="dock"><div class="dface fface" id="dFace"></div><div class="status" id="status"><i></i><span>Lista</span></div><button type="button" class="celuChip" id="celuChip" aria-label="Cómo hablarme desde el celu">📱 Hablame desde el celu</button><form class="escr" id="escr" autocomplete="off"><button type="button" class="escrFoto" id="escrFoto" aria-label="Mandarle fotos, GIFs o un video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></button><input type="file" id="escrFotoIn" accept="image/*,video/*" multiple hidden><input id="escrIn" type="text" enterkeyhint="send" maxlength="400" placeholder="Escribime…" aria-label="Escribile a FRIDAY"><button type="submit" aria-label="Mandar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form><div class="dline" id="dline"></div></footer>
 </div>
 <div class="talk" id="talk" aria-live="polite"><div class="fwrap"><div id="face" class="fface" aria-label="FRIDAY"></div></div>
   <div class="tx"><p class="you" id="you"></p><p class="her" id="her"></p><div class="hint" id="hint"></div></div></div>
@@ -1702,6 +1721,9 @@ var PENSAR=(()=>{
       <div class="seg" data-k="mueve"><button type="button" data-v="si">Sí</button><button type="button" data-v="no">Quieta abajo</button></div>
       <p class="lbl">Mostrar el cielo cuando nadie le habla</p>
       <div class="seg" data-k="ambMin"><button type="button" data-v="2">A los 2 min</button><button type="button" data-v="5">A los 5 min</button><button type="button" data-v="15">A los 15 min</button><button type="button" data-v="0">Nunca</button></div></section>
+    <section><h3>Las fiestas</h3>
+      <p class="lbl">El gorrito, la nieve y la cuenta regresiva a las 12. Solo en diciembre.</p>
+      <div class="seg" data-k="fiestas"><button type="button" data-v="si">Sí</button><button type="button" data-v="no">No</button></div></section>
     <section><h3>Conexiones</h3><ul class="conns" id="conns"></ul>
       <p class="note" id="shareNote"></p>
       <button class="ghost" id="setCta" type="button" style="border-color:rgba(140,190,255,.45)">🔐 Tu cuenta de BufaLabs</button><button class="ghost" id="setLink" type="button">Compartir con la compu y el celu</button><button class="ghost" id="setQR" type="button">Configurar desde el celu</button><button class="ghost" id="setCelu" type="button">Hablarme desde el celu</button><button class="ghost" id="setReload" type="button">Volver a cargar</button><button class="ghost" id="setChq" type="button">Hacer el chequeo</button></section>
@@ -1947,7 +1969,7 @@ const FSync={
       const all=new Uint8Array(12+ct.length); all.set(iv); all.set(ct,12);
       const msg=await this.seal(Object.assign({f:this.cfg.dev, n:this.hooks.name||'', dk:this.hooks.kind||'', vr:this.hooks.ver||''}, head));
       const r=await fetch(this.cfg.server+'/'+this.topic, {method:'PUT', body:all, headers:{'X-Filename':name||'f.bin', 'X-Message':msg, 'X-Firebase':'no'}});
-      if(r.ok){ this.okAt=Date.now(); this.lastErr=''; } return r.ok; }catch(e){ this.lastErr='sin conexión'; return false; } },
+      if(r.ok){ this.okAt=Date.now(); this.lastErr=''; } else this.lastErr='ntfy '+r.status; return r.ok; }catch(e){ this.lastErr='sin conexión'; return false; } },
   async openFile(url){
     const r=await fetch(url); if(!r.ok) throw new Error('ya no está (los adjuntos duran unas horas)');
     const u=new Uint8Array(await r.arrayBuffer());
@@ -2077,7 +2099,7 @@ const FSync={
     }
     if(o.k && !['d','h','q'].includes(o.k) && this.hooks.onMsg){
       // pedidos y avisos viejos (de cuando este aparato estaba apagado) no se hacen
-      if(!(o.to && o.to!==this.cfg.dev) && Math.abs(Date.now()-(o._t||Date.now()))<(o.k==='aviso'?600000:o.k==='guardia'?3*3600000:120000)){
+      if(!(o.to && o.to!==this.cfg.dev) && Math.abs(Date.now()-(o._t||Date.now()))<(o.k==='aviso'?600000:['guardia','archivo','seguir'].includes(o.k)?3*3600000:120000)){
         // sin esperar: un pedido que tarda (por ejemplo, uno que espera tu "sí") no traba los mensajes que siguen
         Promise.resolve().then(()=>this.hooks.onMsg(o)).catch(e=>console.warn(e));
       }
@@ -3092,7 +3114,7 @@ Si hay algo, respondé UNA o dos frases cortas, hablándole directo, como lo dir
 // ================================================================ FRIDAY Casa: la tablet de la casa
 // App propia (no necesita la compu). Con la compu prendida suma lo que la compu sabe (avisos, lo que suena),
 // y si no armaste el servicio de Cloudflare, las luces van por la compu.
-const VERSION='9.0';
+const VERSION='9.1';
 // ================================================================ FRIDAY EN LA XBOX (Casa 8.5)
 // Pedro (15/12): «creemos una app de FRIDAY para Xbox One S». Elegimos la página en Edge: anda en el
 // modo normal de la consola (no hace falta el modo desarrollador, que no deja jugar) y se ancla al
@@ -3590,6 +3612,7 @@ const palette=()=>({idle:[47,107,227]});
   LS.set('migrado',true);
 })();
 let S=Object.assign({tam:'auto', mueve:'si', reconocer:'hablar', name:'', city:'', lat:null, lon:null, groqKey:'', gemKey:'', micMode:'normal', vozFuerte:'no', mira:'no', miraMin:5, wake:true, autoAns:'no', patience:1.2, musicSrc:'youtube', voz:'elena', vozVel:'normal', subs:'normales', musicOut:'tablet', ambMin:2, worker:null, workerV:0, google:null, spotify:null, tv:null, music:'auto'}, LS.get('cfg',{}));
+if(!S.fiestas) S.fiestas='si';
 const SERVIDOR_BUFALABS='https://bufalabs.pedrobufager.workers.dev/openai/v1', GROQ_DIRECTO=API.groq;
 if(!S.groqKey) S.groqKey='bufalabs';   // sin llave propia: piensa con el servidor de BufaLabs
 S.reconocer='no'; S.mira='no';   // Casa 5.1: pantalla de control, sin cámara
@@ -3758,6 +3781,7 @@ function faceBuild(target){
     <g class="extra x-shades" opacity="0"><rect x="48" y="84" width="46" height="24" rx="9" fill="#1d1b22"/><rect x="106" y="84" width="46" height="24" rx="9" fill="#1d1b22"/><path d="M94 92h12" stroke="#1d1b22" stroke-width="5"/><path d="M56 90l10 -3" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></g>
     <g class="extra x-question" opacity="0"><text x="164" y="44" font-size="38" font-weight="700" fill="#fff" font-family="sans-serif">?</text></g>
     <g class="extra x-zz" opacity="0" fill="#fff" font-family="sans-serif" font-weight="700"><text x="150" y="44" font-size="22">z</text><text x="166" y="26" font-size="28">z</text></g>
+    <g class="fst"></g>
   </g></g></svg>`;
 }
 // ---------------------------------------------------------------- EMOCIONES (Casa 8.1)
@@ -4652,6 +4676,9 @@ function userSaid(text, how){
       setMode('thinking'); BLMSJ.mandar(bl.cuerpo, bl.tipo).then(r=>{ setMode('idle'); const f=BLMSJ.frase(r); say(f, r.ok?'happy':'worried'); pushHist('assistant', f); }); return; } }
   { const a=PER.antes(text); if(a===true){ $('you').innerHTML='<q>'+esc(text)+'</q>'; return; } if(typeof a==='string') text=a; }
   if(/^(que dia es( hoy)?|que fecha es( hoy)?|a que (dia|fecha) estamos)$/.test(norm(text).replace(/[¿?¡!.,]/g,' ').trim())){ $('you').innerHTML='<q>'+esc(text)+'</q>'; sayFast(text, 'Hoy es '+new Date().toLocaleDateString('es-AR',{weekday:'long', day:'numeric', month:'long'})+'.'); return; }
+  { const f=FIESTA.voz(text); if(f){ $('you').innerHTML='<q>'+esc(text)+'</q>'; if(f.di) sayFast(text, f.di, 'happy'); if(f.haz) f.haz(); return; } }
+  { const q=PUENTE.pide(text); if(q){ $('you').innerHTML='<q>'+esc(text)+'</q>'; const k=PUENTE.a; if(q==='archivo') pushHist('user', text); puenteHacer(q, k); return; } }
+  if(/^(friday |che )?(mostra(me)?|abri|ver) (las fotos|la foto|lo) que (llego|llegaron|mande|me mandaron|mandaron|mandamos)/.test(norm(text))){ osOpen('llego'); sayFast(text, 'Acá están.', 'happy'); return; }
   $('you').innerHTML='<q>'+esc(text)+'</q>';
   try{ emoSentir(text); }catch(e){}
   const nf=norm(text);
@@ -5107,7 +5134,299 @@ async function compuPedir(que){
   const t=String(r.text||(r.notes||[]).join(' ')||'').trim();
   return t ? 'La compu hizo lo que le pediste y contestó: «'+t.slice(0,600)+'»' : 'La compu dijo que lo hizo.';
 }
+// ================================================================ LAS FIESTAS (compu 107.53 · celu 7.8 · tablet 9.1)
+// Del 8 al 25 de diciembre es Navidad y del 26 al 1 de enero, Año Nuevo: gorrito, nieve, la cuenta
+// regresiva a las 12 y los fuegos. Se prende y se apaga sola, y se puede apagar («sacá lo de Navidad»).
+// El mismo módulo en las tres; lo que cambia lo pone cada una en init().
+// Tres reglas: no tapa lo que estás leyendo, no se mueve si pediste menos movimiento, y no da por
+// hecho que el otro la está pasando bien.
+var FIESTA=(()=>{
+  const F={}; let A={on:()=>true, nombre:()=>'', decir:()=>{}, habla:()=>true, libre:()=>true, nieve:()=>true, guardar:()=>{}, leer:()=>null, pendientes:()=>({compras:[],recs:[]})};
+  F.reloj=()=>new Date();
+  const quieto=()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
+  F.epoca=d=>{ d=d||F.reloj(); const m=d.getMonth(), x=d.getDate(); return m===11 && x>=8 && x<=25 ? 'navidad' : (m===11 && x>=26) || (m===0 && x===1) ? 'anio' : ''; };
+  F.on=()=>{ try{ return !!(F.epoca() && A.on()); }catch(e){ return false; } };
+  F.gorrito=()=>F.on()?F.epoca():'';
+  const esNoche=d=>d.getMonth()===11 && (d.getDate()===24 || d.getDate()===31);
+  const esDia=d=>(d.getMonth()===11 && d.getDate()===25) || (d.getMonth()===0 && d.getDate()===1);
+  // segundos hasta las 12 de la próxima fiesta
+  F.faltan=(cual, d)=>{ d=d||F.reloj(); const y=d.getFullYear(); const f=cual==='anio' ? new Date(y+1,0,1) : new Date(y + (d>=new Date(y,11,25)?1:0),11,25); return Math.max(0,(f-d)/1000); };
+  const saludo=d=>d.getMonth()===0 ? '¡Feliz año' : '¡Feliz Navidad';
+  F.saludo=(d)=>{ d=d||F.reloj(); const n=A.nombre(); return saludo(d)+(n?', '+n:'')+'!'; };
+
+  // ---------------------------------------------------------------- el gorrito
+  // en un canvas: (0, arriba) es el medio del borde de arriba de la cabeza y R, su tamaño
+  F.gorro=(c, R, arriba, t)=>{
+    const e=F.gorrito(); if(!e) return; const vaiven=quieto()?0:Math.sin((t||0)*1.6)*.05;
+    c.save(); c.translate(R*.62, arriba+R*.16); c.rotate(.34); c.shadowBlur=0; c.globalAlpha=1; c.lineJoin='round'; c.lineCap='round';
+    if(e==='navidad'){
+      const g=c.createLinearGradient(-R*.5,0,R*.6,-R*.7); g.addColorStop(0,'#d81e34'); g.addColorStop(1,'#ff4d57');
+      c.fillStyle=g; c.beginPath(); c.moveTo(-R*.62,0); c.quadraticCurveTo(-R*.42,-R*.78,R*.12,-R*.8); c.quadraticCurveTo(R*.62,-R*.78,R*(.92+vaiven),-R*(.3-vaiven)); c.quadraticCurveTo(R*.66,-R*.5,R*.44,-R*.42); c.quadraticCurveTo(R*.58,-R*.2,R*.6,0); c.closePath(); c.fill();
+      c.strokeStyle='rgba(120,0,20,.28)'; c.lineWidth=R*.03; c.beginPath(); c.moveTo(R*.44,-R*.42); c.quadraticCurveTo(R*.3,-R*.36,R*.18,-R*.4); c.stroke();
+      c.fillStyle='#fff'; const l=[-.6,-.36,-.12,.12,.36,.6]; for(const x of l){ c.beginPath(); c.arc(x*R, (Math.abs(x)<.3?.03:0)*R, R*.155, 0, 7); c.fill(); }
+      c.beginPath(); c.arc(R*(.94+vaiven),-R*(.24-vaiven),R*.155,0,7); c.fill();
+      c.fillStyle='rgba(120,150,190,.18)'; c.beginPath(); c.arc(R*(.97+vaiven),-R*(.2-vaiven),R*.1,0,7); c.fill();
+    } else {   // de cotillón
+      c.fillStyle='#ffd257'; c.beginPath(); c.moveTo(-R*.42,0); c.lineTo(R*.42,0); c.lineTo(R*.04,-R*.95); c.closePath(); c.save(); c.fill(); c.clip();
+      c.strokeStyle='#ff5a7a'; c.lineWidth=R*.12; for(let i=-1;i<4;i++){ c.beginPath(); c.moveTo(-R*.6,-R*i*.3+R*.1); c.lineTo(R*.6,-R*i*.3-R*.2); c.stroke(); } c.restore();
+      c.fillStyle='#fff'; for(let i=0;i<5;i++){ c.beginPath(); c.arc(-R*.38+i*R*.19, 0, R*.075, 0, 7); c.fill(); }
+      c.fillStyle='#7de3ff'; for(let i=0;i<7;i++){ const a=i/7*Math.PI*2; c.beginPath(); c.arc(R*.04+Math.cos(a)*R*.1,-R*.97+Math.sin(a)*R*.1,R*.055,0,7); c.fill(); }
+    }
+    c.restore(); };
+  // lo mismo para la cara dibujada en SVG (200×200)
+  F.gorroSVG=()=>{ const e=F.gorrito(); if(!e) return ''; return e==='navidad'
+    ? '<g class="fst-g" transform="translate(136 34) rotate(18)"><path d="M-37 0Q-26-46 8-48Q38-46 56-18Q40-30 27-25Q35-12 36 0Z" fill="#e8283c"/><path d="M27-25Q18-21 11-24" fill="none" stroke="#78001433" stroke-width="2"/><g fill="#fff"><circle cx="-36" cy="0" r="9.4"/><circle cx="-21" cy="1" r="9.4"/><circle cx="-7" cy="2" r="9.4"/><circle cx="8" cy="2" r="9.4"/><circle cx="22" cy="1" r="9.4"/><circle cx="36" cy="0" r="9.4"/><circle cx="57" cy="-14" r="9.4"/></g></g>'
+    : '<g class="fst-g" transform="translate(136 32) rotate(18)"><path d="M-25 0L25 0L2-56Z" fill="#ffd257"/><path d="M-19-13L21-9M-13-28L15-24M-7-42L9-39" stroke="#ff5a7a" stroke-width="7"/><g fill="#fff"><circle cx="-23" cy="0" r="4.6"/><circle cx="-12" cy="0" r="4.6"/><circle cx="0" cy="0" r="4.6"/><circle cx="12" cy="0" r="4.6"/><circle cx="23" cy="0" r="4.6"/></g><circle cx="2" cy="-58" r="7" fill="#7de3ff"/></g>'; };
+
+  // ---------------------------------------------------------------- la nieve (o chispitas doradas)
+  let nv=null;
+  function capa(id, z){ const c=document.createElement('canvas'); c.id=id; c.setAttribute('aria-hidden','true'); c.style.cssText=`position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:${z}`; document.body.appendChild(c); return c; }
+  function nieve(){
+    const va=F.on() && A.nieve() && !quieto() && !document.hidden && !fg;
+    if(!va){ if(nv){ nv.c.style.opacity='0'; if(!F.on() || quieto()){ cancelAnimationFrame(nv.r); nv.c.remove(); nv=null; } else nv.pausa=true; } return; }
+    if(nv){ nv.c.style.opacity='1'; if(nv.pausa){ nv.pausa=false; nv.ult=0; nv.r=requestAnimationFrame(nv.cuadro); } return; }
+    const c=capa('fstNieve', A.z||2); c.style.transition='opacity .8s'; const x=c.getContext('2d'), n=Math.min(46, Math.round(innerWidth*innerHeight/16000)); const l=[];
+    for(let i=0;i<n;i++) l.push({x:Math.random(), y:Math.random(), r:.8+Math.random()*1.9, v:.018+Math.random()*.03, f:Math.random()*7, o:.25+Math.random()*.5});
+    nv={c, ult:0, pausa:false}; nv.cuadro=now=>{ if(!nv || nv.pausa) return; nv.r=requestAnimationFrame(nv.cuadro); if(now-nv.ult<42) return; const dt=nv.ult?Math.min(.1,(now-nv.ult)/1000):.04; nv.ult=now;
+      const W=innerWidth, H=innerHeight; if(c.width!==W||c.height!==H){ c.width=W; c.height=H; } x.clearRect(0,0,W,H); const oro=F.epoca()==='anio';
+      for(const p of l){ p.y+=p.v*dt; if(p.y>1.02){ p.y=-.02; p.x=Math.random(); } const px=(p.x+Math.sin(now/2600+p.f)*.012)*W; x.globalAlpha=oro?p.o*(.45+.55*Math.abs(Math.sin(now/700+p.f))):p.o; x.fillStyle=oro?'#ffd98a':'#fff'; x.beginPath(); x.arc(px,p.y*H,p.r,0,7); x.fill(); } };
+    nv.r=requestAnimationFrame(nv.cuadro); }
+
+  // ---------------------------------------------------------------- los fuegos
+  let fg=null; const PAL=['#ffd257','#ff5a7a','#7de3ff','#8dffb0','#c79bff','#ffffff','#ff9a3c'];
+  F.fuegos=(seg, titulo)=>{
+    if(fg) F.basta(); const d=document.createElement('div'); d.id='fstFuegos'; d.setAttribute('role','status');
+    d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:radial-gradient(120% 90% at 50% 100%,rgba(24,16,48,.86),rgba(4,6,16,.9));display:grid;place-items:center;opacity:0;transition:opacity .5s;cursor:pointer';
+    const c=document.createElement('canvas'); c.style.cssText='position:absolute;inset:0;width:100%;height:100%'; c.setAttribute('aria-hidden','true'); d.appendChild(c);
+    if(titulo){ const h=document.createElement('div'); h.textContent=titulo; h.style.cssText='position:relative;padding:0 24px;text-align:center;color:#fff;font-weight:800;font-size:clamp(38px,8.5vw,108px);line-height:1.08;font-family:inherit;letter-spacing:-.02em;text-shadow:0 0 44px rgba(255,190,90,.75),0 2px 14px rgba(0,0,0,.6);text-wrap:balance'; d.appendChild(h); }
+    d.onclick=()=>F.basta(); document.body.appendChild(d); requestAnimationFrame(()=>d.style.opacity='1');
+    const x=c.getContext('2d'), P=[], t0=performance.now(); let ult=t0, prox=0; seg=seg||14; fg={d, r:0, t:0}; nieve();
+    const W=()=>c.width, H=()=>c.height, k=Math.min(1.5, devicePixelRatio||1);
+    const revienta=(px,py)=>{ const col=PAL[Math.random()*PAL.length|0], c2=PAL[Math.random()*PAL.length|0], n=58, v=(.2+Math.random()*.14)*Math.min(W(),H()), forma=Math.random(); for(let i=0;i<n;i++){ const a=i/n*Math.PI*2, q=forma<.3?1:.35+Math.random()*.65; P.push({x:px,y:py,vx:Math.cos(a)*v*q,vy:Math.sin(a)*v*q,v:0,d:1.3+Math.random()*.8,c:i%3?col:c2}); } };
+    if(quieto()){ fg.t=setTimeout(()=>F.basta(), Math.min(seg,7)*1000); return; }
+    const cuadro=now=>{ if(!fg) return; fg.r=requestAnimationFrame(cuadro); const w=Math.round(innerWidth*k), h=Math.round(innerHeight*k); if(c.width!==w||c.height!==h){ c.width=w; c.height=h; }
+      const dt=Math.min(.05,(now-ult)/1000), t=(now-t0)/1000; ult=now; if(document.hidden) return;
+      x.globalCompositeOperation='destination-out'; x.fillStyle=`rgba(0,0,0,${1-Math.pow(.006,dt)})`; x.fillRect(0,0,w,h); x.globalCompositeOperation='lighter';
+      if(t<seg-1.6 && t>prox && P.length<900){ prox=t+.28+Math.random()*.5; P.push({s:1, x:w*(.12+.76*Math.random()), y:h, ty:h*(.12+.34*Math.random()), vy:-h*(.85+Math.random()*.25)}); }
+      for(let i=P.length-1;i>=0;i--){ const p=P[i]; if(p.s){ const y0=p.y; p.y+=p.vy*dt; x.globalAlpha=.55; x.strokeStyle='#ffd48a'; x.lineWidth=2.2*k; x.lineCap='round'; x.beginPath(); x.moveTo(p.x,y0); x.lineTo(p.x,p.y); x.stroke(); if(p.y<=p.ty){ P.splice(i,1); revienta(p.x,p.y); } continue; }
+        p.v+=dt; if(p.v>p.d){ P.splice(i,1); continue; } p.vx*=1-1.5*dt; p.vy=p.vy*(1-1.5*dt)+h*.11*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; const q=1-p.v/p.d; x.globalAlpha=q*Math.min(1,.25+p.v*2.2); x.fillStyle=p.c; x.beginPath(); x.arc(p.x,p.y,(1+1.7*q)*k,0,7); x.fill(); }
+      if(t>seg) F.basta(); };
+    fg.r=requestAnimationFrame(cuadro); };
+  F.basta=()=>{ if(!fg) return; const f=fg; fg=null; cancelAnimationFrame(f.r); clearTimeout(f.t); f.d.style.opacity='0'; f.d.style.pointerEvents='none'; setTimeout(()=>f.d.remove(), 600); nieve(); };
+  F.fuegosOn=()=>!!fg;
+
+  // ---------------------------------------------------------------- la cuenta regresiva
+  let cr=null, demo=0;
+  function cartel(n){ if(!cr){ cr=document.createElement('div'); cr.id='fstCuenta'; cr.setAttribute('role','timer'); document.body.appendChild(cr); }
+    const grande=n<=10; cr.style.cssText=grande
+      ? 'position:fixed;inset:0;z-index:2147482999;display:grid;place-items:center;align-content:center;background:rgba(4,6,16,.88);color:#fff;font-family:inherit;pointer-events:none'
+      : 'position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:2147482999;padding:10px 20px;border-radius:999px;background:rgba(20,14,34,.94);border:1px solid rgba(255,210,87,.5);color:#fff;font-family:inherit;font-weight:700;font-size:18px;white-space:nowrap;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.5)';
+    cr.innerHTML=grande ? `<div style="font-size:clamp(150px,42vmin,460px);font-weight:800;line-height:1;color:#ffd257;text-shadow:0 0 60px rgba(255,190,90,.6);${quieto()?'':'animation:fstLate .9s cubic-bezier(.2,.9,.3,1.2)'}">${n}</div>` : `✨ Falta${n===1?'':'n'} ${n>60?Math.ceil(n/60)+' minutos':n+' segundos'} para las 12`; }
+  function sacarCartel(){ if(cr){ cr.remove(); cr=null; } }
+  F.cuenta=()=>{ demo=Date.now()+10400; tic(); };       // «hacé la cuenta regresiva»: una de mentira, de 10
+  const clave=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  F.festejar=(probando)=>{ const d=F.reloj(); sacarCartel(); const s=probando ? '¡Eh! ¡Quedó buenísimo!' : F.saludo(d); F.fuegos(probando?8:16, probando?'🎆':s);
+    if(!probando) A.guardar('fiestaSaludo', clave(d));
+    if(probando || A.habla()) setTimeout(()=>A.decir(probando ? s : s+' '+(d.getMonth()===0 ? (A.varios?'Que este año les salga todo lo que tienen ganas.':'Que este año te salga todo lo que tenés ganas.') : (A.varios?'Que la pasen lindo.':'Que la pases lindo.'))), 900); };
+  let antes=null;
+  function tic(){
+    try{
+      if(demo){ const n=Math.ceil((demo-Date.now())/1000); if(n<=0){ demo=0; F.festejar(true); } else cartel(Math.min(10,n)); return; }
+      if(!F.on()){ sacarCartel(); antes=null; nieve(); return; }
+      const d=F.reloj(); nieve();
+      if(esNoche(d)){ const n=Math.ceil(F.faltan(d.getDate()===31?'anio':'navidad', d)); if(n<=600 && n>0 && A.libre()) cartel(n); else sacarCartel(); antes=clave(d); return; }
+      sacarCartel();
+      if(esDia(d) && A.leer('fiestaSaludo')!==clave(d)){
+        const recien=d.getHours()===0 && d.getMinutes()<2 && antes;          // la viste llegar
+        if(recien ? A.libre() : (A.libre() && A.aca && A.aca())) F.festejar(); }
+      antes=clave(d);
+    }catch(e){ console.warn('fiesta', e); } }
+
+  // ---------------------------------------------------------------- hablando
+  const lim=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]/g,' ').replace(/\b(friday|che|por favor|porfa|dale)\b/g,' ').replace(/\s+/g,' ').trim();
+  const falta=s=>{ const h=Math.floor(s/3600), m=Math.floor(s%3600/60), D=Math.floor(s/86400); return D>=2 ? D+' días' : D===1 ? 'un día' : h>=1 ? (h===1?'una hora':h+' horas')+(m?' y '+(m===1?'un minuto':m+' minutos'):'') : m>=1 ? (m===1?'un minuto':m+' minutos') : Math.ceil(s)+' segundos'; };
+  const verbo=s=>/^(una hora|un minuto|un día)$/.test(falta(s))?'Falta':'Faltan';
+  // devuelve null si no era para acá, o {di, haz}
+  F.voz=text=>{ const n=lim(text); if(!n || n.length>80) return null; let m;
+    if((m=n.match(/^(?:cuanto (?:falta|queda)|que falta)(?: tiempo)? para (?:la |el |las |que sean las |que sea )?(navidad|nochebuena|noche buena|ano nuevo|fin de ano|12|doce)(?: de la noche)?$/))){
+      const d=F.reloj(), que=m[1]; if(/12|doce/.test(que)){ if(!esNoche(d)) return null; const s=F.faltan(d.getDate()===31?'anio':'navidad',d); return {di:`${verbo(s)} ${falta(s)} para las 12.`}; }
+      if(/noche ?buena/.test(que)){ if(d.getMonth()===11&&d.getDate()===24) return {di:'¡Es hoy! '+`Para las 12 faltan ${falta(F.faltan('navidad',d))}.`}; }
+      const anio=/ano/.test(que); if(!anio && d.getMonth()===11 && d.getDate()===25) return {di:'¡Es hoy! Feliz Navidad.'}; if(anio && d.getMonth()===0 && d.getDate()===1) return {di:'¡Ya estamos! Feliz año.'};
+      const s=F.faltan(anio?'anio':'navidad',d); return {di:`${verbo(s)} ${falta(s)} para ${anio?'Año Nuevo':'Navidad'}.`}; }
+    if(/^(?:saca|sacate|apaga|quita|quitate|basta de|no quiero|desactiva)(?:me|le)? (?:mas )?(?:lo de |las cosas de |los adornos de |todo lo de |el modo |la decoracion de |el |la |los |las )?(?:navidad|navideno|ano nuevo|fiestas|las fiestas|gorro|gorrito|nieve|adornos|arbolito)$/.test(n)) return F.epoca()?{di:'Listo, lo saqué. Si lo querés de nuevo, decime «poné el gorrito».', haz:()=>A.poner(false)}:null;
+    if(/^(?:pone|ponete|poneme|prende|activa|volve a poner|quiero)(?:le)? (?:de nuevo )?(?:lo de |las cosas de |los adornos de |el modo |el |la |los |las )?(?:navidad|navideno|ano nuevo|fiestas|las fiestas|gorro|gorrito|nieve|adornos)(?: de nuevo| otra vez)?$/.test(n)) return F.epoca()?{di:'¡Ahí va!', haz:()=>A.poner(true)}:{di:'Eso me lo pongo en diciembre. Falta un poco.'};
+    if(/^(?:hace(?:me)?|arranca|mostrame|proba) (?:la |una )?cuenta regresiva$/.test(n)) return {di:'', haz:()=>F.cuenta()};
+    if(/^(?:tira|tirate|mostrame|hace|pone|quiero|lanza)(?:me)? (?:unos |los |mas )?(?:fuegos artificiales|fuegos|cohetes)$/.test(n)) return {di:'¡Ahí van!', haz:()=>F.fuegos(12)};
+    if(F.epoca() && /^(?:muy )?fel(?:iz|ices) (?:navidad|nochebuena|noche buena|ano(?: nuevo)?|fiestas)(?: para vos| a vos)?(?: tambien)?$/.test(n)){ const q=/ano/.test(n)?'¡Feliz año':/fiestas/.test(n)?'¡Felices fiestas':/noche/.test(n)?'¡Feliz Nochebuena':'¡Feliz Navidad', nm=A.nombre(); return {di:q+' para vos también'+(nm?', '+nm:'')+'!', haz:()=>F.fuegos(7)}; }
+    if(F.epoca() && /^(?:que|q) (?:me |nos )?falta(?:ria)?(?: comprar| hacer)?(?: para)? (?:esta noche|hoy a la noche|la cena|nochebuena|noche buena|navidad|ano nuevo|fin de ano|las fiestas)$/.test(n)){ const p=A.pendientes(), c=p.compras||[], r=p.recs||[], y=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' y '+l[l.length-1];
+      const L=[]; if(c.length) L.push(`En la lista te ${c.length===1?'queda':'quedan'} ${y(c.slice(0,6))}${c.length>6?' y '+(c.length-6)+' más':''}.`); if(r.length) L.push(`Y para hoy tenés ${y(r.slice(0,3).map(x=>`«${x}»`))}.`);
+      return {di:L.length?L.join(' ')+' ¿Sumo algo más?':'No tenés nada anotado. Decime qué falta y te lo voy sumando a la lista.'}; }
+    return null; };
+  F.ideas=()=>{ if(!F.on()) return []; const d=F.reloj(), h=d.getHours(), l=[]; if(esNoche(d)){ if(h>=8) l.push('¿Qué me falta para esta noche?'); if(h>=18) l.push('¿Cuánto falta para las 12?'); l.push(d.getDate()===24?'Armame un mensaje de Navidad para la familia':'Armame un mensaje de fin de año para mis amigos'); if(h>=17) l.push('Poneme música para la cena'); } else if(esDia(d)) l.push('Armame un mensaje para saludar a la familia'); else l.push(F.epoca()==='navidad'?'Ideas de regalos que no sean caros':'¿Qué puedo cocinar para Año Nuevo?'); return l; };
+  // para el cerebro: qué día es, sin que se ponga pesada con eso
+  F.nota=()=>{ const e=F.epoca(); if(!e) return ''; const d=F.reloj(), que=d.getMonth()===11&&d.getDate()===24?'Hoy es 24 de diciembre: a la noche es Nochebuena.':d.getMonth()===11&&d.getDate()===25?'Hoy es Navidad.':d.getMonth()===11&&d.getDate()===31?'Hoy es 31 de diciembre: a la noche se recibe el Año Nuevo.':d.getMonth()===0?'Hoy es 1 de enero.':'Son días de fiestas.';
+    return `\n${que} Nombralo solo si viene al caso. Si te pide un mensaje para saludar, escribilo como lo diría él: corto, cálido, sin frases hechas ni rimas, listo para copiar. No supongas que festeja, ni con quién, ni que la está pasando bien: hay gente para la que estas fechas son difíciles. Si te lo cuenta, acompañalo sin apurarlo a estar contento.\n`; };
+  F.init=a=>{ A=Object.assign(A,a); try{ const s=document.createElement('style'); s.textContent='@keyframes fstLate{0%{transform:scale(1.5);opacity:0}35%{opacity:1}100%{transform:scale(1)}}'; document.head.appendChild(s); }catch(e){}
+    setInterval(tic, 500); setTimeout(tic, 1500); document.addEventListener('visibilitychange', nieve); };
+  F.ya=()=>{ tic(); nieve(); };
+  return F;
+})();
+
+FIESTA.init({ varios:true, on:()=>S.fiestas!=='no', nombre:()=>famNombre(), z:3,
+  nieve:()=>document.body.classList.contains('home') && !amb.on && !Call.active && !setsOpen() && !durmiendo(),
+  poner:v=>{ S.fiestas=v?'si':'no'; saveS(); fiestaCaras(); try{ setsRender(); }catch(e){} FIESTA.ya(); },
+  guardar:(k,v)=>LS.set(k,v), leer:k=>LS.get(k,null), aca:()=>state.started && !amb.on,
+  // la noche del 24 la pantalla puede estar en el cielo o ser tarde: igual se festeja. Si la mandaste a dormir, no.
+  libre:()=>state.started && !Call.active && !setsOpen() && !durmiendo() && !guardia.on && Date.now()>protoSt.silencioUntil,
+  habla:()=>!durmiendo(), decir:t=>say(t, 'happy'),
+  pendientes:()=>{ const h=new Date(), z=n=>String(n).padStart(2,'0'), k=h.getFullYear()+'-'+z(h.getMonth()+1)+'-'+z(h.getDate()); return {compras:compras.filter(x=>!x.h).map(x=>x.t), recs:reminders.filter(x=>!x.done && String(x.at).slice(0,10)===k && new Date(x.at)>h).map(x=>x.texto)}; } });
+function fiestaCaras(){ const g=FIESTA.gorroSVG(); document.querySelectorAll('.fface .fst').forEach(x=>{ if(x.dataset.h!==g){ x.dataset.h=g; x.innerHTML=g; } }); }
+setInterval(fiestaCaras, 30000); setTimeout(fiestaCaras, 60);
+// ================================================================ EL PUENTE (compu 107.53 · celu 7.8 · tablet 9.1)
+// Lo que empezás en un aparato (compu, celu o tablet), lo seguís en otro: la charla, una foto, un archivo.
+// Viaja cifrado por el mismo camino que la memoria (FSync): el que lo lleva no puede abrirlo.
+// Un archivo espera unas 3 horas; si en ese rato no abrís el otro, hay que mandarlo de nuevo.
+// Es el mismo módulo en las tres apps: lo que cambia (dónde se ve, cómo se dice) lo pone cada una en init().
+var PUENTE=(()=>{
+  const P={ ult:null }; let A=null, lim={at:0, n:0};
+  P.init=a=>{ A=a; };
+  // k: a cuál ('pc' | 'celu' | 'tablet'). Sin k, el de siempre (A.otro)
+  const otro=k=>{ try{ return A && FSync.on() ? FSync.peersOf(k||A.otro)[0]||null : null; }catch(e){ return null; } };
+  P.el={pc:'la compu', celu:'el celu', tablet:'la tablet'}; P.al={pc:'a la compu', celu:'al celu', tablet:'a la tablet'}; P.del={pc:'de la compu', celu:'del celu', tablet:'de la tablet'};
+  P.sin=k=>!k || k===A.otro ? A.sinOtro : `No veo ${P.el[k]}. Entrá ahí con la misma cuenta de BufaLabs y se conectan solos.`;
+  const deQue=o=>{ let k=''; try{ k=FSync.kindOf(o.f); }catch(e){} return P.el[k] ? k : A.otro; };
+  P.otro=otro;
+  const TE=new TextEncoder(), TD=new TextDecoder();
+  P.peso=n=>n<1e3?n+' bytes':n<1e6?Math.round(n/1e3)+' KB':(n/1e6).toFixed(1).replace('.',',')+' MB';
+  // cuánto deja mandar el servicio de mensajes (lo dice él; si no contesta, lo decide al recibirlo)
+  P.limite=async()=>{
+    if(Date.now()-lim.at<3600000) return lim.n;
+    try{ const c=new AbortController(), t=setTimeout(()=>c.abort(), 5000); const r=await fetch(FSync.cfg.server+'/v1/account', {signal:c.signal, cache:'no-store'}); clearTimeout(t);
+      const j=await r.json(), l=(j&&j.limits)||{}, s=(j&&j.stats)||{}; let n=+l.attachment_file_size||0;
+      if(n && s.attachment_total_size_remaining>=0) n=Math.min(n, +s.attachment_total_size_remaining||0);
+      lim={at:Date.now(), n}; }catch(e){ lim={at:Date.now()-3300000, n:0}; }
+    return lim.n; };
+  const esFoto=(nb,mm)=>/^image\/(jpe?g|png|webp|bmp)$/i.test(mm||'')||/\.(jpe?g|png|webp|bmp)$/i.test(nb||'');
+  async function achicar(blob, lado, q){
+    const bm=await createImageBitmap(blob, {imageOrientation:'from-image'}), k=Math.min(1, lado/Math.max(bm.width,bm.height)), cv=document.createElement('canvas');
+    cv.width=Math.max(1,Math.round(bm.width*k)); cv.height=Math.max(1,Math.round(bm.height*k)); const x=cv.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height); x.drawImage(bm,0,0,cv.width,cv.height); try{ bm.close(); }catch(e){}
+    return new Promise(r=>cv.toBlob(r,'image/jpeg',q)); }
+  // manda un archivo. Devuelve {ok} o {error:'sin_otro'|'grande'|'red'|'vacio', max}
+  P.archivo=async(blob, nombre, k)=>{
+    const p=otro(k); if(!p) return {ok:false, error:'sin_otro'};
+    if(!blob || !blob.size) return {ok:false, error:'vacio'};
+    nombre=String(nombre||'archivo').replace(/[\\/]/g,'-').slice(-90); let mm=blob.type||'', b=blob, achicada=false;
+    const max=(await P.limite())||0, tope=max?max-2000:15e6;
+    if(b.size>tope && esFoto(nombre,mm)){
+      for(const [l,q] of [[2560,.86],[1920,.82],[1440,.78],[1080,.7]]){ let c=null; try{ c=await achicar(blob,l,q); }catch(e){ break; } if(c && c.size<=tope){ b=c; mm='image/jpeg'; nombre=nombre.replace(/\.[^.]+$/,'')+'.jpg'; achicada=true; break; } } }
+    if(b.size>tope) return {ok:false, error:'grande', max:tope, peso:blob.size};
+    const ok=await FSync.sendFile({k:'archivo', to:p.dev, nb:nombre, mm, tm:b.size}, new Uint8Array(await b.arrayBuffer()), 'a.bin');
+    if(!ok) return {ok:false, error:/413/.test(FSync.lastErr||'')?'grande':'red', peso:b.size};
+    tocarTimbre(k); return {ok:true, achicada, peso:b.size}; };
+  P.porque=(r,que,k)=>r.error==='sin_otro'?P.sin(k):r.error==='grande'?`${que||'Eso'} pesa ${P.peso(r.peso||0)} y por acá no pasa${r.max?` (hasta ${P.peso(r.max)})`:''}.`:r.error==='vacio'?`${que||'Eso'} está vacío.`:'No pude mandarlo: se cortó la conexión. Probá de nuevo.';
+  // ---- la charla
+  const limpia=t=>String(t||'').replace(/\[\[[^\]]*\]\]/g,'').replace(/^\(Aviso del sistema\)[\s\S]*/,'').trim();
+  P.juntar=()=>{ const l=[]; for(const m of (A.historia()||[]).slice(-14)){ if(!m || (m.role!=='user' && m.role!=='assistant') || typeof m.content!=='string') continue; const c=limpia(m.content).slice(0,1800); if(c) l.push([m.role==='user'?1:0, c]); } return l.slice(-12); };
+  P.tema=l=>{ const us=l.filter(x=>x[0]===1).map(x=>x[1].replace(/\s+/g,' ').replace(/^(che|friday|viernes)[,\s]+/i,'').trim()), u=us.slice().reverse().find(x=>x.split(' ').length>=5) || us.slice(-4).sort((a,b)=>b.length-a.length)[0]; if(!u) return ''; return u.length>70 ? u.slice(0,70).replace(/\s+\S*$/,'')+'…' : u.replace(/[.\s]+$/,''); };
+  P.charla=async(resp, k, dev)=>{
+    const p=dev?{dev}:otro(k); if(!p) return {ok:false, error:'sin_otro'};
+    const h=P.juntar(); if(!h.length){ if(resp) FSync.send({k:'seguir', to:p.dev, id:resp, nada:1}); return {ok:false, error:'nada'}; }
+    const cuerpo={h, at:Date.now()}, s=JSON.stringify(cuerpo), head={k:'seguir', to:p.dev, id:resp||''};
+    const ok = TE.encode(s).length<1900 ? await FSync.send(Object.assign(head, {d:cuerpo})) : await FSync.sendFile(head, TE.encode(s), 'c.bin');
+    if(ok && !resp) tocarTimbre(k);
+    return ok ? {ok:true, tema:P.tema(h)} : {ok:false, error:'red'}; };
+  // «traé lo que estaba hablando en la compu»
+  let espera=null;
+  P.traer=async(k)=>{ const p=otro(k); if(!p) return {ok:false, error:'sin_otro'};
+    const id=Math.random().toString(36).slice(2,9);
+    return new Promise(async res=>{ const fin=r=>{ if(espera && espera.id===id){ clearTimeout(espera.t); espera=null; } res(r); };
+      espera={id, fin, t:setTimeout(()=>fin({ok:false, error:'dormida'}), 14000)};
+      if(!(await FSync.send({k:'dame', to:p.dev, id}))) fin({ok:false, error:'red'}); }); };
+  P.sumar=(hist, l)=>{ // suma lo que falta, sin repetir lo que ya estaba (si va y vuelve, no se duplica)
+    const ya=new Set(hist.slice(-40).map(m=>m.role+'|'+limpia(m.content).slice(0,1800))), out=hist.slice();
+    for(const x of l){ if(!Array.isArray(x) || typeof x[1]!=='string') continue; const m={role:x[0]===1?'user':'assistant', content:x[1].slice(0,1800)}; if(!m.content || ya.has(m.role+'|'+m.content)) continue; out.push(m); }
+    return out; };
+  // ---- lo que llega. Devuelve true si era para el puente
+  P.llego=async o=>{
+    if(!A || !['archivo','seguir','dame'].includes(o.k)) return false;
+    if(!o.to || o.to!==FSync.cfg.dev) return true;
+    if(o.k==='dame'){ await P.charla(String(o.id||'x').slice(0,12), '', o.f); return true; }
+    if(o.k==='seguir'){
+      const e=o.id && espera && espera.id===o.id ? espera : null;
+      if(o.id && !e) return true;                       // lo pedí, me cansé de esperar y llegó tarde
+      if(o.nada){ if(e) e.fin({ok:false, error:'nada'}); return true; }
+      let d=o.d; if(!d && o._att){ try{ d=JSON.parse(TD.decode(await FSync.openFile(o._att))); }catch(x){ d=null; } }
+      const l=d && Array.isArray(d.h) ? d.h.slice(-12) : [];
+      if(!l.length){ if(e) e.fin({ok:false, error:'red'}); return true; }
+      P.ult={l, at:Date.now()}; await A.charla(l, P.tema(l), !!e, deQue(o)); if(e) e.fin({ok:true, tema:P.tema(l)}); return true; }
+    if(!o._att) return true;
+    let u; try{ u=await FSync.openFile(o._att); }catch(x){ A.perdido(String(o.nb||'un archivo').slice(0,90), deQue(o)); return true; }
+    await A.archivo({nombre:String(o.nb||'archivo').replace(/[\\/]/g,'-').slice(-90), mime:String(o.mm||'').slice(0,80), bytes:u, de:deQue(o)}); return true; };
+  // ---- que el celu suene aunque FRIDAY esté cerrada. Al servidor no le va nada de lo que mandás: solo que toque.
+  async function tocarTimbre(k){ if((k||A.otro)!=='celu') return; try{ const t=A.timbre && A.timbre(); if(!t || !t.id || !t.tok) return; const r=await fetch((A.servidor || BUFIA.SERVIDOR)+'/push/timbre', {method:'POST', headers:{'Content-Type':'application/json','X-Friday':A.quien()}, body:JSON.stringify({para:t.id, tok:t.tok, titulo:'Seguimos en el celu', texto:'Te mandaste algo desde '+P.el[A.yo||'pc']+'. Tocá para verlo.', url:'./#puente'})}); if(r.status===403) A.timbreNo(); }catch(e){} }
+  // ---- pedirlo hablando: 'charla' | 'traer' | 'archivo' | ''. En P.a queda con cuál: 'pc' | 'celu' | 'tablet'
+  const NOM={pc:'(?:compu|computadora|pc|notebook)', celu:'(?:celu|celular|telefono|cel)', tablet:'(?:tablet|tableta|tablette)'};
+  P.pide=(text)=>{ for(const k of [A.otro,...(A.otros||[])]){ const q=pide1(text, NOM[k]); if(q){ P.a=k; return q; } } return ''; };
+  const pide1=(text, alla)=>{
+    const n=' '+String(text||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]/g,' ').replace(/\b(friday|che|dale|bueno|por favor|porfa)\b/g,' ').replace(/\s+/g,' ').trim()+' ';
+    if(n.length>90) return '';
+    const S='(?:segui(?:mos|lo|la|r|rlo|rla)?|sigamos(?:lo|la)?|sigo|continuemos|continuamos|continua(?:r|lo|la)?)';
+    if(new RegExp(`^ (?:trae(?:me|te)?|pasa(?:me)?|segui|seguimos|sigamos|continua|quiero seguir|mostrame) (?:con )?(?:lo|la charla|eso)(?: que)?(?: (?:estaba(?:mos)?|venia(?:mos)?|veniamos) (?:hablando|charlando|viendo|haciendo))?(?: con vos)? (?:de|en|del) (?:la |el |mi )?${alla} $`).test(n)) return 'traer';
+    if(new RegExp(`^ (?:quiero |vamos a |podemos )?${S}(?: (?:con )?(?:esto|eso|la charla|hablando|charlando))? (?:en|por|desde|a) (?:la |el |mi )?${alla} $`).test(n)) return 'charla';
+    if(new RegExp(`^ (?:pasa|pasame|pasala|manda|mandame|mandala|lleva|llevate|llevala) (?:esta |la )?(?:charla|conversacion) (?:a |al |en )(?:la |el |mi )?${alla} $`).test(n)) return 'charla';
+    if(new RegExp(`^ (?:me voy|sigo|estoy) (?:al|en el|a la|en la|con el|con la) ${alla} (?:segui|seguimos|sigamos)(?: ahi| alla| por ahi)? $`).test(n)) return 'charla';
+    if(new RegExp(`^ (?:pasa|manda|envia)(?:me|melo|mela|melos|melas|lo|la|los|las)?(?: (?:esto|eso|este archivo|esta foto|la foto|las fotos|el archivo|los archivos|el pdf|el documento))? (?:a |al )(?:la |el |mi )?${alla} $`).test(n)) return 'archivo';
+    return ''; };
+  return P;
+})();
+
+// ---- en la tablet: la charla sigue en voz alta y las fotos van a la pantalla grande
+const pteAzar=l=>l[Math.floor(Math.random()*l.length)];
+const PTE='friday-llego', pteMem=[]; let pteCosas=[], pteI=0, pteUrl='';
+const pteFoto=x=>/^image\//.test(x.mime)||/\.(jpe?g|png|webp|gif)$/i.test(x.nombre);
+PUENTE.init({ yo:'tablet', otro:'celu', otros:['pc'], sinOtro:'No veo ningún celu. En el celu entrá con la misma cuenta de BufaLabs y se conectan solos.',
+  historia:()=>hist, quien:()=>CASA_ID||'casa-tablet00000', servidor:SERVIDOR_BUFALABS.replace(/\/openai\/v1$/,''),
+  timbre:()=>{ const c=PUENTE.otro('celu'); return c && LS.get('timbres',{})[c.dev] || null; },
+  timbreNo:()=>{ const c=PUENTE.otro('celu'), t=LS.get('timbres',{}); if(c){ delete t[c.dev]; LS.set('timbres',t); } },
+  charla:async(l, tema, pedida)=>{ hist=PUENTE.sumar(hist, l).slice(-24); LS.set('hist',hist); if(!pedida){ ambOff(); puenteDi(puenteSeguimos(tema)); } },
+  archivo:async f=>{ const x={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), nombre:f.nombre, mime:f.mime, at:Date.now(), blob:new Blob([f.bytes],{type:f.mime})};
+    try{ const c=await caches.open(PTE); await c.put('/llego/'+x.id, new Response(x.blob, {headers:{'Content-Type':f.mime||'application/octet-stream','X-Nombre':encodeURIComponent(f.nombre),'X-At':String(x.at)}})); }catch(e){ pteMem.unshift(x); }
+    pteCosas=await pteLista(); if(os.cur==='llego') renderLlego(); ambOff(); if(!Call.active) pteVer(0);
+    if(!durmiendo() && !Call.active && !speakingNow() && Date.now()-puenteDi.at>20000){ puenteDi.at=Date.now(); say(pteFoto(x)?`Llegó una foto ${PUENTE.del[f.de]}.`:`Llegó un archivo ${PUENTE.del[f.de]}.`, 'happy'); } },
+  perdido:(n,de)=>toast('«'+n+'» ya venció: mandalo de nuevo desde '+PUENTE.el[de], 6000) });
+function puenteDi(t){ say(t, 'happy'); pushHist('assistant', t); } puenteDi.at=0;
+function puenteSeguimos(tema){ return tema ? pteAzar([`Dale, seguimos por acá. Estábamos con «${tema}».`,`Acá estoy. Veníamos con «${tema}». ¿Cómo seguimos?`]) : pteAzar(['Dale, seguimos por acá.','Listo, lo agarro desde acá.']); }
+async function pteLista(){ const l=pteMem.slice(); try{ const c=await caches.open(PTE); for(const k of await c.keys()){ const q=await c.match(k), at=+q.headers.get('X-At')||0; if(Date.now()-at>7*86400000){ await c.delete(k); continue; } l.push({id:new URL(k.url).pathname.split('/').pop(), nombre:decodeURIComponent(q.headers.get('X-Nombre')||'archivo'), mime:q.headers.get('Content-Type')||'', at, blob:await q.blob()}); } }catch(e){} return l.sort((a,b)=>b.at-a.at).slice(0,24); }
+function pteVer(i){ const x=pteCosas[i]; if(!x) return pteCerrar(); pteI=i; if(pteUrl) URL.revokeObjectURL(pteUrl); pteUrl=''; const foto=pteFoto(x);
+  if(foto) pteUrl=URL.createObjectURL(x.blob); const n=pteCosas.length;
+  $('pteOvC').innerHTML=foto?`<img src="${pteUrl}" alt="${esc(x.nombre)}">`:`<div class="ptdoc">${/\.pdf$/i.test(x.nombre)?'📄':'📎'}<b>${esc(x.nombre)}</b><small>${PUENTE.peso(x.blob.size)}</small></div>`;
+  const k=['celu','pc'].filter(q=>PUENTE.otro(q));
+  $('pteOvB').innerHTML=(n>1?`<button type="button" data-pte="ant" aria-label="Anterior">‹</button><span>${i+1} de ${n}</span><button type="button" data-pte="sig" aria-label="Siguiente">›</button>`:'')
+    +(foto?'<button type="button" data-pte="que">¿Qué ves?</button>':'')+k.map(q=>`<button type="button" data-pte="${q}">Mandar ${PUENTE.al[q]}</button>`).join('')+'<button type="button" data-pte="guardar">Guardar</button><button type="button" data-pte="sacar">Borrar</button><button type="button" class="pri" data-pte="cerrar">Cerrar</button>';
+  $('pteOv').classList.add('on'); clearTimeout(pteVer.t); pteVer.t=setTimeout(pteCerrar, 10*60000); state.lastUser=Date.now(); }
+function pteCerrar(){ $('pteOv').classList.remove('on'); $('pteOvC').innerHTML=''; clearTimeout(pteVer.t); if(pteUrl){ URL.revokeObjectURL(pteUrl); pteUrl=''; } }
+let pteUs=[];
+async function renderLlego(){ const el=$('pteBox'); if(!el) return; pteCosas=await pteLista(); pteUs.forEach(u=>URL.revokeObjectURL(u)); pteUs=[];
+  el.innerHTML=pteCosas.length?`<div class="ptgrid">${pteCosas.map((x,i)=>{ let u=''; if(pteFoto(x)){ u=URL.createObjectURL(x.blob); pteUs.push(u); } return `<button type="button" data-ptei="${i}" aria-label="${esc(x.nombre)}">${u?`<img src="${u}" alt="">`:`<i>${/\.pdf$/i.test(x.nombre)?'📄':'📎'}</i><b>${esc(x.nombre)}</b>`}</button>`; }).join('')}</div><p class="note">Se borran solas a los 7 días.</p>`
+    :'<div class="ptvacio"><i>🖼️</i><b>Todavía no llegó nada</b><p>En el celu, abrí <b>Tablet</b> y tocá «Mandar una foto». O pasale una a FRIDAY y decile «mandala a la tablet».</p></div>'; }
+document.addEventListener('click', async e=>{ const t=e.target.closest&&e.target.closest('[data-pte],[data-ptei]'); if(!t){ if(e.target.id==='pteOv' || e.target.id==='pteOvC') pteCerrar(); return; }
+  if(t.dataset.ptei){ pteVer(+t.dataset.ptei); return; } const q=t.dataset.pte, x=pteCosas[pteI], n=pteCosas.length; if(q==='cerrar' || !x) return pteCerrar();
+  if(q==='ant' || q==='sig') return pteVer((pteI+(q==='sig'?1:n-1))%n);
+  const f=()=>new File([x.blob], x.nombre, {type:x.mime||'application/octet-stream'});
+  if(q==='que'){ pteCerrar(); const fs=await FOTOS.prepararVarios([f()]); if(!fs.length) return say(fs.error||'No pude abrirla.','confused'); FOTOS.recordar(fs); tabMirar(fs, '¿Qué ves en esta foto?'); return; }
+  if(q==='sacar'){ try{ const c=await caches.open(PTE); await c.delete('/llego/'+x.id); }catch(z){} const m=pteMem.findIndex(y=>y.id===x.id); if(m>=0) pteMem.splice(m,1); pteCosas=await pteLista(); if(pteCosas.length && $('pteOv').classList.contains('on')) pteVer(Math.min(pteI,pteCosas.length-1)); else pteCerrar(); if(os.cur==='llego') renderLlego(); return; }
+  if(q==='guardar'){ const u=URL.createObjectURL(x.blob), a=document.createElement('a'); a.href=u; a.download=x.nombre; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000); toast('La guardé en Descargas'); return; }
+  if(PUENTE.el[q]){ toast('Mandando…'); const z=await PUENTE.archivo(f(), x.nombre, q); toast(z.ok?'✔ Va en camino '+PUENTE.al[q]:PUENTE.porque(z,'«'+x.nombre+'»',q), 4500); } });
+// «seguimos en el celu», «traé lo de la compu», «mandala al celu» (la foto que estás viendo o la última que llegó)
+async function puenteHacer(q, k){
+  if(!PUENTE.otro(k)) return puenteDi(PUENTE.sin(k));
+  if(q==='charla'){ const x=await PUENTE.charla('', k); return puenteDi(x.ok?pteAzar([`Listo, te espero en ${PUENTE.el[k]}.`,`Dale, seguimos en ${PUENTE.el[k]}.`]):x.error==='nada'?'Todavía no charlamos de nada. Arrancá vos.':PUENTE.porque(x,'',k)); }
+  if(q==='archivo'){ if(!pteCosas.length) pteCosas=await pteLista(); const x=pteCosas[$('pteOv').classList.contains('on')?pteI:0]; if(!x) return puenteDi('No tengo ninguna foto para mandar.');
+    const z=await PUENTE.archivo(new File([x.blob], x.nombre, {type:x.mime}), x.nombre, k); return puenteDi(z.ok?`Listo, va ${PUENTE.al[k]}.`:PUENTE.porque(z,'Eso',k)); }
+  toast('Buscando lo que hablaban en '+PUENTE.el[k]+'…'); const x=await PUENTE.traer(k);
+  puenteDi(x.ok?puenteSeguimos(x.tema):x.error==='nada'?`En ${PUENTE.el[k]} no había nada empezado.`:x.error==='dormida'?`No me contesta ${PUENTE.el[k]}. Fijate que tenga FRIDAY abierta.`:PUENTE.porque(x,'',k)); }
 function onMsg(o){
+  if(['archivo','seguir','dame'].includes(o.k)){ PUENTE.llego(o); return; }
   if(o.k==='rtc'){ Call.onMsg(o); return; }
   if(jarvisMsg(o)) return;
   if(o.k==='oi'){ Turno.onMsg(o); return; }
@@ -5868,7 +6187,7 @@ const TAG_RE=/\[\[([A-ZÁÉÍÓÚ_]+)(?:\|([^\]]*))?\]\]/g;
 async function brain(text, extra, depth=0){
   if(!S.groqKey && !S.gemKey){ say('Me falta la llave del cerebro: se carga desde el celu.'); return; }
   setMode('thinking'); stopTalk(); tts.shown=''; capReset();
-  const msgs=[{role:'system', content:prompt()}, ...hist.slice(-8)];
+  const msgs=[{role:'system', content:prompt()+FIESTA.nota()+(PUENTE.otro('celu')||PUENTE.otro('pc')?'\nEstás unida al celu y a la compu: con «seguimos en el celu» o «en la compu» pasás esta charla para allá, con «traé lo del celu» la traés, y las fotos que mandan se ven en la pantalla.':'')}, ...hist.slice(-8)];
   if(extra) msgs.push({role:'user', content:extra});
   let spokenUpTo=0, full='';
   const onDelta=out=>{
@@ -6325,6 +6644,7 @@ function setsInit(){
       if(k==='vozFuerte'){ voiceBoostSet(v==='si'); setTimeout(()=>say(v==='si'?'Así sueno más fuerte. ¿Se escucha mejor?':'Volví a la voz normal.', 'happy'), 200); }
       if(k==='voiceLocal'){ tts.voice=null; say('Así sueno con esta voz.', 'happy'); }
       if(k==='subs' || k==='tam') setsApply();
+      if(k==='fiestas'){ fiestaCaras(); FIESTA.ya(); }
       if(k==='mira' || k==='miraMin') miraApply();
       if(k==='musicOut' && v==='tele' && !(S.tv && S.tv.screenId)) setTimeout(()=>{ if(workerOn() && (S.workerV||0)>=2) padShow(); }, 250);
       setsRender(); return; }
@@ -6503,14 +6823,14 @@ async function start(){
 // el buen día: armado acá mismo (rápido y sin gastar el cerebro)
 function greet(){
   const today=todayISO(), h=new Date().getHours();
-  if(LS.get('greet','')===today || h<6){ say(conFam('Hola')+'. Escríbanme acá abajo o háblenme desde FRIDAY en el celu.', 'happy'); tts.noFollow=true; return; }
+  if(LS.get('greet','')===today || h<6){ { const v=LS.get('vecesHola',0); LS.set('vecesHola',v+1); say(conFam('Hola')+(v<2?'. Escríbanme acá abajo o háblenme desde FRIDAY en el celu.':pteAzar(['. Acá estoy.','. ¿Cómo andan?','. ¿Qué hacemos?'])), 'happy'); } tts.noFollow=true; return; }
   LS.set('greet', today);
   const w=weather.data, parts=[conFam(h<13?'Buen día':h<20?'Buenas tardes':'Buenas noches')+'.'];
   if(w) parts.push(`En ${S.city||'la ciudad'} hay ${w.temp} grados, ${WMO_LARGO(w.code)}; hoy entre ${w.min} y ${w.max}${w.rainP>=40?', y puede llover':''}.`);
   const ev=gapp.ev.filter(e=>String(e.i).startsWith(today)); if(ev.length) parts.push('En la agenda: '+ev.slice(0,3).map(e=>e.d?e.t:`a las ${hhmm(new Date(e.i))}, ${e.t}`).join('; ')+'.');
   const cs=cumplesProx().filter(c=>c.dias===0); if(cs.length) parts.push(`Hoy cumple ${listaY(cs.map(c=>c.n))}.`);
   const sd=segDue()[0]; if(sd){ parts.push(sd.q.charAt(0).toUpperCase()+sd.q.slice(1)+(/[?]$/.test(sd.q)?'':'?')); sd.done=true; sd.doneAt=Date.now(); segSave(); }
-  else parts.push('Escríbanme acá abajo o háblenme desde el celu: abajo a la derecha les muestro cómo.');
+  else if(LS.get('vecesHola',0)<2) parts.push('Escríbanme acá abajo o háblenme desde el celu: abajo a la derecha les muestro cómo.');
   say(parts.join(' '), 'happy'); if(!sd) tts.noFollow=true;
 }
 // ================================================================ FRIDAY OS (by BUFALABS)
@@ -6538,13 +6858,14 @@ const OSI={
   guardia:SV('<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/>'),
   tele:SV('<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8.5 21h7M12 17v4"/><path d="M10.5 9v4l3.5-2z" fill="currentColor"/>'),
   compu:SV('<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/><path d="M7 12.5l2.5-3 2 2 3-4 2.5 3"/>'),
+  llego:SV('<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17"/>'),
   mic:SV('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',2)
 };
 const APPS=[
   {id:'casa', n:'Casa', t:'#FFB547'}, {id:'mus', n:'Música', t:'#FF5FA2'}, {id:'cocina', n:'Cocina', t:'#A3E635'}, {id:'tareas', n:'Tareas', t:'#FACC15'}, {id:'estudio', n:'Estudio', t:'#A78BFA'}, {id:'shop', n:'Compras', t:'#34D3C4'},
   {id:'agenda', n:'Agenda', t:'#FFB547'}, {id:'noti', n:'Noticias', t:'#FFC24B'},
   // de acá para abajo, las de vez en cuando: se dibujan más chicas
-  {id:'icom', n:'Intercom', t:'#FF8A3D', chico:1}, {id:'llamar', n:'Llamar', t:'#4ADE80', chico:1}, {id:'cam', n:'Cámara', t:'#F87171', chico:1}, {id:'guardia', n:'Guardia', t:'#FF6B7D', chico:1}, {id:'tele', n:'Tele', t:'#38BDF8', chico:1}, {id:'proto', n:'Protocolos', t:'#FFB547', chico:1}, {id:'compu', n:'Compu', t:'#5FD39A', chico:1}, {id:'cielo', n:'Cielo', t:'#7C8BFF', chico:1}
+  {id:'icom', n:'Intercom', t:'#FF8A3D', chico:1}, {id:'llamar', n:'Llamar', t:'#4ADE80', chico:1}, {id:'cam', n:'Cámara', t:'#F87171', chico:1}, {id:'guardia', n:'Guardia', t:'#FF6B7D', chico:1}, {id:'tele', n:'Tele', t:'#38BDF8', chico:1}, {id:'proto', n:'Protocolos', t:'#FFB547', chico:1}, {id:'compu', n:'Compu', t:'#5FD39A', chico:1}, {id:'llego', n:'Fotos', t:'#5BC8FF', chico:1}, {id:'cielo', n:'Cielo', t:'#7C8BFF', chico:1}
 ];
 const os={ cur:null, auto:false, at:0, talkHide:false, cam:null };
 const appOf=id=>APPS.find(a=>a.id===id);
@@ -6580,7 +6901,7 @@ function renderApps(){
   $('mini').hidden=!m;
   if(m){ $('miniT').textContent=m.title||''; $('miniA').textContent=(m.artist?m.artist+' · ':'')+({youtube:'en la tablet', tele:'en la tele', spotify:'Spotify', pc:'en la compu'}[m.src]||''); $('miniArt').style.backgroundImage=m.img?`url("${m.img}")`:'';
     const k=m.playing===false?'play':'pause'; if($('miniPP').dataset.k!==k){ $('miniPP').dataset.k=k; $('miniPP').innerHTML=OSI[k]; } $('miniPP').hidden=m.src==='pc'; }
-  const tp=$('tips'); if(tp && !tp.dataset.at || Date.now()-(+tp.dataset.at||0)>40000){ tp.dataset.at=Date.now(); const hs=HINTS(); const k=Math.floor(Date.now()/40000)%hs.length; tp.innerHTML=[hs[k], hs[(k+2)%hs.length]].map(t=>`<button type="button" data-say="${esc(t)}">«${esc(t)}»</button>`).join(''); }
+  const tp=$('tips'); if(tp && !tp.dataset.at || Date.now()-(+tp.dataset.at||0)>40000){ tp.dataset.at=Date.now(); const hs=HINTS(); const k=Math.floor(Date.now()/40000)%hs.length; tp.innerHTML=[FIESTA.ideas()[0]||hs[k], hs[(k+2)%hs.length]].map(t=>`<button type="button" data-say="${esc(t)}">«${esc(t)}»</button>`).join(''); }
 }
 // ---------------------------------------------------------------- YO, EN EL INICIO (Casa 8.3)
 // En vez de un tablero de íconos, el inicio es FRIDAY: su cara grande (con el color del ánimo) y
@@ -6663,7 +6984,7 @@ function focusCard(k){
 }
 function renderPane(id){
   if(!id) return;
-  if(id==='llamar') renderLlamar(); else if(id==='icom') renderIcom(); else if(id==='estudio') renderEst();
+  if(id==='llego') renderLlego(); else if(id==='llamar') renderLlamar(); else if(id==='icom') renderIcom(); else if(id==='estudio') renderEst();
   else if(id==='shop') renderPrecios(); else if(id==='cam') renderCam(); else if(id==='mus') renderMusCtl();
   else if(id==='agenda') renderAgenda();
   else if(id==='cocina') renderCocina(); else if(id==='tareas') renderTareas();
@@ -6938,10 +7259,9 @@ document.addEventListener('click', e=>{
   const mv=t.closest('[data-mv]'); if(mv){ musicMove(mv.dataset.mv).then(r=>say(r)); return; }
   const pl=t.closest('[data-play]'); if(pl){ playMusic(pl.dataset.play).then(r=>say(r,'happy')).catch(err=>say('No pude: '+err.message,'worried')); return; }
   const it=t.closest('[data-icto]'); if(it){ icom.to=it.dataset.icto; renderIcom(); return; }
-  const ir=t.closest('[data-icr]'); if(ir){ icom.to=ir.dataset.icr; icomListen(); return; }
+  const ir=t.closest('[data-icr]'); if(ir){ icom.to=ir.dataset.icr; renderIcom(); $('icIn').focus(); return; }
   const ik=t.closest('[data-icall]'); if(ik){ const p=Call.peers().find(x=>x.dev===ik.dataset.icall); if(p) Call.start(p).then(err=>{ if(err) say(err,'worried'); }); else toast('Ese aparato ya no está unido'); return; }
   if(t.closest('[data-golink]')){ setupShow(true, 'link'); return; }
-  if(t.closest('#icTalk')){ if(state.icomTo) icomCancel(); else icomListen(); return; }
   const fr=t.closest('[data-icf]'); if(fr){ const r=icomSend(fr.dataset.icf, icom.to||''); toast('📢 '+r); return; }
   const es=t.closest('[data-est]'); if(es){ const a=es.dataset.est; if(a==='start') estStart('lo tuyo', 0, 25); else if(a==='pausa') estPausa(true); else if(a==='seguir') estPausa(false); else if(a==='fin') estFin(); else if(a==='quiz') say(quizStart()); return; }
   if(t.closest('#flash')){ const a=$('flash').querySelector('.ans'); a.hidden=!a.hidden; return; }
@@ -7146,11 +7466,12 @@ function renderIcom(){
     if(/Llamada perdida/.test(x.t||'')) chat+=`<div class="bub call"><span class="av">📹</span><div><small>${hhmm(new Date(x.at))}</small><p>Llamada perdida de ${esc(quien)}</p></div>${x.dev?`<button type="button" class="rbtn" data-icall="${esc(x.dev)}">Llamar</button>`:''}</div>`;
     else chat+=`<div class="bub ${x.out?'out':'in'}${!x.out&&!x.leido?' nuevo':''}">${x.out?'':`<span class="av">${esc(ini)}</span>`}<div><small>${esc(x.out?quien:quien)} · ${hhmm(new Date(x.at))}</small><p>${esc(x.t)}</p></div>${!x.out&&x.dev?`<button type="button" class="rbtn" data-icr="${esc(x.dev)}">Responder</button>`:''}</div>`; }
   const html=`<div class="cols icw"><div><h3>¿A dónde?</h3><div class="chips" id="icTo">${ts.map(chip).join('')}</div>
-    <button class="talkbtn${state.icomTo?' rec':''}" type="button" id="icTalk" aria-label="Hablar">${OSI.mic}</button>
-    <p class="talkcap">${state.icomTo?'Te escucho: decí el mensaje…':`Tocá y decí el mensaje: se escucha en voz alta en ${esc((ts.find(t=>t.dev===cur)||{name:'todos'}).name.toLowerCase().replace(/^todos$/,'todos los aparatos'))}.`}</p>
+    <form class="addrow" id="icForm"><input id="icIn" placeholder="Escribí el mensaje…" autocomplete="off" enterkeyhint="send"><button type="submit" class="go">Mandar</button></form>
+    <p class="talkcap">Se escucha en voz alta en ${esc((ts.find(t=>t.dev===cur)||{name:'todos'}).name.toLowerCase().replace(/^todos$/,'todos los aparatos'))}.</p>
     <div class="chips frases">${ICOM_FRASES.map(f=>`<button type="button" data-icf="${esc(f)}">${esc(f)}</button>`).join('')}</div></div>
     <div class="icchat"><h3>Mensajes</h3>${chat?`<div class="chat" id="icChat">${chat}</div>`:`<p class="empty">Todavía no hay mensajes. También por voz: <q>Avisale a la compu que la comida está lista</q>.</p>`}</div></div>`;
-  const el=$('pIcom'); if(el.dataset.h!==html){ el.dataset.h=html; el.innerHTML=html; const c=$('icChat'); if(c) c.scrollTop=c.scrollHeight; } }
+  const el=$('pIcom'); if(el.dataset.h!==html){ const v=$('icIn')?$('icIn').value:'', f=document.activeElement===$('icIn'); el.dataset.h=html; el.innerHTML=html; if(v) $('icIn').value=v; if(f) $('icIn').focus(); const c=$('icChat'); if(c) c.scrollTop=c.scrollHeight; } }
+document.addEventListener('submit', e=>{ if(e.target.id!=='icForm') return; e.preventDefault(); const v=$('icIn').value.trim(); if(!v) return; $('icIn').value=''; toast(icomSend(v, icom.to||''), 3500); });
 // ================================================================ FRIDAY OS (fin)
 
 // ================================================================ FRIDAY VIVA (tablet)

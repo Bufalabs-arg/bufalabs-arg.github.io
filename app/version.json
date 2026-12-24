@@ -1,21 +1,21 @@
 {
- "version": "7.7",
- "titulo": "Seguí donde estabas",
+ "version": "7.8",
+ "titulo": "Felices fiestas",
  "items": [
+  {
+   "icono": "🎄",
+   "titulo": "Me puse el gorrito",
+   "texto": "Hoy a las 12, y el 31 también, hacemos la cuenta regresiva con fuegos. Preguntame «¿qué me falta para esta noche?» o pedime un mensaje para la familia. Si no va con vos, decime «sacá lo de Navidad»."
+  },
+  {
+   "icono": "🏠",
+   "titulo": "La tablet también sigue la charla",
+   "texto": "Decime «seguimos en la tablet», o mandale una foto y aparece en la pantalla de la casa."
+  },
   {
    "icono": "🔁",
    "titulo": "Lo que empezás acá, lo seguís en la compu",
    "texto": "Decime «seguimos en la compu» y la charla te espera ahí. Al revés también: «traé lo de la compu»."
-  },
-  {
-   "icono": "📎",
-   "titulo": "Fotos y archivos, de un lado al otro",
-   "texto": "Desde «Tu compu» mandás una foto o un archivo y te queda arriba, en la barra. Y desde la barra me los mandás al celu."
-  },
-  {
-   "icono": "✨",
-   "titulo": "Más prolija",
-   "texto": "Todas las pantallas tienen para volver, «Tu día» se ve entero y los botones chicos son más fáciles de tocar."
   }
  ]
 }
