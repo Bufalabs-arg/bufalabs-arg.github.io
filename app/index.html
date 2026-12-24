@@ -2740,13 +2740,14 @@ const SIESTA = (() => {
 <div id="setup">
   <canvas class="orb" id="orb2"></canvas>
   <h1>FRIDAY</h1>
-  <div class="stepn" id="setupN">Paso 1 de 3</div>
+  <div class="stepn" id="setupN" hidden></div>
   <div class="pane on" data-p="1">
-    <h2>¡Hola! Soy FRIDAY 👋</h2>
-    <p class="note">Tu asistente con voz, en el celu. Te contesto lo que sea, te recuerdo cosas, te cuento el clima y las noticias, y pongo tu música. Gratis.</p>
+    <h2>Hola. Soy FRIDAY.</h2>
+    <p class="note">Te contesto lo que sea, te recuerdo las cosas y te cuento cómo viene el día. Primero, contame de vos.</p>
     <div class="field"><label for="suName">¿Cómo te llamás?</label><input id="suName" autocomplete="given-name" placeholder="Tu nombre"></div>
-    <div class="field"><label for="suCity">¿En qué ciudad estás? (para el clima)</label><input id="suCity" placeholder="Rosario"></div>
+    <div class="field"><label for="suCity">¿En qué ciudad estás? Es para el clima.</label><input id="suCity" placeholder="Rosario"></div>
     <button class="big" id="su1">Seguir</button>
+    <button class="big sec" id="suYa" type="button">Ya tengo cuenta de BufaLabs</button>
   </div>
   <div class="pane" data-p="2">
     <h2>Mi cerebro 🧠</h2>
@@ -2777,12 +2778,13 @@ const SIESTA = (() => {
     <p class="note">Las dos son obligatorias: con una sola, cuando se acaba el cupo del día, FRIDAY se queda muda.</p>
   </div>
   <div class="pane" data-p="4">
-    <h2>¡Listo! 🎉</h2>
-    <p class="note">Tocá el <b>🎤</b> y hablame, o escribime. Probá: <b>"¿Cómo va a estar el clima mañana?"</b>, <b>"Recordame en 20 minutos sacar la ropa"</b>, <b>"Contame las noticias"</b>.</p>
-    <h2 style="font-size:17px">📲 Tenerme como app</h2>
+    <h2 id="suGusto">Un gusto.</h2>
+    <p class="note">Tocá el micrófono y hablame, o escribime. Para arrancar, preguntame <b>cómo va a estar el clima mañana</b> o pedime <b>que te recuerde algo en veinte minutos</b>.</p>
+    <div id="suCta"><p class="note">Si también me usás en la compu, hacete una cuenta: soy la misma en los dos lados. Es gratis y va cifrada, nosotros no podemos leer lo tuyo.</p>
+    <button class="big sec" id="suCrear" type="button">Crear mi cuenta</button></div>
     <p class="note" id="installNote2"></p>
-    <button class="big" id="installBtn2" hidden>Instalar FRIDAY</button>
-    <button class="big sec" id="su3">Empezar</button>
+    <button class="big sec" id="installBtn2" hidden>Instalar FRIDAY</button>
+    <button class="big" id="su3">Empezar</button>
   </div>
 </div>
 
@@ -2814,9 +2816,9 @@ const SIESTA = (() => {
 
 <script>
 'use strict';
-const VERSION='7.8';
+const VERSION='7.9';
 // Lo nuevo de esta versión: lo muestra la mini presentación y, publicado en version.json, el aviso de actualización
-const NOVEDADES_M={"version": "7.8", "titulo": "Felices fiestas", "items": [{"icono": "🎄", "titulo": "Me puse el gorrito", "texto": "Hoy a las 12, y el 31 también, hacemos la cuenta regresiva con fuegos. Preguntame «¿qué me falta para esta noche?» o pedime un mensaje para la familia. Si no va con vos, decime «sacá lo de Navidad»."}, {"icono": "🏠", "titulo": "La tablet también sigue la charla", "texto": "Decime «seguimos en la tablet», o mandale una foto y aparece en la pantalla de la casa."}, {"icono": "🔁", "titulo": "Lo que empezás acá, lo seguís en la compu", "texto": "Decime «seguimos en la compu» y la charla te espera ahí. Al revés también: «traé lo de la compu»."}]};
+const NOVEDADES_M={"version": "7.9", "titulo": "Mejor oído, y nos conocemos distinto", "items": [{"icono": "👂", "titulo": "Te reconozco acá mismo", "texto": "Con manos libres reconozco «Friday» en el propio celu. Buena parte de lo que se habla cerca y no es para mí queda ahí, y la tele me gasta mucho menos cupo."}, {"icono": "👋", "titulo": "Empezar es más fácil", "texto": "Si es tu primera vez, te pregunto el nombre y arrancamos. La cuenta la podés crear después."}, {"icono": "🎄", "titulo": "Me puse el gorrito", "texto": "Hoy a las 12, y el 31 también, hacemos la cuenta regresiva con fuegos. Preguntame «¿qué me falta para esta noche?» o pedime un mensaje para la familia. Si no va con vos, decime «sacá lo de Navidad»."}]};
 const PANEL=!!window.__PANEL;   // panel.html: la tablet de la casa (todo por voz)
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fm.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
@@ -5804,7 +5806,7 @@ document.addEventListener('click', e=>{ if(e.target.closest && e.target.closest(
 
 // ================================================================ bienvenida
 function openSetup(p){ $('setup').classList.add('on'); setupStep(p||1); }
-function setupStep(n){ document.querySelectorAll('#setup .pane').forEach(x=>x.classList.toggle('on', +x.dataset.p===n)); $('setupN').textContent=n===1?'Paso 1 de 2':n===4?'Paso 2 de 2':`Paso ${n} de 4`; if(n===4) renderInstall(); if(n===3 && S.gemKey) $('suGem').value=S.gemKey; }
+function setupStep(n){ document.querySelectorAll('#setup .pane').forEach(x=>x.classList.toggle('on', +x.dataset.p===n)); $('setupN').textContent=n===1?'Paso 1 de 2':n===4?'Paso 2 de 2':`Paso ${n} de 4`; if(n===4){ renderInstall(); $('suGusto').textContent='Un gusto'+(S.name?', '+S.name:'')+'.'; $('suCta').hidden=!!(CUENTA&&CUENTA.yo&&CUENTA.yo()); } if(n===3 && S.gemKey) $('suGem').value=S.gemKey; }
 $('su1').onclick=()=>{ S.name=$('suName').value.trim(); const c=$('suCity').value.trim(); if(c!==S.city){ S.city=c; S.lat=S.lon=null; } saveS(); getWeather(true); setupStep(4); };
 $('su2').onclick=async()=>{
   const k=$('suKey').value.replace(/\s/g,''); const m=$('setupMsg'); m.className='';
@@ -5825,7 +5827,8 @@ $('suG').onclick=async()=>{
     if(!r.ok) throw 0; S.gemKey=k; saveS(); m.className='ok'; m.textContent='✔ ¡Anda! Ya tengo los dos cerebros.'; setTimeout(()=>setupStep(S.groqKey?4:2), 700);
   }catch(e){ m.textContent='No pude probarla (¿hay internet?).'; }
 };
-$('su3').onclick=async()=>{ $('setup').classList.remove('on'); unlockAudio(); await micPuerta(); greet(); };
+$('suYa').onclick=()=>CUENTA.abrir('entrar'); $('suCrear').onclick=()=>CUENTA.abrir('crear');
+$('su3').onclick=async()=>{ $('setup').classList.remove('on'); LS.set('cuentaVista',1); setStatus('ok','Lista'); unlockAudio(); await micPuerta(); frSay(`Listo${S.name?', '+S.name:''}. ¿Por dónde empezamos?`); };
 function greet(){
   const h=new Date().getHours(), sal=h<6?'Buenas noches':h<13?'Buen día':h<20?'Buenas tardes':'Buenas noches';
   const w=weather?` Afuera hay ${weather.temp} grados.`:'';
@@ -6480,7 +6483,7 @@ if(!PANEL){
   if(location.hash==='#cuenta'){ history.replaceState(null,'',location.pathname); setTimeout(()=>CUENTA.abrir(), 900); }
   // la primera vez (y una vez a los que ya la usaban): la bienvenida animada para crear la cuenta
   const bienv=n=>{ if(CUENTA.yo()) return; const libre=!document.getElementById('splash') && !(typeof ACT!=='undefined' && ACT.mostrando) && !document.querySelector('.sheet.on') && !(typeof busy!=='undefined' && busy);
-    if(!libre){ if(n<60) setTimeout(()=>bienv(n+1), 1000); return; } CUENTA.bienvenida(); };
+    if(!libre){ if(n<60) setTimeout(()=>bienv(n+1), 1000); return; } if(!S.name && $('setup').classList.contains('on')) return; CUENTA.bienvenida(); };
   window.addEventListener('load', ()=>setTimeout(()=>bienv(0), 3800));
 }
 // ================================================================ CASA, FAMILIA Y ESTUDIO (Móvil 5.3)
@@ -7543,6 +7546,7 @@ async function hfStart(){
       hf.src.connect(hf.proc); hf.proc.connect(hf.z); hf.z.connect(actx.destination);
     }catch(e){ hf.st.getTracks().forEach(t=>t.stop()); hf.st=null; toast('No pude prender el oído'); return false; }
   }
+  if(motor==='whisper') hfOido();
   hf.on=true; hf.motor=motor; S.hf=true; saveS();
   if(motor==='celu') hfSR();
   hfWakeLock(); hfUI(); ding(); buzz([30,40,30]);
@@ -7569,7 +7573,7 @@ function hfFeed(x, sr){
   if(!hf.seg){
     hf.floor = lv<thr ? hf.floor*0.97+lv*0.03 : hf.floor*0.998+lv*0.002;
     hf.pre.push(new Float32Array(x)); hf.preLen+=x.length;
-    while(hf.preLen>sr*0.5 && hf.pre.length>1) hf.preLen-=hf.pre.shift().length;
+    while(hf.preLen>sr*0.8 && hf.pre.length>1) hf.preLen-=hf.pre.shift().length;
     if(lv>thr){ hf.seg=hf.pre; hf.segLen=hf.preLen; hf.pre=[]; hf.preLen=0; hf.segT0=now; hf.lastLoud=now; hf.loudN=1; }
   } else {
     hf.seg.push(new Float32Array(x)); hf.segLen+=x.length;
@@ -7588,8 +7592,12 @@ function hfWav(chunks, len, sr){
   w(0,'RIFF'); d.setUint32(4,36+n*2,true); w(8,'WAVE'); w(12,'fmt '); d.setUint32(16,16,true); d.setUint16(20,1,true); d.setUint16(22,1,true); d.setUint32(24,16000,true); d.setUint32(28,32000,true); d.setUint16(32,2,true); d.setUint16(34,16,true); w(36,'data'); d.setUint32(40,n*2,true);
   new Int16Array(b,44).set(pcm); return new Blob([b],{type:'audio/wav'});
 }
+// El oído propio (oido.js): reconoce «Friday» en el celu, y lo que seguro no es para ella no sale de acá.
+// Se baja recién cuando prendés manos libres. Si no anda, todo sigue como antes.
+function hfOido(){ if(S.oidoPropio===false || window.OIDO || hfOido.v) return; hfOido.v=1; const e=document.createElement('script'); e.src='oido.js'; e.onload=()=>{ try{ OIDO.arrancar(); }catch(_){} }; document.head.appendChild(e); }
 async function hfSend(chunks, len, sr){
-  const now=Date.now(); hf.calls=hf.calls.filter(t=>now-t<60000);
+  const now=Date.now(); let oyP=null;
+  if(S.oidoPropio!==false && window.OIDO && OIDO.listo && now>hf.armed){ oyP=await OIDO.nota(chunks, sr); if(OIDO.juez(oyP, hf.calls.filter(t=>now-t<60000).length>=8 ? 2 : hf.calls.filter(t=>now-t<60000).length>=3 ? 1 : 0)==='no' && !OIDO.descarta()) return; } hf.calls=hf.calls.filter(t=>now-t<60000);
   if(hf.calls.length>=(PANEL?10:12) && now>hf.armed){ if(PANEL){ hf.ruido=Date.now(); pStatus(); } return; }   // mucho ruido: no gastamos tu llave en eso
   const day=LS.get('hfDay',{d:'',n:0}); if(day.d!==todayISO()){ day.d=todayISO(); day.n=0; }
   if(day.n>=(PANEL?1500:700) && PANEL){ hf.ruido=Date.now(); pStatus(); return; }
@@ -7601,6 +7609,7 @@ async function hfSend(chunks, len, sr){
     const r=await fetch(API.groq+'/audio/transcriptions',{method:'POST', headers:{Authorization:'Bearer '+S.groqKey}, body:fd});
     if(!r.ok){ if(r.status===401){ hfStop(); toast('Tu llave de Groq no anda: revisala en Ajustes.'); } return; }
     const d=await r.json();
+    if(oyP!=null && String(d.text||'').trim() && hfSeguro(d)) OIDO.aprende(oyP, hfRest(String(d.text))!==null);
     if(!hfSeguro(d)) return;                       // escuchó algo, pero no está segura de qué: mejor callarse
     hfHeard(String(d.text||''));
   }catch(e){}
