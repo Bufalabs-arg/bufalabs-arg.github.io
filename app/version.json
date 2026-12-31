@@ -1,7 +1,12 @@
 {
- "version": "8.1",
- "titulo": "La agenda, más cerca",
+ "version": "8.2",
+ "titulo": "Más prolija",
  "items": [
+  {
+   "icono": "📶",
+   "titulo": "Un corte de internet no es un error",
+   "texto": "Si se me va la conexión un rato, ya no lo cuento como una falla mía."
+  },
   {
    "icono": "📅",
    "titulo": "Tu agenda en un toque",
@@ -11,11 +16,6 @@
    "icono": "👂",
    "titulo": "Te reconozco acá mismo",
    "texto": "Con manos libres reconozco «Friday» en el propio celu. Buena parte de lo que se habla cerca y no es para mí queda ahí, y la tele me gasta mucho menos cupo."
-  },
-  {
-   "icono": "👋",
-   "titulo": "Empezar es más fácil",
-   "texto": "Si es tu primera vez, te pregunto el nombre y arrancamos. La cuenta la podés crear después."
   }
  ]
 }

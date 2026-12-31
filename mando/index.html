@@ -561,8 +561,10 @@ function pintarDatos(){
   const NOM={pc:'La compu',celu:'El celu',casa:'La tablet',web:'La página',yt:'YouTube',ig:'Instagram',x:'X'};
   $('links').innerHTML=(d.links&&d.links.length)?`<table class="t"><tr><th>Desde</th><th class="n">Hoy</th><th class="n">Semana</th></tr>${d.links.map(x=>`<tr><td>${esc(NOM[x.de]||x.de)}</td><td class="n">${x.hoy}</td><td class="n">${x.semana}</td></tr>`).join('')}</table>`:'<p class="vacio">Todavía nadie llegó por un link compartido.</p>';
   // problemas e informes
-  const errs=(d.errores||[]);
+  // quedarse sin el cupo gratis de un cerebro no es un problema: contesta el siguiente. Va aparte y no suma al número rojo
+  const esCupo=e=>/^(429|4006)$/.test(String(e.status)), errs=(d.errores||[]).filter(e=>!esCupo(e)), llenos=(d.errores||[]).filter(esCupo).reduce((n,e)=>n+(+e.n||0),0);
   $('errs').innerHTML=errs.length?`<table class="t"><tr><th>Qué</th><th>Con</th><th class="n">Veces</th></tr>${errs.map(e=>`<tr><td>${esc(e.ruta)}${e.msg?`<br><small style="color:var(--muted)">${esc(e.msg)}</small>`:''}</td><td>${esc(e.cerebro)} ${e.status?'· '+esc(e.status):''}</td><td class="n">${esc(e.n)}</td></tr>`).join('')}</table>`:'<p class="vacio">Ninguno esta semana. 🎉</p>';
+  if(llenos) $('errs').innerHTML+=`<p class="vacio">Además, ${fmt(llenos)} veces se llenó el cupo gratis de un cerebro y siguió con otro. Es normal.</p>`;
   const inf=(d.informes||[]); $('infN').textContent=inf.length?'· '+inf.length:'';
   $('infs').innerHTML=inf.length?inf.map((x,i)=>`<details class="inf"><summary><b>${esc(x.app)} ${esc(x.version)}</b><small>${esc(haceTxt(x.at))}</small></summary><pre>${esc(x.texto)}</pre><div class="links"><button class="btn chico" type="button" data-copia="${i}">Copiar</button>${v34()&&poder('informes/borrar')?`<button class="btn chico" type="button" data-res="${esc(x.at)}">Ya lo arreglé</button>`:''}</div></details>`).join(''):'<p class="vacio">Ninguno. 🎉</p>';
   $('ptoProb').textContent=(inf.length+(errs.filter(e=>e.cerebro!=='d1').length?1:0))||'';

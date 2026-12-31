@@ -30,7 +30,7 @@ for ruta, minimo in (('/descargas/FRIDAY-Setup.exe', 2_000_000), ('/descargas/FR
     st, _, cab, _ = pedir(SITIO + ruta, 'HEAD')
     tam = int(cab.get('Content-Length') or cab.get('content-length') or 0)
     revisar(f'Descarga {ruta.split("/")[-1]}', st == 200 and tam >= minimo, f'respondió {st}, {tam // 1048576} MB')
-st, cuerpo, _, _ = pedir(SITIO + '/actualizaciones/friday.json')
+st, cuerpo, _, _ = pedir(SITIO + '/actualizaciones/friday-nueva.json')
 try:
     import base64
     d = json.loads(base64.b64decode(json.loads(cuerpo)['datos'])); revisar('Actualización de la compu publicada', True, d['completa'])
@@ -53,7 +53,9 @@ try:
     revisar('Servidor con respaldo de Cloudflare', bool(p.get('cloudflare')), 'falta el enlace AI' if not p.get('cloudflare') else 'sí', aviso=True)
     revisar('Avisos con el celu bloqueado', bool(p.get('avisos')), 'falta la base D1 o el código nuevo' if not p.get('avisos') else 'sí', aviso=True)
     c = p.get('cupo')
-    if c: revisar('Cupo de las llaves', c['pensar_pct_min'] >= 15, f"a la más usada le queda {c['pensar_pct_min']}% hoy", aviso=True)
+    # que una llave de Groq llegue a 0 pasa todos los días y contesta otro cerebro: se cuenta, no se avisa.
+    # si de verdad no contesta nadie, lo dice «El servidor piensa»
+    if c: revisar('Cupo de las llaves', True, f"a la más usada de Groq le queda {c['pensar_pct_min']}% hoy")
 except Exception:
     revisar('Servidor vivo', False, f'respondió {st}: {cuerpo[:120]!r}')
 cuerpo_chat = json.dumps({'model': 'openai/gpt-oss-20b', 'reasoning_effort': 'low', 'messages': [{'role': 'user', 'content': 'Respondé solo con la palabra: listo'}], 'max_completion_tokens': 600}).encode()
@@ -64,6 +66,7 @@ revisar('El servidor piensa', st == 200 and bool(txt), f"con {cab.get('X-Cerebro
 st, cuerpo, _, _ = pedir(SERVIDOR + '/estado')
 try:
     e = json.loads(cuerpo).get('err') or []
+    e = [x for x in e if str(x.get('status')) not in ('429', '4006')]   # sin cupo no es un error
     revisar('Errores recientes del servidor', len(e) < 15, f'{len(e)} en la memoria del servidor' + (': ' + ', '.join(sorted({f"{x.get('ruta')}/{x.get('cerebro')} {x.get('status')}" for x in e[-8:]})) if e else ''), aviso=True)
 except Exception: pass
 

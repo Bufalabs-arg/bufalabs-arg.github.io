@@ -1506,11 +1506,14 @@ B.saludTexto = function(){
 };
 // ----------------------------------------------------------------- INFORME DE ERRORES (sin tus charlas ni tus datos)
 const ERR = []; B.errores = ERR;
-try{ window.addEventListener('error', e => { ERR.push({ at: Date.now(), m: String(e.message || '').slice(0, 160), d: String(e.filename || '').split('/').pop() + ':' + (e.lineno || '') }); if(ERR.length > 20) ERR.shift(); });
-     window.addEventListener('unhandledrejection', e => { const r = e.reason; ERR.push({ at: Date.now(), m: String(r && (r.message || r) || '').slice(0, 160), d: 'promesa' }); if(ERR.length > 20) ERR.shift(); }); }catch(e){}
+// Un corte de internet no es un error de FRIDAY: no se guarda ni se manda. Y lo que se repite se cuenta, no se copia veinte veces.
+const ES_RED = /failed to fetch|networkerror|load failed|network request failed|aborterror|aborted|signal timed out|the operation was aborted|err_internet|sin_internet/i;
+function errSumar(x){ if(ES_RED.test(x.m)) return; const y = ERR.find(e => e.m === x.m && e.d === x.d); if(y){ y.n = (y.n || 1) + 1; y.at = x.at; return; } ERR.push(x); if(ERR.length > 20) ERR.shift(); }
+try{ window.addEventListener('error', e => { errSumar({ at: Date.now(), m: String(e.message || '').slice(0, 160), d: String(e.filename || '').split('/').pop() + ':' + (e.lineno || '') }); });
+     window.addEventListener('unhandledrejection', e => { const r = e.reason; errSumar({ at: Date.now(), m: String(r && (r.message || r) || '').slice(0, 160), d: 'promesa' }); }); }catch(e){}
 B.informe = function(app, version, extra){
   const sal = B.salud().map(x => `- ${x.nombre}: ${x.n} pedidos, ${x.err} fallas, ${x.cupo} sin cupo, ${x.ms} ms`).join('\n') || '- sin datos';
-  const errs = ERR.slice(-10).map(e => `- ${new Date(e.at).toLocaleTimeString('es-AR')} ${e.m} (${e.d})`).join('\n') || '- ninguno';
+  const errs = ERR.slice(-10).map(e => `- ${new Date(e.at).toLocaleTimeString('es-AR')} ${e.m} (${e.d})${e.n > 1 ? ' ×' + e.n : ''}`).join('\n') || '- ninguno';
   return `Informe de ${app} ${version}\nFecha: ${new Date().toLocaleString('es-AR')}\nNavegador: ${navigator.userAgent.slice(0, 160)}\n\nCerebros esta semana:\n${sal}\n\nErrores recientes:\n${errs}\n${extra ? '\n' + extra + '\n' : ''}\n(No incluye tus charlas, tu memoria ni tus llaves.)`;
 };
 B.informeLink = function(app, version, texto){
@@ -2835,9 +2838,9 @@ const SIESTA = (() => {
 
 <script>
 'use strict';
-const VERSION='8.1';
+const VERSION='8.2';
 // Lo nuevo de esta versión: lo muestra la mini presentación y, publicado en version.json, el aviso de actualización
-const NOVEDADES_M={"version": "8.1", "titulo": "La agenda, más cerca", "items": [{"icono": "📅", "titulo": "Tu agenda en un toque", "texto": "En la compu ahora se conecta con un botón, y si están vinculadas la ves también acá."}, {"icono": "👂", "titulo": "Te reconozco acá mismo", "texto": "Con manos libres reconozco «Friday» en el propio celu. Buena parte de lo que se habla cerca y no es para mí queda ahí, y la tele me gasta mucho menos cupo."}, {"icono": "👋", "titulo": "Empezar es más fácil", "texto": "Si es tu primera vez, te pregunto el nombre y arrancamos. La cuenta la podés crear después."}]};
+const NOVEDADES_M={"version": "8.2", "titulo": "Más prolija", "items": [{"icono": "📶", "titulo": "Un corte de internet no es un error", "texto": "Si se me va la conexión un rato, ya no lo cuento como una falla mía."}, {"icono": "📅", "titulo": "Tu agenda en un toque", "texto": "En la compu ahora se conecta con un botón, y si están vinculadas la ves también acá."}, {"icono": "👂", "titulo": "Te reconozco acá mismo", "texto": "Con manos libres reconozco «Friday» en el propio celu. Buena parte de lo que se habla cerca y no es para mí queda ahí, y la tele me gasta mucho menos cupo."}]};
 const PANEL=!!window.__PANEL;   // panel.html: la tablet de la casa (todo por voz)
 const $=id=>document.getElementById(id);
 const LS={ get(k,d){ try{ const v=localStorage.getItem('fm.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
