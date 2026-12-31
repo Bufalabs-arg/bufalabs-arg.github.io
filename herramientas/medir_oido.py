@@ -20,9 +20,10 @@ def dist(a,b):
         for j,y in enumerate(b,1): d[j]=min(p[j]+1,d[j-1]+1,p[j-1]+(x!=y))
     return d[-1]
 rng=np.random.default_rng(3); A=[]
-for v in ('es_AR-daniela-high','es_MX-ald-medium','es_ES-davefx-medium'):
+for v in ('es_AR-daniela-high','es_MX-claude-high','es_ES-davefx-medium','es_ES-sharvard-medium'):
     for i,f in enumerate(F):
-        o=f'{M}{v}-{i}.wav'; subprocess.run([M+'piper/piper.exe','-m',M+v+'.onnx','-f',o],input=f.replace('Friday','Fráidei').encode(),check=True,capture_output=True)
+        o=f'{M}{v}-{i}.wav'; subprocess.run([M+'piper/piper.exe','-m',M+v+'.onnx','-f',o],input=f.replace('Friday','Fráidei').encode(),capture_output=True)
+        if not os.path.exists(o) or os.path.getsize(o)<2000: print('sin voz',v,i); continue
         w=wave.open(o); sr=w.getframerate(); x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(float)/32768
         x=resample_poly(x,16000,sr); x=np.concatenate([np.zeros(4800),x,np.zeros(8000)])
         for snr in (99,12):
